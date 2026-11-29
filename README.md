@@ -27,8 +27,8 @@ It needs a free API key from Fingrid, which is personal to each user.
 
 ### With the Marketplace
 
-1. Open Settings › Marketplace, choose Add from link and paste `https://github.com/jesmak/fingrid`
-2. Open Fingrid in the Marketplace and choose Install
+1. Open Settings › Marketplace and search for Fingrid
+2. Open it and choose Install
 3. Restart Home Assistant
 4. Add the integration in Settings › Devices & services, and enter your API key
 
@@ -324,6 +324,6 @@ MIT, see [LICENSE](LICENSE). Fingrid's data is licensed under CC BY 4.0, see [Da
 [release-date-shield]: https://img.shields.io/github/release-date/jesmak/fingrid?style=for-the-badge
 [releases]: https://github.com/jesmak/fingrid/releases
 [downloads-shield]: https://img.shields.io/github/downloads/jesmak/fingrid/total.svg?style=for-the-badge
-[marketplace-shield]: https://img.shields.io/badge/Marketplace-Custom-orange.svg?style=for-the-badge
+[marketplace-shield]: https://img.shields.io/badge/Marketplace-Default-green.svg?style=for-the-badge
 [marketplace]: https://my.home-assistant.io/redirect/marketplace_repository/?owner=jesmak&repository=fingrid&category=integration
 [license-shield]: https://img.shields.io/github/license/jesmak/fingrid.svg?style=for-the-badge
