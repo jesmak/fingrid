@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { arrowWidth, chartTop, fingridSensors, forecastPoints, mixShares, polyline, severity, value } from "../src/fingrid";
+import { arrowWidth, chartTop, fingridSensors, forecastPoints, gridStatus, mixShares, polyline, value } from "../src/fingrid";
 import type { HomeAssistant } from "../src/hass";
 
 function hass(states: Record<string, string>, entities: Record<string, { platform: string; translation_key?: string }>): HomeAssistant {
@@ -37,14 +37,16 @@ describe("sensors", () => {
 });
 
 describe("the mix", () => {
-    it("shares the types that have a reading, a negative one counting as none", () => {
+    it("shares the types that have a sensor, a negative or missing reading counting as none", () => {
         const home = hass({ "sensor.n": "4000", "sensor.h": "1000", "sensor.w": "unavailable", "sensor.o": "-20" }, {});
         const shares = mixShares(home, { nuclear: "sensor.n", hydro: "sensor.h", wind: "sensor.w", reserve_and_small_scale: "sensor.o" });
         expect(shares.map((share) => [share.key, share.share])).toEqual([
             ["nuclear", 0.8],
             ["hydro", 0.2],
+            ["wind", 0],
             ["reserve_and_small_scale", 0],
         ]);
+        expect(shares.map((share) => share.value)).toEqual([4000, 1000, undefined, -20]);
     });
 
     it("has no shares when nothing produces", () => {
@@ -80,9 +82,10 @@ describe("the forecast", () => {
         expect(forecastPoints({ forecast: "nope" })).toEqual([]);
     });
 
-    it("tops its chart at a round 2000 MW, leaving the label's top 15 % clear of the curves", () => {
+    it("tops its chart at a round 2000 MW, leaving the legend's top 18 % clear of the curves", () => {
         expect(chartTop([[{ start: 0, value: 11000 }], [{ start: 0, value: 7121 }]])).toBe(14000);
-        expect(chartTop([[{ start: 0, value: 12609 }]])).toBe(16000);
+        expect(chartTop([[{ start: 0, value: 13100 }]])).toBe(16000);
+        expect(chartTop([[{ start: 0, value: 13200 }]])).toBe(18000);
         expect(chartTop([[{ start: 0, value: 0 }]])).toBe(2000);
         expect(chartTop([])).toBe(2000);
     });
@@ -97,14 +100,28 @@ describe("the forecast", () => {
     });
 });
 
-describe("the chips", () => {
-    it("take their colour from how serious the state is", () => {
-        expect(severity("normal")).toBe("ok");
-        expect(severity("weakened")).toBe("warning");
-        expect(severity("possible")).toBe("warning");
-        expect(severity("high_risk")).toBe("error");
-        expect(severity("blackout")).toBe("error");
-        expect(severity("restoring")).toBe("info");
-        expect(severity("unavailable")).toBe("none");
+describe("the grid's status", () => {
+    const both = { power_system_state: "sensor.state", shortage_status: "sensor.shortage" };
+    const status = (state: string, shortage: string, sensors: Record<string, string> = both) =>
+        gridStatus(hass({ "sensor.state": state, "sensor.shortage": shortage }, {}), sensors).map(({ text, tone }) => [text, tone]);
+
+    it("is normal only when both sensors say so", () => {
+        expect(status("normal", "normal")).toEqual([["normal", "ok"]]);
+        expect(status("normal", "unavailable")).toEqual([["unknown", "none"]]);
+        expect(status("unknown", "normal")).toEqual([["unknown", "none"]]);
+    });
+
+    it("names each problem, the worst first, whatever the other sensor says", () => {
+        expect(status("weakened", "normal")).toEqual([["weakened", "warning"]]);
+        expect(status("restoring", "shortage")).toEqual([
+            ["shortage", "error"],
+            ["restoring", "info"],
+        ]);
+        expect(status("unavailable", "possible")).toEqual([["possible", "warning"]]);
+    });
+
+    it("leaves a disabled sensor out", () => {
+        expect(status("normal", "unavailable", { power_system_state: "sensor.state" })).toEqual([["normal", "ok"]]);
+        expect(status("normal", "normal", {})).toEqual([]);
     });
 });

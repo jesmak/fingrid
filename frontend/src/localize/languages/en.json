@@ -1,23 +1,37 @@
 {
     "common": {
         "name": "Fingrid",
-        "description": "Finland's electricity production, consumption, cross-border flows and grid state, from the Fingrid integration",
+        "description": "Finland's electricity production, consumption, cross-border flows and grid state, from the Fingrid integration"
+    },
+    "errors": {
         "invalid_configuration": "Invalid configuration",
-        "invalid_height": "Invalid height. height and max_height must be positive numbers of pixels, and height_mode auto, fixed or max.",
-        "invalid_row_step": "Invalid rounding. row_step must be full or half.",
-        "not_found": "The Fingrid integration isn't set up"
+        "removed_options": "These options are no longer used, {options}. Remove them. The README's upgrade section has more.",
+        "invalid_layout": "layout is either full or line",
+        "invalid_chart_rows": "chart_rows is a whole number from 2 to 8",
+        "invalid_height": "height is the card's height in pixels, a number above zero"
+    },
+    "card": {
+        "not_found": "The Fingrid integration isn't set up",
+        "close": "Close",
+        "map": "Finland's cross-border electricity flows"
     },
     "status": {
-        "power_system_state": "Power system state",
-        "shortage_status": "Electricity shortage"
+        "normal": "Normal",
+        "grid_normal": "Grid normal",
+        "unknown": "Status unknown",
+        "weakened": "Grid weakened",
+        "endangered": "Grid endangered",
+        "blackout": "Serious disturbance",
+        "restoring": "Grid recovering",
+        "possible": "Shortage possible",
+        "high_risk": "High shortage risk",
+        "shortage": "Electricity shortage"
     },
     "totals": {
         "production": "Production",
         "consumption": "Consumption",
-        "net_export": "Net export"
-    },
-    "map": {
-        "label": "Finland's cross-border electricity flows"
+        "net_export": "Net export",
+        "net_import": "Net import"
     },
     "borders": {
         "norway": "Norway",
@@ -37,29 +51,40 @@
         "reserve_and_small_scale": "Other"
     },
     "forecast": {
+        "label": "Forecasts of wind power, solar power and consumption",
         "wind_forecast": "Wind",
         "solar_forecast": "Solar",
         "consumption_forecast": "Consumption",
         "unavailable": "The forecast isn't available"
     },
     "details": {
-        "emission": "Emission factor {value} gCO₂/kWh",
-        "non_fossil": "Non-fossil {value} %",
-        "batteries": "Batteries charging {charging} MW, discharging {discharging} MW"
+        "emission_factor_consumption": "Emission factor",
+        "non_fossil_share": "Non-fossil",
+        "battery_charging": "Battery charging",
+        "battery_discharging": "Battery output"
     },
     "editor": {
-        "show_status": "Grid state and electricity shortage",
-        "show_totals": "Production, consumption and net export",
+        "layout": "Layout",
+        "layout_full": "Full",
+        "layout_line": "Line",
+        "layout_helper": "The line shows the grid's status, and a tap on it opens the whole card",
+        "title": "Title",
+        "title_helper": "Left empty, the title shown is Fingrid. If a space is set as its content, the title is hidden.",
+        "icon": "Icon",
+        "shown": "Details shown",
+        "show_status": "Grid status",
+        "show_totals": "Production, consumption and net flow",
         "show_map": "Map of the cross-border flows",
         "show_borders": "Cross-border flows as a list",
-        "show_aland": "Åland–Sweden",
-        "show_aland_helper": "Åland belongs to the Swedish bidding zone SE3, so this flow isn't across Finland's border. Shown while its sensor is enabled.",
+        "show_aland": "Flow between Åland and Sweden",
         "show_mix": "Production by type",
         "show_forecast": "Forecasts for three days",
         "show_details": "Emission factor, non-fossil share and batteries",
-        "row_step": "Rounding in a sections view",
-        "row_step_helper": "With automatic row height, the card's height is rounded up to whole rows, or to half rows to save space.",
-        "row_step_full": "Whole rows",
-        "row_step_half": "Half rows"
+        "chart_rows": "Height of the chart, in rows",
+        "chart_rows_helper": "Rows mean the rows of a sections view",
+        "interactions": "Interactions",
+        "tap_action": "Tap",
+        "hold_action": "Hold",
+        "double_tap_action": "Double tap"
     }
 }

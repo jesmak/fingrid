@@ -6,8 +6,8 @@ from Fingrid's open data.
 [![GitHub Release][releases-shield]][releases] [![GitHub Release Date][release-date-shield]][releases] [![Downloads][downloads-shield]][releases] [![Marketplace][marketplace-shield]][marketplace] [![License][license-shield]](LICENSE)
 
 <p>
-<img src="https://raw.githubusercontent.com/jesmak/fingrid/main/docs/images/dashboard-light.png#gh-light-mode-only" width="1000" alt="A dashboard on a January evening with two Fingrid cards. The first shows the grid state and the electricity shortage both normal, production 11,900 MW, consumption 13,410 MW and a net import of 1,510 MW, and a map of Finland with arrows for the import from Norway and both Swedish areas, the export to Estonia and the flow from Åland to Sweden. The second shows the production by type led by nuclear, wind and hydro, the three-day forecasts of consumption, wind and solar, and the emission factor, the non-fossil share and the batteries">
-<img src="https://raw.githubusercontent.com/jesmak/fingrid/main/docs/images/dashboard-dark.png#gh-dark-mode-only" width="1000" alt="A dashboard on a January evening with two Fingrid cards. The first shows the grid state and the electricity shortage both normal, production 11,900 MW, consumption 13,410 MW and a net import of 1,510 MW, and a map of Finland with arrows for the import from Norway and both Swedish areas, the export to Estonia and the flow from Åland to Sweden. The second shows the production by type led by nuclear, wind and hydro, the three-day forecasts of consumption, wind and solar, and the emission factor, the non-fossil share and the batteries">
+<img src="https://raw.githubusercontent.com/jesmak/fingrid/main/docs/images/dashboard-light.png#gh-light-mode-only" width="1000" alt="A dashboard on a January evening with two Fingrid cards. The first says the grid is normal and shows a map of Finland with arrows for the import from Norway and both Swedish areas, the export to Estonia and the flow from Åland to Sweden, and beside it production 11,900 MW, consumption 13,410 MW and net import 1,510 MW. The second shows the production by type led by nuclear, wind and hydro, the three-day forecasts of consumption, wind and solar, and the emission factor, the non-fossil share and the batteries">
+<img src="https://raw.githubusercontent.com/jesmak/fingrid/main/docs/images/dashboard-dark.png#gh-dark-mode-only" width="1000" alt="A dashboard on a January evening with two Fingrid cards. The first says the grid is normal and shows a map of Finland with arrows for the import from Norway and both Swedish areas, the export to Estonia and the flow from Åland to Sweden, and beside it production 11,900 MW, consumption 13,410 MW and net import 1,510 MW. The second shows the production by type led by nuclear, wind and hydro, the three-day forecasts of consumption, wind and solar, and the emission factor, the non-fossil share and the batteries">
 </p>
 
 ## What is it?
@@ -162,17 +162,18 @@ sensor.fingrid_wind_power_forecast:
 ## Fingrid card
 
 <p>
-<img src="https://raw.githubusercontent.com/jesmak/fingrid/main/docs/images/card-light.png#gh-light-mode-only" width="400" alt="The card with every part shown by default, the grid state chips, the totals, the map of the cross-border flows, the production by type, the three-day forecasts and the line of details">
-<img src="https://raw.githubusercontent.com/jesmak/fingrid/main/docs/images/card-dark.png#gh-dark-mode-only" width="400" alt="The card with every part shown by default, the grid state chips, the totals, the map of the cross-border flows, the production by type, the three-day forecasts and the line of details">
+<img src="https://raw.githubusercontent.com/jesmak/fingrid/main/docs/images/card-light.png#gh-light-mode-only" width="400" alt="The card with every part shown by default, the grid's status, the map of the cross-border flows with the totals beside it, the production by type, the three-day forecasts and the details">
+<img src="https://raw.githubusercontent.com/jesmak/fingrid/main/docs/images/card-dark.png#gh-dark-mode-only" width="400" alt="The card with every part shown by default, the grid's status, the map of the cross-border flows with the totals beside it, the production by type, the three-day forecasts and the details">
 <img src="https://raw.githubusercontent.com/jesmak/fingrid/main/docs/images/card-borders-light.png#gh-light-mode-only" width="400" alt="The card with the cross-border flows as a list instead of the map, import from Norway, Northern Sweden and Central Sweden and export to Estonia and from Åland to Sweden, each with its MW">
 <img src="https://raw.githubusercontent.com/jesmak/fingrid/main/docs/images/card-borders-dark.png#gh-dark-mode-only" width="400" alt="The card with the cross-border flows as a list instead of the map, import from Norway, Northern Sweden and Central Sweden and export to Estonia and from Åland to Sweden, each with its MW">
 </p>
 
-The integration comes with a dashboard card that puts the sensors together. It shows the grid state and the electricity
-shortage status as chips beside the title, the production, consumption and net export, a map of Finland with an arrow for each
-cross-border flow, the production split by type, a chart of the three-day forecasts and a line of the emission factor,
-the non-fossil share and the battery storage. Each part can be switched off, and the cross-border flows can also be
-shown as a list.
+The integration comes with a dashboard card that puts the sensors together. Its header says whether the grid is normal
+or names what is wrong. Under it are a map of Finland with an arrow for each cross-border flow, with the production, the
+consumption and the net flow beside it, the production split by type, a chart of the three-day forecasts, and the
+emission factor, the non-fossil share and the battery storage. Each part can be left out, and the cross-border flows can
+also be shown as a list. A tap on any reading opens its sensor, and pointing at the chart shows the forecasts for that
+time.
 
 The integration serves the card itself and adds it to the dashboards' resources when it starts, so the card is always
 the integration's own version. With the resources set in YAML (`resource_mode: yaml`), it can't add or update
@@ -181,30 +182,56 @@ itself, and the log says which line to add, change or remove.
 ### Card options
 
 The card has a visual editor. Add **Fingrid** from the card picker. It finds the integration's sensors on its own, so it
-needs no entity. The options can also be written by hand, and `height_mode`, `height` and `max_height` only by hand. In
-a sections view the layout tab sets the card's height. They are for where there is no layout tab, such as a masonry or
-panel view, or a stack or other card the card is inside, even in a sections view.
+needs no entity. Every option but `height` is in the editor.
 
-| Name            | Type    | Description                                                                                                                                                                                                                                                                                                                | Default                                                                         |
-| --------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `type`          | string  | `custom:fingrid-card`                                                                                                                                                                                                                                                                                                      | required                                                                        |
-| `show_status`   | boolean | The power system state and the electricity shortage status beside the title                                                                                                                                                                                                                                                | `true`                                                                          |
-| `show_totals`   | boolean | The production, consumption and net export                                                                                                                                                                                                                                                                                 | `true`                                                                          |
-| `show_map`      | boolean | The map of the cross-border flows                                                                                                                                                                                                                                                                                          | `true`                                                                          |
-| `show_borders`  | boolean | The cross-border flows as a list                                                                                                                                                                                                                                                                                           | `false`                                                                         |
-| `show_aland`    | boolean | The flow from Åland to Sweden on the map and in the list                                                                                                                                                                                                                                                                   | `true`                                                                          |
-| `show_mix`      | boolean | The production by type, as a bar                                                                                                                                                                                                                                                                                           | `true`                                                                          |
-| `show_forecast` | boolean | The wind, solar and consumption forecasts for three days, as a chart                                                                                                                                                                                                                                                       | `true`                                                                          |
-| `show_details`  | boolean | The emission factor of consumption, the non-fossil share and the battery storage                                                                                                                                                                                                                                           | `true`                                                                          |
-| `height_mode`   | string  | How tall the card is. `auto` fits its content, `fixed` keeps it at `height`, `max` lets it grow up to `max_height`. The card is never held lower than its parts need. A height in grid rows, set in the layout tab of a sections view, is used instead                                                                     | `fixed` when `height` is set, `max` when only `max_height` is, otherwise `auto` |
-| `height`        | number  | The card's height in pixels, for `fixed`                                                                                                                                                                                                                                                                                   |                                                                                 |
-| `max_height`    | number  | The card's greatest height in pixels, for `max`                                                                                                                                                                                                                                                                            |                                                                                 |
-| `row_step`      | string  | How the card rounds its height on automatic rows in a sections view, with `height_mode` `auto` or `max`. `full` rounds it up to whole rows, so the cards under it stay on the rows. `half` rounds it up to half rows, which saves space but can leave the cards under it half a row off the rows of the sections beside it | `full`                                                                          |
+| Name                | Type    | Description                                                                                                                                       | Default     |
+| ------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `type`              | string  | `custom:fingrid-card`                                                                                                                             | required    |
+| `layout`            | string  | `full` is the whole card. `line` is the grid's status on one row, with the consumption and the net flow, and a tap on it opens the whole card     | `full`      |
+| `title`             | string  | The card's title. A space hides it                                                                                                                | `Fingrid`   |
+| `icon`              | string  | An icon before the title. In the line layout it replaces the line's own                                                                           |             |
+| `show_status`       | boolean | The grid's status beside the title, from the power system state and the electricity shortage sensors                                              | `true`      |
+| `show_totals`       | boolean | The production, the consumption and the net import or export                                                                                      | `true`      |
+| `show_map`          | boolean | The map of the cross-border flows                                                                                                                 | `true`      |
+| `show_borders`      | boolean | The cross-border flows as a list                                                                                                                  | `false`     |
+| `show_aland`        | boolean | The flow between Åland and Sweden on the map and in the list                                                                                      | `true`      |
+| `show_mix`          | boolean | The production by type, as a bar                                                                                                                  | `true`      |
+| `show_forecast`     | boolean | The wind, solar and consumption forecasts for three days, as a chart                                                                              | `true`      |
+| `show_details`      | boolean | The emission factor of consumption, the non-fossil share and the battery storage                                                                  | `true`      |
+| `chart_rows`        | number  | The height of the forecast chart in a sections view's rows, from 2 to 8                                                                           | `2`         |
+| `height`            | number  | The card's height in pixels, for a dashboard fitted by the pixel. Never less than the parts need, and rounded up to whole rows in a sections view |             |
+| `tap_action`        | object  | What a tap on a reading does, as a Home Assistant action on its sensor                                                                            | `more-info` |
+| `hold_action`       | object  | What holding a reading does                                                                                                                       | `none`      |
+| `double_tap_action` | object  | What a double tap on a reading does                                                                                                               | `none`      |
 
-A part shows only what its sensors give. A border, a production type or a forecast whose sensor is disabled is left
-out. A total or a border whose sensor is unavailable shows a dash, and a production type without a reading is left out
-of the bar. In a sections view the card takes a whole section, as the map and
-the totals need its width.
+A part shows only what its sensors give. A total, a border, a production type, a detail or a forecast whose sensor is
+disabled is left out, and one whose sensor is unavailable shows a dash. When the forecasts can't be read, the chart
+keeps the ones it has.
+
+### Sizes
+
+The card's height follows from its options, never from its width, and is whole rows of a sections view. Only `height`
+outside a sections view is exact to the pixel. With the default options the card is 11 rows. A card with only the
+status, the totals and the map is 6 rows, and one with only the production by type, the forecasts and the details is 6
+too. The chart takes 2 rows of these, or as many as `chart_rows` says. The line is one row. In a sections view the card
+is one section wide, and never wider.
+
+### Colours
+
+The colours come from the theme, but for the flows and the types of production, which have their own. These can be
+changed with variables in a theme:
+
+| Variable                           | What it colours                      |
+| ---------------------------------- | ------------------------------------ |
+| `--fingrid-import-color`           | The arrows of the flows into Finland |
+| `--fingrid-export-color`           | The arrows of the flows out          |
+| `--fingrid-nuclear-color`          | Nuclear power                        |
+| `--fingrid-hydro-color`            | Hydropower                           |
+| `--fingrid-wind-color`             | Wind power and its forecast          |
+| `--fingrid-district-heating-color` | Cogeneration, district heating       |
+| `--fingrid-industry-color`         | Cogeneration, industry               |
+| `--fingrid-other-color`            | Reserve and small-scale production   |
+| `--fingrid-solar-color`            | The solar forecast                   |
 
 ## Examples
 
@@ -242,6 +269,28 @@ actions:
            | selectattr('start', 'lt', (utcnow() + timedelta(hours=24)).isoformat())
            | map(attribute='value') | max }}
 ```
+
+The grid's status on one row, which opens the whole card:
+
+```yaml
+type: custom:fingrid-card
+layout: line
+```
+
+## Upgrading from 1.x
+
+The sensors, their history and the integration's settings carry over. Only the card changed. A card with an option that
+is gone shows an error that names it until it is removed.
+
+- **`height_mode`, `max_height` and `row_step`** are gone. The card's height follows from its options, as
+  [Sizes](#sizes) says. Rows set for the card in the layout tab no longer change it. For a taller or a lower chart, set
+  `chart_rows`. `height` in pixels still works.
+- **The card is at most one section wide** in a sections view.
+- **The status is one pill** that says Normal, or names what is wrong, in place of a chip for each sensor.
+- **The net flow is named by the way it goes,** Net import or Net export, in place of a minus or a plus sign. The sensor
+  is as it was.
+- **Import is pink and export teal,** in place of the theme's warning and primary colours. `--fingrid-import-color` and
+  `--fingrid-export-color` change them.
 
 ## Data
 
