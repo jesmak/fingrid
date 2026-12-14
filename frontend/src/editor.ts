@@ -1,37 +1,32 @@
-/** The card's visual editor: the parts shown and the height's rounding. */
+/**
+ * The card's visual editor, in the order the card is read: the layout, the header, the parts shown, the chart's height and
+ * what a tap does. Home Assistant provides ha-form and the selectors.
+ */
 import { LitElement, html, nothing } from "lit";
 import type { TemplateResult } from "lit";
 import { property, state } from "lit/decorators.js";
 
+import { Typing, helperOf, interactionsSection, layoutField, shownField, typedOnly } from "./editor-parts";
+import { languageOf } from "./format";
 import type { HomeAssistant } from "./hass";
-import { browserLanguage, translate } from "./localize/localize";
-import { rowStepData, rowStepSchema, tidyRowStep } from "./rows";
-import { DEFAULTS, shows } from "./types";
-import type { FingridCardConfig } from "./types";
+import { translate } from "./localize/localize";
+import { CHART_ROWS, DEFAULTS, LAYOUTS, PARTS, shows } from "./types";
+import type { FingridCardConfig, Part } from "./types";
 
-interface SchemaEntry {
-    name: string;
-}
+type FormData = Record<string, unknown>;
 
-function schema(config: FingridCardConfig, text: (key: string) => string) {
-    // Åland is on the map and in the list, so its switch is offered while either is shown.
-    const aland = shows(config, "show_map") || shows(config, "show_borders");
-    return [
-        { name: "show_status", selector: { boolean: {} } },
-        { name: "show_totals", selector: { boolean: {} } },
-        { name: "show_map", selector: { boolean: {} } },
-        { name: "show_borders", selector: { boolean: {} } },
-        ...(aland ? [{ name: "show_aland", selector: { boolean: {} } }] : []),
-        { name: "show_mix", selector: { boolean: {} } },
-        { name: "show_forecast", selector: { boolean: {} } },
-        { name: "show_details", selector: { boolean: {} } },
-        ...rowStepSchema(config, text),
-    ];
+const FORM_DEFAULTS: FormData = { layout: "full", chart_rows: CHART_ROWS.preferred };
+
+/** The parts offered. Åland is on the map and in the list, so it is there only while either is shown. */
+function offered(config: FingridCardConfig): Part[] {
+    const flows = shows(config, "show_map") || shows(config, "show_borders");
+    return PARTS.filter((part) => part !== "show_aland" || flows);
 }
 
 export class FingridCardEditor extends LitElement {
     @property({ attribute: false }) public hass?: HomeAssistant;
     @state() private config: FingridCardConfig = { type: "custom:fingrid-card" };
+    private readonly typing = new Typing(this, () => this.send());
 
     public setConfig(config: FingridCardConfig): void {
         this.config = { ...config };
@@ -41,41 +36,55 @@ export class FingridCardEditor extends LitElement {
         if (!this.hass) {
             return nothing;
         }
-        return html`
-            <ha-form
-                .hass=${this.hass}
-                .data=${{ ...DEFAULTS, ...rowStepData(this.config) }}
-                .schema=${schema(this.config, (key) => this.text(key))}
-                .computeLabel=${(entry: SchemaEntry) => this.text(`editor.${entry.name}`)}
-                .computeHelper=${(entry: SchemaEntry) => this.helper(entry.name)}
-                @value-changed=${this.valueChanged}
-            ></ha-form>
-        `;
+        const text = (key: string) => this.text(key);
+        const parts = offered(this.config);
+        const schema = [
+            layoutField(LAYOUTS, text),
+            { name: "title", selector: { text: {} } },
+            { name: "icon", selector: { icon: {} } },
+            shownField(parts, (part) => text(`editor.${part}`)),
+            ...(shows(this.config, "show_forecast")
+                ? [{ name: "chart_rows", selector: { number: { min: CHART_ROWS.least, max: CHART_ROWS.most, step: 1, mode: "box" } } }]
+                : []),
+            interactionsSection(),
+        ];
+        return html`<ha-form
+            .hass=${this.hass}
+            .data=${{ ...FORM_DEFAULTS, ...this.config, shown: parts.filter((part) => shows(this.config, part)) }}
+            .schema=${schema}
+            .computeLabel=${(entry: { name: string }) => text(`editor.${entry.name}`)}
+            .computeHelper=${(entry: { name: string }) => helperOf(text, entry.name)}
+            @value-changed=${this.valueChanged}
+        ></ha-form>`;
     }
 
-    private valueChanged(event: CustomEvent<{ value: FingridCardConfig }>): void {
-        const config: FingridCardConfig = tidyRowStep(event.detail.value);
+    private valueChanged(event: CustomEvent<{ value: FormData }>): void {
+        event.stopPropagation();
+        const { shown, ...value } = event.detail.value as FormData & { shown?: Part[] };
+        // The form's values with the configuration's keys in their order, so the YAML doesn't reshuffle at every change.
+        const order = [...Object.keys(this.config).filter((key) => key in value), ...Object.keys(value)];
+        const config = Object.fromEntries(order.map((key) => [key, value[key]])) as FingridCardConfig;
+        for (const part of offered(this.config)) {
+            config[part] = (shown ?? []).includes(part);
+        }
         // The defaults are shown in the form but left out of the configuration.
-        for (const [key, value] of Object.entries(DEFAULTS)) {
-            if (config[key] === value || config[key] === undefined || config[key] === null) {
+        const defaults: FormData = { ...FORM_DEFAULTS, ...DEFAULTS };
+        for (const [key, set] of Object.entries(config)) {
+            if (set === undefined || set === null || set === "" || set === defaults[key]) {
                 delete config[key];
             }
         }
-        this.dispatchEvent(new CustomEvent("config-changed", { detail: { config }, bubbles: true, composed: true }));
+        const waits = typedOnly(config, this.config, ["title", "chart_rows"]);
+        this.config = config;
+        this.typing.changed(waits);
+    }
+
+    private send(): void {
+        this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: this.config }, bubbles: true, composed: true }));
     }
 
     private text(key: string): string {
-        return translate(this.language(), key);
-    }
-
-    private helper(name: string): string | undefined {
-        const key = `editor.${name}_helper`;
-        const helper = translate(this.language(), key);
-        return helper === key ? undefined : helper;
-    }
-
-    private language(): string {
-        return this.hass?.locale?.language ?? this.hass?.language ?? browserLanguage();
+        return translate(languageOf(this.hass), key);
     }
 }
 

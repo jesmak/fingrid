@@ -9,35 +9,39 @@ export interface HassEntity {
 }
 
 /** An entity's entry in the frontend's registry, which leaves out a disabled one. */
-export interface EntityRegistryEntry {
+interface EntityRegistryEntry {
     entity_id: string;
     device_id?: string | null;
     platform: string;
     translation_key?: string | null;
 }
 
-export interface DeviceRegistryEntry {
-    id: string;
-    name?: string | null;
-    name_by_user?: string | null;
-    via_device_id?: string | null;
-}
-
 export interface HomeAssistant {
     states: Record<string, HassEntity | undefined>;
     entities?: Record<string, EntityRegistryEntry | undefined>;
-    devices?: Record<string, DeviceRegistryEntry | undefined>;
     callWS?<T>(message: Record<string, unknown>): Promise<T>;
-    /** An entity's state as the frontend shows it, translated and with its unit. */
-    formatEntityState?(entity: HassEntity): string;
     language?: string;
-    /** `time_zone` is the user's choice between the browser's zone and the server's, `time_format` their clock's. */
-    locale?: { language?: string; time_zone?: "local" | "server"; time_format?: "language" | "system" | "12" | "24" };
+    /**
+     * The user's profile settings. `number_format` is "language", "system", "comma_decimal", "decimal_comma", "space_comma",
+     * "quote_decimal" or "none", and `time_zone` the browser's or the server's.
+     */
+    locale?: {
+        language?: string;
+        number_format?: string;
+        time_zone?: "local" | "server";
+        time_format?: "language" | "system" | "12" | "24";
+    };
     config?: { time_zone?: string };
     themes?: { darkMode?: boolean };
 }
 
 export interface LovelaceCardConfig {
     type: string;
+    [key: string]: unknown;
+}
+
+/** A tap, hold or double tap action, which Home Assistant's own handler reads. */
+export interface ActionConfig {
+    action: string;
     [key: string]: unknown;
 }

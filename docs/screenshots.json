@@ -4777,6 +4777,7 @@
             "cards": [
               {
                 "type": "custom:fingrid-card",
+                "title": "Production and forecast",
                 "show_status": false,
                 "show_totals": false,
                 "show_map": false

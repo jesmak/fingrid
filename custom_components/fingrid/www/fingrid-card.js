@@ -1,10 +1,10 @@
-/*! fingrid-card 1.0.0 | MIT License */
+/*! fingrid-card 2.0.0 | MIT License */
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __decorateClass = (decorators, target, key, kind) => {
   var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc(target, key) : target;
-  for (var i5 = decorators.length - 1, decorator; i5 >= 0; i5--)
-    if (decorator = decorators[i5])
+  for (var i7 = decorators.length - 1, decorator; i7 >= 0; i7--)
+    if (decorator = decorators[i7])
       result = (kind ? decorator(target, key, result) : decorator(result)) || result;
   if (kind && result) __defProp(target, key, result);
   return result;
@@ -16,16 +16,16 @@ var e = t.ShadowRoot && (void 0 === t.ShadyCSS || t.ShadyCSS.nativeShadow) && "a
 var s = /* @__PURE__ */ Symbol();
 var o = /* @__PURE__ */ new WeakMap();
 var n = class {
-  constructor(t3, e5, o6) {
+  constructor(t3, e7, o6) {
     if (this._$cssResult$ = true, o6 !== s) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
-    this.cssText = t3, this.t = e5;
+    this.cssText = t3, this.t = e7;
   }
   get styleSheet() {
     let t3 = this.o;
     const s4 = this.t;
     if (e && void 0 === t3) {
-      const e5 = void 0 !== s4 && 1 === s4.length;
-      e5 && (t3 = o.get(s4)), void 0 === t3 && ((this.o = t3 = new CSSStyleSheet()).replaceSync(this.cssText), e5 && o.set(s4, t3));
+      const e7 = void 0 !== s4 && 1 === s4.length;
+      e7 && (t3 = o.get(s4)), void 0 === t3 && ((this.o = t3 = new CSSStyleSheet()).replaceSync(this.cssText), e7 && o.set(s4, t3));
     }
     return t3;
   }
@@ -34,8 +34,8 @@ var n = class {
   }
 };
 var r = (t3) => new n("string" == typeof t3 ? t3 : t3 + "", void 0, s);
-var i = (t3, ...e5) => {
-  const o6 = 1 === t3.length ? t3[0] : e5.reduce((e6, s4, o7) => e6 + ((t4) => {
+var i = (t3, ...e7) => {
+  const o6 = 1 === t3.length ? t3[0] : e7.reduce((e8, s4, o7) => e8 + ((t4) => {
     if (true === t4._$cssResult$) return t4.cssText;
     if ("number" == typeof t4) return t4;
     throw Error("Value passed to 'css' function must be a 'css' function result: " + t4 + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
@@ -44,15 +44,15 @@ var i = (t3, ...e5) => {
 };
 var S = (s4, o6) => {
   if (e) s4.adoptedStyleSheets = o6.map((t3) => t3 instanceof CSSStyleSheet ? t3 : t3.styleSheet);
-  else for (const e5 of o6) {
+  else for (const e7 of o6) {
     const o7 = document.createElement("style"), n5 = t.litNonce;
-    void 0 !== n5 && o7.setAttribute("nonce", n5), o7.textContent = e5.cssText, s4.appendChild(o7);
+    void 0 !== n5 && o7.setAttribute("nonce", n5), o7.textContent = e7.cssText, s4.appendChild(o7);
   }
 };
 var c = e ? (t3) => t3 : (t3) => t3 instanceof CSSStyleSheet ? ((t4) => {
-  let e5 = "";
-  for (const s4 of t4.cssRules) e5 += s4.cssText;
-  return r(e5);
+  let e7 = "";
+  for (const s4 of t4.cssRules) e7 += s4.cssText;
+  return r(e7);
 })(t3) : t3;
 
 // node_modules/@lit/reactive-element/reactive-element.js
@@ -73,23 +73,23 @@ var u = { toAttribute(t3, s4) {
   }
   return t3;
 }, fromAttribute(t3, s4) {
-  let i5 = t3;
+  let i7 = t3;
   switch (s4) {
     case Boolean:
-      i5 = null !== t3;
+      i7 = null !== t3;
       break;
     case Number:
-      i5 = null === t3 ? null : Number(t3);
+      i7 = null === t3 ? null : Number(t3);
       break;
     case Object:
     case Array:
       try {
-        i5 = JSON.parse(t3);
+        i7 = JSON.parse(t3);
       } catch (t4) {
-        i5 = null;
+        i7 = null;
       }
   }
-  return i5;
+  return i7;
 } };
 var f = (t3, s4) => !i2(t3, s4);
 var b = { attribute: true, type: String, converter: u, reflect: false, useDefault: false, hasChanged: f };
@@ -103,19 +103,19 @@ var y = class extends HTMLElement {
   }
   static createProperty(t3, s4 = b) {
     if (s4.state && (s4.attribute = false), this._$Ei(), this.prototype.hasOwnProperty(t3) && ((s4 = Object.create(s4)).wrapped = true), this.elementProperties.set(t3, s4), !s4.noAccessor) {
-      const i5 = /* @__PURE__ */ Symbol(), h3 = this.getPropertyDescriptor(t3, i5, s4);
+      const i7 = /* @__PURE__ */ Symbol(), h3 = this.getPropertyDescriptor(t3, i7, s4);
       void 0 !== h3 && e2(this.prototype, t3, h3);
     }
   }
-  static getPropertyDescriptor(t3, s4, i5) {
-    const { get: e5, set: r6 } = h(this.prototype, t3) ?? { get() {
+  static getPropertyDescriptor(t3, s4, i7) {
+    const { get: e7, set: r6 } = h(this.prototype, t3) ?? { get() {
       return this[s4];
     }, set(t4) {
       this[s4] = t4;
     } };
-    return { get: e5, set(s5) {
-      const h3 = e5?.call(this);
-      r6?.call(this, s5), this.requestUpdate(t3, h3, i5);
+    return { get: e7, set(s5) {
+      const h3 = e7?.call(this);
+      r6?.call(this, s5), this.requestUpdate(t3, h3, i7);
     }, configurable: true, enumerable: true };
   }
   static getPropertyOptions(t3) {
@@ -130,31 +130,31 @@ var y = class extends HTMLElement {
     if (this.hasOwnProperty(d("finalized"))) return;
     if (this.finalized = true, this._$Ei(), this.hasOwnProperty(d("properties"))) {
       const t4 = this.properties, s4 = [...r2(t4), ...o2(t4)];
-      for (const i5 of s4) this.createProperty(i5, t4[i5]);
+      for (const i7 of s4) this.createProperty(i7, t4[i7]);
     }
     const t3 = this[Symbol.metadata];
     if (null !== t3) {
       const s4 = litPropertyMetadata.get(t3);
-      if (void 0 !== s4) for (const [t4, i5] of s4) this.elementProperties.set(t4, i5);
+      if (void 0 !== s4) for (const [t4, i7] of s4) this.elementProperties.set(t4, i7);
     }
     this._$Eh = /* @__PURE__ */ new Map();
     for (const [t4, s4] of this.elementProperties) {
-      const i5 = this._$Eu(t4, s4);
-      void 0 !== i5 && this._$Eh.set(i5, t4);
+      const i7 = this._$Eu(t4, s4);
+      void 0 !== i7 && this._$Eh.set(i7, t4);
     }
     this.elementStyles = this.finalizeStyles(this.styles);
   }
   static finalizeStyles(s4) {
-    const i5 = [];
+    const i7 = [];
     if (Array.isArray(s4)) {
-      const e5 = new Set(s4.flat(1 / 0).reverse());
-      for (const s5 of e5) i5.unshift(c(s5));
-    } else void 0 !== s4 && i5.push(c(s4));
-    return i5;
+      const e7 = new Set(s4.flat(1 / 0).reverse());
+      for (const s5 of e7) i7.unshift(c(s5));
+    } else void 0 !== s4 && i7.push(c(s4));
+    return i7;
   }
   static _$Eu(t3, s4) {
-    const i5 = s4.attribute;
-    return false === i5 ? void 0 : "string" == typeof i5 ? i5 : "string" == typeof t3 ? t3.toLowerCase() : void 0;
+    const i7 = s4.attribute;
+    return false === i7 ? void 0 : "string" == typeof i7 ? i7 : "string" == typeof t3 ? t3.toLowerCase() : void 0;
   }
   constructor() {
     super(), this._$Ep = void 0, this.isUpdatePending = false, this.hasUpdated = false, this._$Em = null, this._$Ev();
@@ -170,7 +170,7 @@ var y = class extends HTMLElement {
   }
   _$E_() {
     const t3 = /* @__PURE__ */ new Map(), s4 = this.constructor.elementProperties;
-    for (const i5 of s4.keys()) this.hasOwnProperty(i5) && (t3.set(i5, this[i5]), delete this[i5]);
+    for (const i7 of s4.keys()) this.hasOwnProperty(i7) && (t3.set(i7, this[i7]), delete this[i7]);
     t3.size > 0 && (this._$Ep = t3);
   }
   createRenderRoot() {
@@ -185,35 +185,35 @@ var y = class extends HTMLElement {
   disconnectedCallback() {
     this._$EO?.forEach((t3) => t3.hostDisconnected?.());
   }
-  attributeChangedCallback(t3, s4, i5) {
-    this._$AK(t3, i5);
+  attributeChangedCallback(t3, s4, i7) {
+    this._$AK(t3, i7);
   }
   _$ET(t3, s4) {
-    const i5 = this.constructor.elementProperties.get(t3), e5 = this.constructor._$Eu(t3, i5);
-    if (void 0 !== e5 && true === i5.reflect) {
-      const h3 = (void 0 !== i5.converter?.toAttribute ? i5.converter : u).toAttribute(s4, i5.type);
-      this._$Em = t3, null == h3 ? this.removeAttribute(e5) : this.setAttribute(e5, h3), this._$Em = null;
+    const i7 = this.constructor.elementProperties.get(t3), e7 = this.constructor._$Eu(t3, i7);
+    if (void 0 !== e7 && true === i7.reflect) {
+      const h3 = (void 0 !== i7.converter?.toAttribute ? i7.converter : u).toAttribute(s4, i7.type);
+      this._$Em = t3, null == h3 ? this.removeAttribute(e7) : this.setAttribute(e7, h3), this._$Em = null;
     }
   }
   _$AK(t3, s4) {
-    const i5 = this.constructor, e5 = i5._$Eh.get(t3);
-    if (void 0 !== e5 && this._$Em !== e5) {
-      const t4 = i5.getPropertyOptions(e5), h3 = "function" == typeof t4.converter ? { fromAttribute: t4.converter } : void 0 !== t4.converter?.fromAttribute ? t4.converter : u;
-      this._$Em = e5;
+    const i7 = this.constructor, e7 = i7._$Eh.get(t3);
+    if (void 0 !== e7 && this._$Em !== e7) {
+      const t4 = i7.getPropertyOptions(e7), h3 = "function" == typeof t4.converter ? { fromAttribute: t4.converter } : void 0 !== t4.converter?.fromAttribute ? t4.converter : u;
+      this._$Em = e7;
       const r6 = h3.fromAttribute(s4, t4.type);
-      this[e5] = r6 ?? this._$Ej?.get(e5) ?? r6, this._$Em = null;
+      this[e7] = r6 ?? this._$Ej?.get(e7) ?? r6, this._$Em = null;
     }
   }
-  requestUpdate(t3, s4, i5, e5 = false, h3) {
+  requestUpdate(t3, s4, i7, e7 = false, h3) {
     if (void 0 !== t3) {
       const r6 = this.constructor;
-      if (false === e5 && (h3 = this[t3]), i5 ?? (i5 = r6.getPropertyOptions(t3)), !((i5.hasChanged ?? f)(h3, s4) || i5.useDefault && i5.reflect && h3 === this._$Ej?.get(t3) && !this.hasAttribute(r6._$Eu(t3, i5)))) return;
-      this.C(t3, s4, i5);
+      if (false === e7 && (h3 = this[t3]), i7 ?? (i7 = r6.getPropertyOptions(t3)), !((i7.hasChanged ?? f)(h3, s4) || i7.useDefault && i7.reflect && h3 === this._$Ej?.get(t3) && !this.hasAttribute(r6._$Eu(t3, i7)))) return;
+      this.C(t3, s4, i7);
     }
     false === this.isUpdatePending && (this._$ES = this._$EP());
   }
-  C(t3, s4, { useDefault: i5, reflect: e5, wrapped: h3 }, r6) {
-    i5 && !(this._$Ej ?? (this._$Ej = /* @__PURE__ */ new Map())).has(t3) && (this._$Ej.set(t3, r6 ?? s4 ?? this[t3]), true !== h3 || void 0 !== r6) || (this._$AL.has(t3) || (this.hasUpdated || i5 || (s4 = void 0), this._$AL.set(t3, s4)), true === e5 && this._$Em !== t3 && (this._$Eq ?? (this._$Eq = /* @__PURE__ */ new Set())).add(t3));
+  C(t3, s4, { useDefault: i7, reflect: e7, wrapped: h3 }, r6) {
+    i7 && !(this._$Ej ?? (this._$Ej = /* @__PURE__ */ new Map())).has(t3) && (this._$Ej.set(t3, r6 ?? s4 ?? this[t3]), true !== h3 || void 0 !== r6) || (this._$AL.has(t3) || (this.hasUpdated || i7 || (s4 = void 0), this._$AL.set(t3, s4)), true === e7 && this._$Em !== t3 && (this._$Eq ?? (this._$Eq = /* @__PURE__ */ new Set())).add(t3));
   }
   async _$EP() {
     this.isUpdatePending = true;
@@ -236,9 +236,9 @@ var y = class extends HTMLElement {
         this._$Ep = void 0;
       }
       const t4 = this.constructor.elementProperties;
-      if (t4.size > 0) for (const [s5, i5] of t4) {
-        const { wrapped: t5 } = i5, e5 = this[s5];
-        true !== t5 || this._$AL.has(s5) || void 0 === e5 || this.C(s5, void 0, i5, e5);
+      if (t4.size > 0) for (const [s5, i7] of t4) {
+        const { wrapped: t5 } = i7, e7 = this[s5];
+        true !== t5 || this._$AL.has(s5) || void 0 === e7 || this.C(s5, void 0, i7, e7);
       }
     }
     let t3 = false;
@@ -300,7 +300,7 @@ var p2 = RegExp(`>|${f2}(?:([^\\s"'>=/]+)(${f2}*=${f2}*(?:[^
 var g = /'/g;
 var $ = /"/g;
 var y2 = /^(?:script|style|textarea|title)$/i;
-var x = (t3) => (i5, ...s4) => ({ _$litType$: t3, strings: i5, values: s4 });
+var x = (t3) => (i7, ...s4) => ({ _$litType$: t3, strings: i7, values: s4 });
 var b2 = x(1);
 var w = x(2);
 var T = x(3);
@@ -308,44 +308,44 @@ var E = /* @__PURE__ */ Symbol.for("lit-noChange");
 var A = /* @__PURE__ */ Symbol.for("lit-nothing");
 var C = /* @__PURE__ */ new WeakMap();
 var P = l2.createTreeWalker(l2, 129);
-function V(t3, i5) {
+function V(t3, i7) {
   if (!u2(t3) || !t3.hasOwnProperty("raw")) throw Error("invalid template strings array");
-  return void 0 !== e3 ? e3.createHTML(i5) : i5;
+  return void 0 !== e3 ? e3.createHTML(i7) : i7;
 }
-var N = (t3, i5) => {
-  const s4 = t3.length - 1, e5 = [];
-  let n5, l3 = 2 === i5 ? "<svg>" : 3 === i5 ? "<math>" : "", c4 = v;
-  for (let i6 = 0; i6 < s4; i6++) {
-    const s5 = t3[i6];
+var N = (t3, i7) => {
+  const s4 = t3.length - 1, e7 = [];
+  let n5, l3 = 2 === i7 ? "<svg>" : 3 === i7 ? "<math>" : "", c4 = v;
+  for (let i8 = 0; i8 < s4; i8++) {
+    const s5 = t3[i8];
     let a3, u3, d3 = -1, f3 = 0;
     for (; f3 < s5.length && (c4.lastIndex = f3, u3 = c4.exec(s5), null !== u3); ) f3 = c4.lastIndex, c4 === v ? "!--" === u3[1] ? c4 = _ : void 0 !== u3[1] ? c4 = m : void 0 !== u3[2] ? (y2.test(u3[2]) && (n5 = RegExp("</" + u3[2], "g")), c4 = p2) : void 0 !== u3[3] && (c4 = p2) : c4 === p2 ? ">" === u3[0] ? (c4 = n5 ?? v, d3 = -1) : void 0 === u3[1] ? d3 = -2 : (d3 = c4.lastIndex - u3[2].length, a3 = u3[1], c4 = void 0 === u3[3] ? p2 : '"' === u3[3] ? $ : g) : c4 === $ || c4 === g ? c4 = p2 : c4 === _ || c4 === m ? c4 = v : (c4 = p2, n5 = void 0);
-    const x2 = c4 === p2 && t3[i6 + 1].startsWith("/>") ? " " : "";
-    l3 += c4 === v ? s5 + r3 : d3 >= 0 ? (e5.push(a3), s5.slice(0, d3) + h2 + s5.slice(d3) + o3 + x2) : s5 + o3 + (-2 === d3 ? i6 : x2);
+    const x2 = c4 === p2 && t3[i8 + 1].startsWith("/>") ? " " : "";
+    l3 += c4 === v ? s5 + r3 : d3 >= 0 ? (e7.push(a3), s5.slice(0, d3) + h2 + s5.slice(d3) + o3 + x2) : s5 + o3 + (-2 === d3 ? i8 : x2);
   }
-  return [V(t3, l3 + (t3[s4] || "<?>") + (2 === i5 ? "</svg>" : 3 === i5 ? "</math>" : "")), e5];
+  return [V(t3, l3 + (t3[s4] || "<?>") + (2 === i7 ? "</svg>" : 3 === i7 ? "</math>" : "")), e7];
 };
 var S2 = class _S {
-  constructor({ strings: t3, _$litType$: i5 }, e5) {
+  constructor({ strings: t3, _$litType$: i7 }, e7) {
     let r6;
     this.parts = [];
     let l3 = 0, a3 = 0;
-    const u3 = t3.length - 1, d3 = this.parts, [f3, v2] = N(t3, i5);
-    if (this.el = _S.createElement(f3, e5), P.currentNode = this.el.content, 2 === i5 || 3 === i5) {
+    const u3 = t3.length - 1, d3 = this.parts, [f3, v2] = N(t3, i7);
+    if (this.el = _S.createElement(f3, e7), P.currentNode = this.el.content, 2 === i7 || 3 === i7) {
       const t4 = this.el.content.firstChild;
       t4.replaceWith(...t4.childNodes);
     }
     for (; null !== (r6 = P.nextNode()) && d3.length < u3; ) {
       if (1 === r6.nodeType) {
         if (r6.hasAttributes()) for (const t4 of r6.getAttributeNames()) if (t4.endsWith(h2)) {
-          const i6 = v2[a3++], s4 = r6.getAttribute(t4).split(o3), e6 = /([.?@])?(.*)/.exec(i6);
-          d3.push({ type: 1, index: l3, name: e6[2], strings: s4, ctor: "." === e6[1] ? I : "?" === e6[1] ? L : "@" === e6[1] ? z : H }), r6.removeAttribute(t4);
+          const i8 = v2[a3++], s4 = r6.getAttribute(t4).split(o3), e8 = /([.?@])?(.*)/.exec(i8);
+          d3.push({ type: 1, index: l3, name: e8[2], strings: s4, ctor: "." === e8[1] ? I : "?" === e8[1] ? L : "@" === e8[1] ? z : H }), r6.removeAttribute(t4);
         } else t4.startsWith(o3) && (d3.push({ type: 6, index: l3 }), r6.removeAttribute(t4));
         if (y2.test(r6.tagName)) {
-          const t4 = r6.textContent.split(o3), i6 = t4.length - 1;
-          if (i6 > 0) {
+          const t4 = r6.textContent.split(o3), i8 = t4.length - 1;
+          if (i8 > 0) {
             r6.textContent = s2 ? s2.emptyScript : "";
-            for (let s4 = 0; s4 < i6; s4++) r6.append(t4[s4], c3()), P.nextNode(), d3.push({ type: 2, index: ++l3 });
-            r6.append(t4[i6], c3());
+            for (let s4 = 0; s4 < i8; s4++) r6.append(t4[s4], c3()), P.nextNode(), d3.push({ type: 2, index: ++l3 });
+            r6.append(t4[i8], c3());
           }
         }
       } else if (8 === r6.nodeType) if (r6.data === n3) d3.push({ type: 2, index: l3 });
@@ -356,20 +356,20 @@ var S2 = class _S {
       l3++;
     }
   }
-  static createElement(t3, i5) {
+  static createElement(t3, i7) {
     const s4 = l2.createElement("template");
     return s4.innerHTML = t3, s4;
   }
 };
-function M(t3, i5, s4 = t3, e5) {
-  if (i5 === E) return i5;
-  let h3 = void 0 !== e5 ? s4._$Co?.[e5] : s4._$Cl;
-  const o6 = a2(i5) ? void 0 : i5._$litDirective$;
-  return h3?.constructor !== o6 && (h3?._$AO?.(false), void 0 === o6 ? h3 = void 0 : (h3 = new o6(t3), h3._$AT(t3, s4, e5)), void 0 !== e5 ? (s4._$Co ?? (s4._$Co = []))[e5] = h3 : s4._$Cl = h3), void 0 !== h3 && (i5 = M(t3, h3._$AS(t3, i5.values), h3, e5)), i5;
+function M(t3, i7, s4 = t3, e7) {
+  if (i7 === E) return i7;
+  let h3 = void 0 !== e7 ? s4._$Co?.[e7] : s4._$Cl;
+  const o6 = a2(i7) ? void 0 : i7._$litDirective$;
+  return h3?.constructor !== o6 && (h3?._$AO?.(false), void 0 === o6 ? h3 = void 0 : (h3 = new o6(t3), h3._$AT(t3, s4, e7)), void 0 !== e7 ? (s4._$Co ?? (s4._$Co = []))[e7] = h3 : s4._$Cl = h3), void 0 !== h3 && (i7 = M(t3, h3._$AS(t3, i7.values), h3, e7)), i7;
 }
 var R = class {
-  constructor(t3, i5) {
-    this._$AV = [], this._$AN = void 0, this._$AD = t3, this._$AM = i5;
+  constructor(t3, i7) {
+    this._$AV = [], this._$AN = void 0, this._$AD = t3, this._$AM = i7;
   }
   get parentNode() {
     return this._$AM.parentNode;
@@ -378,34 +378,34 @@ var R = class {
     return this._$AM._$AU;
   }
   u(t3) {
-    const { el: { content: i5 }, parts: s4 } = this._$AD, e5 = (t3?.creationScope ?? l2).importNode(i5, true);
-    P.currentNode = e5;
+    const { el: { content: i7 }, parts: s4 } = this._$AD, e7 = (t3?.creationScope ?? l2).importNode(i7, true);
+    P.currentNode = e7;
     let h3 = P.nextNode(), o6 = 0, n5 = 0, r6 = s4[0];
     for (; void 0 !== r6; ) {
       if (o6 === r6.index) {
-        let i6;
-        2 === r6.type ? i6 = new k(h3, h3.nextSibling, this, t3) : 1 === r6.type ? i6 = new r6.ctor(h3, r6.name, r6.strings, this, t3) : 6 === r6.type && (i6 = new Z(h3, this, t3)), this._$AV.push(i6), r6 = s4[++n5];
+        let i8;
+        2 === r6.type ? i8 = new k(h3, h3.nextSibling, this, t3) : 1 === r6.type ? i8 = new r6.ctor(h3, r6.name, r6.strings, this, t3) : 6 === r6.type && (i8 = new Z(h3, this, t3)), this._$AV.push(i8), r6 = s4[++n5];
       }
       o6 !== r6?.index && (h3 = P.nextNode(), o6++);
     }
-    return P.currentNode = l2, e5;
+    return P.currentNode = l2, e7;
   }
   p(t3) {
-    let i5 = 0;
-    for (const s4 of this._$AV) void 0 !== s4 && (void 0 !== s4.strings ? (s4._$AI(t3, s4, i5), i5 += s4.strings.length - 2) : s4._$AI(t3[i5])), i5++;
+    let i7 = 0;
+    for (const s4 of this._$AV) void 0 !== s4 && (void 0 !== s4.strings ? (s4._$AI(t3, s4, i7), i7 += s4.strings.length - 2) : s4._$AI(t3[i7])), i7++;
   }
 };
 var k = class _k {
   get _$AU() {
     return this._$AM?._$AU ?? this._$Cv;
   }
-  constructor(t3, i5, s4, e5) {
-    this.type = 2, this._$AH = A, this._$AN = void 0, this._$AA = t3, this._$AB = i5, this._$AM = s4, this.options = e5, this._$Cv = e5?.isConnected ?? true;
+  constructor(t3, i7, s4, e7) {
+    this.type = 2, this._$AH = A, this._$AN = void 0, this._$AA = t3, this._$AB = i7, this._$AM = s4, this.options = e7, this._$Cv = e7?.isConnected ?? true;
   }
   get parentNode() {
     let t3 = this._$AA.parentNode;
-    const i5 = this._$AM;
-    return void 0 !== i5 && 11 === t3?.nodeType && (t3 = i5.parentNode), t3;
+    const i7 = this._$AM;
+    return void 0 !== i7 && 11 === t3?.nodeType && (t3 = i7.parentNode), t3;
   }
   get startNode() {
     return this._$AA;
@@ -413,8 +413,8 @@ var k = class _k {
   get endNode() {
     return this._$AB;
   }
-  _$AI(t3, i5 = this) {
-    t3 = M(this, t3, i5), a2(t3) ? t3 === A || null == t3 || "" === t3 ? (this._$AH !== A && this._$AR(), this._$AH = A) : t3 !== this._$AH && t3 !== E && this._(t3) : void 0 !== t3._$litType$ ? this.$(t3) : void 0 !== t3.nodeType ? this.T(t3) : d2(t3) ? this.k(t3) : this._(t3);
+  _$AI(t3, i7 = this) {
+    t3 = M(this, t3, i7), a2(t3) ? t3 === A || null == t3 || "" === t3 ? (this._$AH !== A && this._$AR(), this._$AH = A) : t3 !== this._$AH && t3 !== E && this._(t3) : void 0 !== t3._$litType$ ? this.$(t3) : void 0 !== t3.nodeType ? this.T(t3) : d2(t3) ? this.k(t3) : this._(t3);
   }
   O(t3) {
     return this._$AA.parentNode.insertBefore(t3, this._$AB);
@@ -426,23 +426,23 @@ var k = class _k {
     this._$AH !== A && a2(this._$AH) ? this._$AA.nextSibling.data = t3 : this.T(l2.createTextNode(t3)), this._$AH = t3;
   }
   $(t3) {
-    const { values: i5, _$litType$: s4 } = t3, e5 = "number" == typeof s4 ? this._$AC(t3) : (void 0 === s4.el && (s4.el = S2.createElement(V(s4.h, s4.h[0]), this.options)), s4);
-    if (this._$AH?._$AD === e5) this._$AH.p(i5);
+    const { values: i7, _$litType$: s4 } = t3, e7 = "number" == typeof s4 ? this._$AC(t3) : (void 0 === s4.el && (s4.el = S2.createElement(V(s4.h, s4.h[0]), this.options)), s4);
+    if (this._$AH?._$AD === e7) this._$AH.p(i7);
     else {
-      const t4 = new R(e5, this), s5 = t4.u(this.options);
-      t4.p(i5), this.T(s5), this._$AH = t4;
+      const t4 = new R(e7, this), s5 = t4.u(this.options);
+      t4.p(i7), this.T(s5), this._$AH = t4;
     }
   }
   _$AC(t3) {
-    let i5 = C.get(t3.strings);
-    return void 0 === i5 && C.set(t3.strings, i5 = new S2(t3)), i5;
+    let i7 = C.get(t3.strings);
+    return void 0 === i7 && C.set(t3.strings, i7 = new S2(t3)), i7;
   }
   k(t3) {
     u2(this._$AH) || (this._$AH = [], this._$AR());
-    const i5 = this._$AH;
-    let s4, e5 = 0;
-    for (const h3 of t3) e5 === i5.length ? i5.push(s4 = new _k(this.O(c3()), this.O(c3()), this, this.options)) : s4 = i5[e5], s4._$AI(h3), e5++;
-    e5 < i5.length && (this._$AR(s4 && s4._$AB.nextSibling, e5), i5.length = e5);
+    const i7 = this._$AH;
+    let s4, e7 = 0;
+    for (const h3 of t3) e7 === i7.length ? i7.push(s4 = new _k(this.O(c3()), this.O(c3()), this, this.options)) : s4 = i7[e7], s4._$AI(h3), e7++;
+    e7 < i7.length && (this._$AR(s4 && s4._$AB.nextSibling, e7), i7.length = e7);
   }
   _$AR(t3 = this._$AA.nextSibling, s4) {
     for (this._$AP?.(false, true, s4); t3 !== this._$AB; ) {
@@ -461,19 +461,19 @@ var H = class {
   get _$AU() {
     return this._$AM._$AU;
   }
-  constructor(t3, i5, s4, e5, h3) {
-    this.type = 1, this._$AH = A, this._$AN = void 0, this.element = t3, this.name = i5, this._$AM = e5, this.options = h3, s4.length > 2 || "" !== s4[0] || "" !== s4[1] ? (this._$AH = Array(s4.length - 1).fill(new String()), this.strings = s4) : this._$AH = A;
+  constructor(t3, i7, s4, e7, h3) {
+    this.type = 1, this._$AH = A, this._$AN = void 0, this.element = t3, this.name = i7, this._$AM = e7, this.options = h3, s4.length > 2 || "" !== s4[0] || "" !== s4[1] ? (this._$AH = Array(s4.length - 1).fill(new String()), this.strings = s4) : this._$AH = A;
   }
-  _$AI(t3, i5 = this, s4, e5) {
+  _$AI(t3, i7 = this, s4, e7) {
     const h3 = this.strings;
     let o6 = false;
-    if (void 0 === h3) t3 = M(this, t3, i5, 0), o6 = !a2(t3) || t3 !== this._$AH && t3 !== E, o6 && (this._$AH = t3);
+    if (void 0 === h3) t3 = M(this, t3, i7, 0), o6 = !a2(t3) || t3 !== this._$AH && t3 !== E, o6 && (this._$AH = t3);
     else {
-      const e6 = t3;
+      const e8 = t3;
       let n5, r6;
-      for (t3 = h3[0], n5 = 0; n5 < h3.length - 1; n5++) r6 = M(this, e6[s4 + n5], i5, n5), r6 === E && (r6 = this._$AH[n5]), o6 || (o6 = !a2(r6) || r6 !== this._$AH[n5]), r6 === A ? t3 = A : t3 !== A && (t3 += (r6 ?? "") + h3[n5 + 1]), this._$AH[n5] = r6;
+      for (t3 = h3[0], n5 = 0; n5 < h3.length - 1; n5++) r6 = M(this, e8[s4 + n5], i7, n5), r6 === E && (r6 = this._$AH[n5]), o6 || (o6 = !a2(r6) || r6 !== this._$AH[n5]), r6 === A ? t3 = A : t3 !== A && (t3 += (r6 ?? "") + h3[n5 + 1]), this._$AH[n5] = r6;
     }
-    o6 && !e5 && this.j(t3);
+    o6 && !e7 && this.j(t3);
   }
   j(t3) {
     t3 === A ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t3 ?? "");
@@ -496,21 +496,21 @@ var L = class extends H {
   }
 };
 var z = class extends H {
-  constructor(t3, i5, s4, e5, h3) {
-    super(t3, i5, s4, e5, h3), this.type = 5;
+  constructor(t3, i7, s4, e7, h3) {
+    super(t3, i7, s4, e7, h3), this.type = 5;
   }
-  _$AI(t3, i5 = this) {
-    if ((t3 = M(this, t3, i5, 0) ?? A) === E) return;
-    const s4 = this._$AH, e5 = t3 === A && s4 !== A || t3.capture !== s4.capture || t3.once !== s4.once || t3.passive !== s4.passive, h3 = t3 !== A && (s4 === A || e5);
-    e5 && this.element.removeEventListener(this.name, this, s4), h3 && this.element.addEventListener(this.name, this, t3), this._$AH = t3;
+  _$AI(t3, i7 = this) {
+    if ((t3 = M(this, t3, i7, 0) ?? A) === E) return;
+    const s4 = this._$AH, e7 = t3 === A && s4 !== A || t3.capture !== s4.capture || t3.once !== s4.once || t3.passive !== s4.passive, h3 = t3 !== A && (s4 === A || e7);
+    e7 && this.element.removeEventListener(this.name, this, s4), h3 && this.element.addEventListener(this.name, this, t3), this._$AH = t3;
   }
   handleEvent(t3) {
     "function" == typeof this._$AH ? this._$AH.call(this.options?.host ?? this.element, t3) : this._$AH.handleEvent(t3);
   }
 };
 var Z = class {
-  constructor(t3, i5, s4) {
-    this.element = t3, this.type = 6, this._$AN = void 0, this._$AM = i5, this.options = s4;
+  constructor(t3, i7, s4) {
+    this.element = t3, this.type = 6, this._$AN = void 0, this._$AM = i7, this.options = s4;
   }
   get _$AU() {
     return this._$AM._$AU;
@@ -521,12 +521,12 @@ var Z = class {
 };
 var B = t2.litHtmlPolyfillSupport;
 B?.(S2, k), (t2.litHtmlVersions ?? (t2.litHtmlVersions = [])).push("3.3.3");
-var D = (t3, i5, s4) => {
-  const e5 = s4?.renderBefore ?? i5;
-  let h3 = e5._$litPart$;
+var D = (t3, i7, s4) => {
+  const e7 = s4?.renderBefore ?? i7;
+  let h3 = e7._$litPart$;
   if (void 0 === h3) {
     const t4 = s4?.renderBefore ?? null;
-    e5._$litPart$ = h3 = new k(i5.insertBefore(c3(), t4), t4, void 0, s4 ?? {});
+    e7._$litPart$ = h3 = new k(i7.insertBefore(c3(), t4), t4, void 0, s4 ?? {});
   }
   return h3._$AI(t3), h3;
 };
@@ -563,32 +563,32 @@ o4?.({ LitElement: i4 });
 
 // node_modules/@lit/reactive-element/decorators/property.js
 var o5 = { attribute: true, type: String, converter: u, reflect: false, hasChanged: f };
-var r4 = (t3 = o5, e5, r6) => {
-  const { kind: n5, metadata: i5 } = r6;
-  let s4 = globalThis.litPropertyMetadata.get(i5);
-  if (void 0 === s4 && globalThis.litPropertyMetadata.set(i5, s4 = /* @__PURE__ */ new Map()), "setter" === n5 && ((t3 = Object.create(t3)).wrapped = true), s4.set(r6.name, t3), "accessor" === n5) {
+var r4 = (t3 = o5, e7, r6) => {
+  const { kind: n5, metadata: i7 } = r6;
+  let s4 = globalThis.litPropertyMetadata.get(i7);
+  if (void 0 === s4 && globalThis.litPropertyMetadata.set(i7, s4 = /* @__PURE__ */ new Map()), "setter" === n5 && ((t3 = Object.create(t3)).wrapped = true), s4.set(r6.name, t3), "accessor" === n5) {
     const { name: o6 } = r6;
     return { set(r7) {
-      const n6 = e5.get.call(this);
-      e5.set.call(this, r7), this.requestUpdate(o6, n6, t3, true, r7);
-    }, init(e6) {
-      return void 0 !== e6 && this.C(o6, void 0, t3, e6), e6;
+      const n6 = e7.get.call(this);
+      e7.set.call(this, r7), this.requestUpdate(o6, n6, t3, true, r7);
+    }, init(e8) {
+      return void 0 !== e8 && this.C(o6, void 0, t3, e8), e8;
     } };
   }
   if ("setter" === n5) {
     const { name: o6 } = r6;
     return function(r7) {
       const n6 = this[o6];
-      e5.call(this, r7), this.requestUpdate(o6, n6, t3, true, r7);
+      e7.call(this, r7), this.requestUpdate(o6, n6, t3, true, r7);
     };
   }
   throw Error("Unsupported decorator location: " + n5);
 };
 function n4(t3) {
-  return (e5, o6) => "object" == typeof o6 ? r4(t3, e5, o6) : ((t4, e6, o7) => {
-    const r6 = e6.hasOwnProperty(o7);
-    return e6.constructor.createProperty(o7, t4), r6 ? Object.getOwnPropertyDescriptor(e6, o7) : void 0;
-  })(t3, e5, o6);
+  return (e7, o6) => "object" == typeof o6 ? r4(t3, e7, o6) : ((t4, e8, o7) => {
+    const r6 = e8.hasOwnProperty(o7);
+    return e8.constructor.createProperty(o7, t4), r6 ? Object.getOwnPropertyDescriptor(e8, o7) : void 0;
+  })(t3, e7, o6);
 }
 
 // node_modules/@lit/reactive-element/decorators/state.js
@@ -596,27 +596,359 @@ function r5(r6) {
   return n4({ ...r6, state: true, attribute: false });
 }
 
+// node_modules/lit-html/directive.js
+var e5 = (t3) => (...e7) => ({ _$litDirective$: t3, values: e7 });
+var i5 = class {
+  constructor(t3) {
+  }
+  get _$AU() {
+    return this._$AM._$AU;
+  }
+  _$AT(t3, e7, i7) {
+    this._$Ct = t3, this._$AM = e7, this._$Ci = i7;
+  }
+  _$AS(t3, e7) {
+    return this.update(t3, e7);
+  }
+  update(t3, e7) {
+    return this.render(...e7);
+  }
+};
+
+// node_modules/lit-html/directives/guard.js
+var e6 = {};
+var i6 = e5(class extends i5 {
+  constructor() {
+    super(...arguments), this.ot = e6;
+  }
+  render(r6, t3) {
+    return t3();
+  }
+  update(t3, [s4, e7]) {
+    if (Array.isArray(s4)) {
+      if (Array.isArray(this.ot) && this.ot.length === s4.length && s4.every((r6, t4) => r6 === this.ot[t4])) return E;
+    } else if (this.ot === s4) return E;
+    return this.ot = Array.isArray(s4) ? Array.from(s4) : s4, this.render(s4, e7);
+  }
+});
+
+// src/actions.ts
+var HOLD_MS = 500;
+var DOUBLE_TAP_MS = 250;
+function hasAction(action) {
+  return action !== void 0 && action.action !== "none";
+}
+function isTappable(config) {
+  return config.tap_action === void 0 || hasAction(config.tap_action) || hasAction(config.hold_action) || hasAction(config.double_tap_action);
+}
+var GestureDetector = class {
+  constructor(config, fire) {
+    this.config = config;
+    this.fire = fire;
+    this.held = false;
+  }
+  pointerDown(event) {
+    this.held = false;
+    clearTimeout(this.holdTimer);
+    if (event.button === 0 && hasAction(this.config()?.hold_action)) {
+      this.holdTimer = setTimeout(() => {
+        this.held = true;
+        this.fire("hold");
+      }, HOLD_MS);
+    }
+  }
+  pointerUp() {
+    clearTimeout(this.holdTimer);
+  }
+  click() {
+    if (this.held) {
+      this.held = false;
+      return;
+    }
+    if (!hasAction(this.config()?.double_tap_action)) {
+      this.fire("tap");
+      return;
+    }
+    if (this.tapTimer !== void 0) {
+      clearTimeout(this.tapTimer);
+      this.tapTimer = void 0;
+      this.fire("double_tap");
+      return;
+    }
+    this.tapTimer = setTimeout(() => {
+      this.tapTimer = void 0;
+      this.fire("tap");
+    }, DOUBLE_TAP_MS);
+  }
+  dispose() {
+    clearTimeout(this.holdTimer);
+    clearTimeout(this.tapTimer);
+    this.tapTimer = void 0;
+  }
+};
+
+// src/fingrid.ts
+function fingridSensors(hass) {
+  const found = {};
+  for (const entry of Object.values(hass.entities ?? {})) {
+    if (entry?.platform === "fingrid" && entry.translation_key) {
+      found[entry.translation_key] = entry.entity_id;
+    }
+  }
+  return found;
+}
+function value(hass, sensors, key) {
+  const entity = sensors[key] ? hass.states[sensors[key]] : void 0;
+  if (!entity || entity.state === "" || entity.state === "unavailable" || entity.state === "unknown") {
+    return void 0;
+  }
+  const parsed = Number(entity.state);
+  return Number.isFinite(parsed) ? parsed : void 0;
+}
+var BORDERS = [
+  {
+    key: "export_norway",
+    name: "norway",
+    from: [27.1, 70.15],
+    to: [27.1, 71.3],
+    out: "up",
+    label: { top: 4, x: 154, align: "start" }
+  },
+  {
+    key: "export_northern_sweden",
+    name: "northern_sweden",
+    from: [24, 65.95],
+    to: [22.3, 65.95],
+    out: "left",
+    label: { top: 136, x: 110, align: "end" }
+  },
+  {
+    key: "export_central_sweden",
+    name: "central_sweden",
+    from: [21.3, 61.75],
+    to: [19.6, 61.75],
+    out: "left",
+    label: { top: 189, x: 78, align: "end" }
+  },
+  {
+    key: "export_estonia",
+    name: "estonia",
+    from: [24.9, 60.05],
+    to: [24.9, 58.95],
+    out: "down",
+    label: { top: 266, x: 131, align: "start" }
+  }
+];
+var ALAND = {
+  key: "export_aland_sweden",
+  name: "aland_sweden",
+  from: [19.6, 60.2],
+  to: [18, 60.2],
+  out: "left",
+  label: { top: 268, x: 56, align: "middle" }
+};
+var ALAND_ISLAND = [
+  [19.65, 60.08],
+  [19.95, 59.98],
+  [20.3, 60.06],
+  [20.38, 60.22],
+  [20.15, 60.4],
+  [19.78, 60.38],
+  [19.56, 60.24]
+];
+var MIX = ["nuclear", "hydro", "wind", "district_heating_cogeneration", "industrial_cogeneration", "reserve_and_small_scale"];
+function mixShares(hass, sensors) {
+  const readings = MIX.filter((key) => sensors[key]).map((key) => ({ key, value: value(hass, sensors, key) }));
+  const total = readings.reduce((sum, reading) => sum + Math.max(0, reading.value ?? 0), 0);
+  return readings.map((reading) => ({ ...reading, share: total > 0 ? Math.max(0, reading.value ?? 0) / total : 0 }));
+}
+function arrowWidth(megawatts) {
+  return 2 + Math.min(Math.abs(megawatts), 1500) / 1500 * 6;
+}
+var FORECASTS = ["wind_forecast", "solar_forecast", "consumption_forecast"];
+function forecastPoints(response) {
+  const rows = response?.forecast;
+  if (!Array.isArray(rows)) {
+    return [];
+  }
+  return rows.map((row) => ({
+    start: Date.parse(String(row?.start)),
+    // Number(null) would be 0, a value no row has.
+    value: typeof row?.value === "number" ? row.value : Number.NaN
+  })).filter((point) => Number.isFinite(point.start) && Number.isFinite(point.value)).sort((a3, b3) => a3.start - b3.start);
+}
+function chartTop(series) {
+  const highest = Math.max(0, ...series.flat().map((point) => point.value));
+  return Math.max(2e3, Math.ceil(highest / 0.82 / 2e3) * 2e3);
+}
+function polyline(points, start, end, top, width, height) {
+  const span = Math.max(1, end - start);
+  return points.filter((point) => point.start >= start && point.start <= end).map((point) => `${round((point.start - start) / span * width)},${round(height - Math.max(0, point.value) / top * height)}`).join(" ");
+}
+var round = (n5) => Math.round(n5 * 10) / 10;
+function severity(state) {
+  switch (state) {
+    case "normal":
+      return "ok";
+    case "weakened":
+    case "possible":
+      return "warning";
+    case "endangered":
+    case "blackout":
+    case "high_risk":
+    case "shortage":
+      return "error";
+    case "restoring":
+      return "info";
+    default:
+      return "none";
+  }
+}
+var STATUS_ICONS = { power_system_state: "mdi:transmission-tower", shortage_status: "mdi:flash-alert" };
+var WORST_FIRST = ["error", "warning", "info"];
+function gridStatus(hass, sensors) {
+  const found = Object.entries(STATUS_ICONS).flatMap(([key, icon]) => {
+    const entity = sensors[key];
+    const state = entity ? hass.states[entity]?.state : void 0;
+    return entity ? [{ entity, tone: severity(state), text: state ?? "", icon }] : [];
+  });
+  const problems = found.filter(({ tone }) => WORST_FIRST.includes(tone));
+  if (problems.length) {
+    return problems.sort((a3, b3) => WORST_FIRST.indexOf(a3.tone) - WORST_FIRST.indexOf(b3.tone));
+  }
+  const unknown = found.find(({ tone }) => tone === "none");
+  return unknown ? [{ ...unknown, text: "unknown", icon: "mdi:help-circle-outline" }] : found.slice(0, 1).map((status) => ({ ...status, text: "normal", icon: "mdi:check-circle-outline" }));
+}
+
+// src/chart.ts
+var WIDTH = 300;
+var HEIGHT = 100;
+var QUARTER = 9e5;
+function chartOf(series, now, midnights) {
+  const ahead = series.map((one) => ({ ...one, points: one.points.filter((point) => point.start + QUARTER > now) }));
+  const times = [...new Set(ahead.flatMap((one) => one.points.map((point) => point.start)))].sort((a3, b3) => a3 - b3);
+  if (times.length < 2) {
+    return void 0;
+  }
+  const days = midnights(times[0], times[times.length - 1]).map((at) => ({ at, x: share(times, at) }));
+  return { series: ahead, times, days, top: chartTop(ahead.map((one) => one.points)) };
+}
+function share(times, at) {
+  const [start, end] = [times[0], times[times.length - 1]];
+  return (at - start) / (end - start);
+}
+function timeAt({ times }, x2) {
+  const [start, end] = [times[0], times[times.length - 1]];
+  const at = start + Math.min(Math.max(x2, 0), 1) * (end - start);
+  return times.reduce((best, time) => Math.abs(time - at) < Math.abs(best - at) ? time : best);
+}
+function curves({ series, times, days, top }) {
+  const [start, end] = [times[0], times[times.length - 1]];
+  return b2`<svg viewBox="0 0 ${WIDTH} ${HEIGHT}" preserveAspectRatio="none" aria-hidden="true">
+        ${w`<line class="grid" x1="0" x2=${WIDTH} y1=${HEIGHT / 2} y2=${HEIGHT / 2}></line>
+            ${days.map(({ x: x2 }) => w`<line class="grid" x1=${x2 * WIDTH} x2=${x2 * WIDTH} y1="0" y2=${HEIGHT}></line>`)}
+            ${series.map(
+    ({ points, color }) => w`<polyline class="series" style="stroke: ${color}" points=${polyline(points, start, end, top, WIDTH, HEIGHT)}></polyline>`
+  )}`}
+    </svg>`;
+}
+
+// src/editor-parts.ts
+function helperOf(text, name) {
+  const key = `editor.${name}_helper`;
+  const helper = text(key);
+  return helper === key ? void 0 : helper;
+}
+function dropdown(name, values, text) {
+  return {
+    name,
+    required: true,
+    selector: { select: { mode: "dropdown", options: values.map((value2) => ({ value: value2, label: text(`editor.${name}_${value2}`) })) } }
+  };
+}
+function layoutField(layouts, text) {
+  return dropdown("layout", layouts, text);
+}
+function interactionsSection() {
+  return {
+    type: "expandable",
+    name: "interactions",
+    flatten: true,
+    schema: [
+      { name: "tap_action", selector: { ui_action: { default_action: "more-info" } } },
+      { name: "hold_action", selector: { ui_action: { default_action: "none" } } },
+      { name: "double_tap_action", selector: { ui_action: { default_action: "none" } } }
+    ]
+  };
+}
+function shownField(offered2, label) {
+  return {
+    name: "shown",
+    selector: { select: { multiple: true, mode: "list", options: offered2.map((value2) => ({ value: value2, label: label(value2) })) } }
+  };
+}
+var TYPING_MS = 350;
+function typedOnly(after, before, texts) {
+  const a3 = after ?? {};
+  const b3 = before ?? {};
+  const changed = [.../* @__PURE__ */ new Set([...Object.keys(a3), ...Object.keys(b3)])].filter((key) => JSON.stringify(a3[key]) !== JSON.stringify(b3[key]));
+  return changed.length > 0 && changed.every((key) => texts.includes(key));
+}
+var Typing = class {
+  constructor(host, send) {
+    this.send = send;
+    host.addEventListener("focusout", () => {
+      if (this.pending !== void 0) this.now();
+    });
+  }
+  /** A change made: a typed one waits, any other goes now. */
+  changed(typed) {
+    window.clearTimeout(this.pending);
+    if (typed) this.pending = window.setTimeout(() => this.now(), TYPING_MS);
+    else this.now();
+  }
+  now() {
+    window.clearTimeout(this.pending);
+    this.pending = void 0;
+    this.send();
+  }
+};
+
 // src/localize/languages/en.json
 var en_default = {
   common: {
     name: "Fingrid",
-    description: "Finland's electricity production, consumption, cross-border flows and grid state, from the Fingrid integration",
+    description: "Finland's electricity production, consumption, cross-border flows and grid state, from the Fingrid integration"
+  },
+  errors: {
     invalid_configuration: "Invalid configuration",
-    invalid_height: "Invalid height. height and max_height must be positive numbers of pixels, and height_mode auto, fixed or max.",
-    invalid_row_step: "Invalid rounding. row_step must be full or half.",
-    not_found: "The Fingrid integration isn't set up"
+    removed_options: "These options are no longer used, {options}. Remove them. The README's upgrade section has more.",
+    invalid_layout: "layout is either full or line",
+    invalid_chart_rows: "chart_rows is a whole number from 2 to 8",
+    invalid_height: "height is the card's height in pixels, a number above zero"
+  },
+  card: {
+    not_found: "The Fingrid integration isn't set up",
+    close: "Close",
+    map: "Finland's cross-border electricity flows"
   },
   status: {
-    power_system_state: "Power system state",
-    shortage_status: "Electricity shortage"
+    normal: "Normal",
+    grid_normal: "Grid normal",
+    unknown: "Status unknown",
+    weakened: "Grid weakened",
+    endangered: "Grid endangered",
+    blackout: "Serious disturbance",
+    restoring: "Grid recovering",
+    possible: "Shortage possible",
+    high_risk: "High shortage risk",
+    shortage: "Electricity shortage"
   },
   totals: {
     production: "Production",
     consumption: "Consumption",
-    net_export: "Net export"
-  },
-  map: {
-    label: "Finland's cross-border electricity flows"
+    net_export: "Net export",
+    net_import: "Net import"
   },
   borders: {
     norway: "Norway",
@@ -636,30 +968,41 @@ var en_default = {
     reserve_and_small_scale: "Other"
   },
   forecast: {
+    label: "Forecasts of wind power, solar power and consumption",
     wind_forecast: "Wind",
     solar_forecast: "Solar",
     consumption_forecast: "Consumption",
     unavailable: "The forecast isn't available"
   },
   details: {
-    emission: "Emission factor {value} gCO\u2082/kWh",
-    non_fossil: "Non-fossil {value} %",
-    batteries: "Batteries charging {charging} MW, discharging {discharging} MW"
+    emission_factor_consumption: "Emission factor",
+    non_fossil_share: "Non-fossil",
+    battery_charging: "Battery charging",
+    battery_discharging: "Battery output"
   },
   editor: {
-    show_status: "Grid state and electricity shortage",
-    show_totals: "Production, consumption and net export",
+    layout: "Layout",
+    layout_full: "Full",
+    layout_line: "Line",
+    layout_helper: "The line shows the grid's status, and a tap on it opens the whole card",
+    title: "Title",
+    title_helper: "Left empty, the title shown is Fingrid. If a space is set as its content, the title is hidden.",
+    icon: "Icon",
+    shown: "Details shown",
+    show_status: "Grid status",
+    show_totals: "Production, consumption and net flow",
     show_map: "Map of the cross-border flows",
     show_borders: "Cross-border flows as a list",
-    show_aland: "\xC5land\u2013Sweden",
-    show_aland_helper: "\xC5land belongs to the Swedish bidding zone SE3, so this flow isn't across Finland's border. Shown while its sensor is enabled.",
+    show_aland: "Flow between \xC5land and Sweden",
     show_mix: "Production by type",
     show_forecast: "Forecasts for three days",
     show_details: "Emission factor, non-fossil share and batteries",
-    row_step: "Rounding in a sections view",
-    row_step_helper: "With automatic row height, the card's height is rounded up to whole rows, or to half rows to save space.",
-    row_step_full: "Whole rows",
-    row_step_half: "Half rows"
+    chart_rows: "Height of the chart, in rows",
+    chart_rows_helper: "Rows mean the rows of a sections view",
+    interactions: "Interactions",
+    tap_action: "Tap",
+    hold_action: "Hold",
+    double_tap_action: "Double tap"
   }
 };
 
@@ -667,23 +1010,37 @@ var en_default = {
 var fi_default = {
   common: {
     name: "Fingrid",
-    description: "Suomen s\xE4hk\xF6n tuotanto, kulutus, rajasiirrot ja s\xE4hk\xF6j\xE4rjestelm\xE4n tila Fingrid-integraatiosta",
-    invalid_configuration: "Virheelliset asetukset",
-    invalid_height: "Virheellinen korkeus. Korkeuksien (height ja max_height) on oltava positiivisia lukuja pikselein\xE4, ja korkeustilan (height_mode) auto, fixed tai max.",
-    invalid_row_step: "Virheellinen py\xF6ristys. Py\xF6ristyksen (row_step) on oltava full tai half.",
-    not_found: "Fingrid-integraatiota ei ole lis\xE4tty"
+    description: "Suomen s\xE4hk\xF6n tuotanto, kulutus, rajasiirrot ja s\xE4hk\xF6j\xE4rjestelm\xE4n tila Fingrid-integraatiosta"
+  },
+  errors: {
+    invalid_configuration: "Virheellinen m\xE4\xE4ritys",
+    removed_options: "N\xE4m\xE4 asetukset eiv\xE4t ole en\xE4\xE4 k\xE4yt\xF6ss\xE4, {options}. Poista ne. Lis\xE4tietoja README:n p\xE4ivitysosiosta.",
+    invalid_layout: "layout on joko full tai line",
+    invalid_chart_rows: "chart_rows on kokonaisluku v\xE4lilt\xE4 2\u20138",
+    invalid_height: "height on kortin korkeus pikselein\xE4, nollaa suurempi luku"
+  },
+  card: {
+    not_found: "Fingrid-integraatiota ei ole lis\xE4tty",
+    close: "Sulje",
+    map: "Suomen rajasiirrot"
   },
   status: {
-    power_system_state: "S\xE4hk\xF6j\xE4rjestelm\xE4n k\xE4ytt\xF6tilanne",
-    shortage_status: "S\xE4hk\xF6pula"
+    normal: "Normaali",
+    grid_normal: "S\xE4hk\xF6verkko normaali",
+    unknown: "Tila ei tiedossa",
+    weakened: "Verkko heikentynyt",
+    endangered: "Verkko vaarassa",
+    blackout: "Vakava h\xE4iri\xF6",
+    restoring: "Verkko palautumassa",
+    possible: "S\xE4hk\xF6pula mahdollinen",
+    high_risk: "S\xE4hk\xF6pulan riski suuri",
+    shortage: "S\xE4hk\xF6pula"
   },
   totals: {
     production: "Tuotanto",
     consumption: "Kulutus",
-    net_export: "Nettovienti"
-  },
-  map: {
-    label: "Suomen rajasiirrot"
+    net_export: "Nettovienti",
+    net_import: "Nettotuonti"
   },
   borders: {
     norway: "Norja",
@@ -703,30 +1060,41 @@ var fi_default = {
     reserve_and_small_scale: "Muu"
   },
   forecast: {
+    label: "Tuulivoiman, aurinkovoiman ja kulutuksen ennusteet",
     wind_forecast: "Tuuli",
     solar_forecast: "Aurinko",
     consumption_forecast: "Kulutus",
     unavailable: "Ennuste ei ole saatavilla"
   },
   details: {
-    emission: "P\xE4\xE4st\xF6kerroin {value} gCO\u2082/kWh",
-    non_fossil: "Fossiiliton {value} %",
-    batteries: "Akkujen lataus {charging} MW, purku {discharging} MW"
+    emission_factor_consumption: "P\xE4\xE4st\xF6kerroin",
+    non_fossil_share: "Fossiiliton",
+    battery_charging: "Akkujen lataus",
+    battery_discharging: "Akkujen purku"
   },
   editor: {
-    show_status: "K\xE4ytt\xF6tilanne ja s\xE4hk\xF6pula",
-    show_totals: "Tuotanto, kulutus ja nettovienti",
+    layout: "Asettelu",
+    layout_full: "T\xE4ysi",
+    layout_line: "Rivi",
+    layout_helper: "Rivi n\xE4ytt\xE4\xE4 s\xE4hk\xF6verkon tilan, ja sen napautus avaa koko kortin",
+    title: "Otsikko",
+    title_helper: "Tyhj\xE4ksi j\xE4tettyn\xE4 otsikkona n\xE4ytet\xE4\xE4n Fingrid. Jos sis\xE4ll\xF6ksi asetetaan v\xE4lily\xF6nti, otsikko piilotetaan.",
+    icon: "Kuvake",
+    shown: "N\xE4ytett\xE4v\xE4t tiedot",
+    show_status: "S\xE4hk\xF6verkon tila",
+    show_totals: "Tuotanto, kulutus ja nettosiirto",
     show_map: "Rajasiirtojen kartta",
     show_borders: "Rajasiirrot listana",
-    show_aland: "Ahvenanmaa\u2013Ruotsi",
-    show_aland_helper: "Ahvenanmaa kuuluu Ruotsin tarjousalueeseen SE3, joten t\xE4m\xE4 siirto ei kulje Suomen rajan yli. N\xE4kyy, kun sen anturi on k\xE4yt\xF6ss\xE4.",
+    show_aland: "Ahvenanmaan ja Ruotsin v\xE4linen siirto",
     show_mix: "Tuotanto lajeittain",
     show_forecast: "Ennusteet kolmeksi p\xE4iv\xE4ksi",
     show_details: "P\xE4\xE4st\xF6kerroin, fossiiliton osuus ja akut",
-    row_step: "Py\xF6ristys osioihin jaetussa n\xE4kym\xE4ss\xE4",
-    row_step_helper: "Automaattisella rivikorkeudella kortin korkeus py\xF6ristet\xE4\xE4n yl\xF6sp\xE4in kokonaisiin riveihin, tai tilan s\xE4\xE4st\xE4miseksi puolikkaisiin riveihin.",
-    row_step_full: "Kokonaisiin riveihin",
-    row_step_half: "Puolikkaisiin riveihin"
+    chart_rows: "Kaavion korkeus rivein\xE4",
+    chart_rows_helper: "Riveill\xE4 tarkoitetaan osiot-n\xE4kym\xE4n rivej\xE4",
+    interactions: "Toiminnot",
+    tap_action: "Napautus",
+    hold_action: "Pitk\xE4 painallus",
+    double_tap_action: "Kaksoisnapautus"
   }
 };
 
@@ -736,14 +1104,21 @@ var LANGUAGES = Object.fromEntries(
   Object.entries(FILES).map(([path, table]) => [path.replace(/^.*\/|\.json$/g, "").toLowerCase(), table])
 );
 var LANGUAGE_CODES = Object.keys(LANGUAGES).sort();
-function translate(language, key) {
+function translate(language, key, replacements = {}) {
+  let text = own(language, key) ?? read(LANGUAGES.en, key) ?? key;
+  for (const [name, value2] of Object.entries(replacements)) {
+    text = text.replace(`{${name}}`, value2);
+  }
+  return text;
+}
+function own(language, key) {
   for (const code of languageCodes(language)) {
     const text = read(LANGUAGES[code], key);
     if (text !== void 0) {
       return text;
     }
   }
-  return read(LANGUAGES.en, key) ?? key;
+  return void 0;
 }
 function languageCodes(language) {
   const tag = (language ?? "en").trim().toLowerCase().replace(/_/g, "-");
@@ -764,140 +1139,119 @@ function browserLanguage() {
   return document.documentElement.lang || navigator.language || "en";
 }
 
-// src/height.ts
-var HEIGHT_MODES = ["auto", "fixed", "max"];
-var pixels = (value2) => value2 == null || typeof value2 === "number" && Number.isFinite(value2) && value2 > 0;
-function validHeight(config) {
-  return (config.height_mode == null || HEIGHT_MODES.includes(config.height_mode)) && pixels(config.height) && pixels(config.max_height);
+// src/format.ts
+function languageOf(hass) {
+  return hass?.locale?.language ?? hass?.language ?? browserLanguage();
 }
-function heightMode(config) {
-  return config.height_mode ?? (config.height ? "fixed" : config.max_height ? "max" : "auto");
-}
-var ROW_HEIGHT = 56;
-var ROW_GAP = 8;
-function heightStyle(config, layout, minimum = 0) {
-  const rows = config.grid_options ? config.grid_options.rows : config.layout_options?.grid_rows;
-  if (layout === "grid" && typeof rows === "number") {
-    return "height: 100%";
+function numberLocale(format, language) {
+  switch (format) {
+    case "comma_decimal":
+      return ["en-US", "en"];
+    case "decimal_comma":
+      return ["de", "es", "it"];
+    case "space_comma":
+      return ["fr", "sv", "cs"];
+    case "quote_decimal":
+      return ["de-CH"];
+    case "none":
+      return "en-US";
+    case "system":
+      return void 0;
+    default:
+      return language;
   }
-  const mode = heightMode(config);
-  if (mode === "fixed" && config.height) {
-    return `height: ${Math.max(config.height, minimum)}px`;
-  }
-  return mode === "max" && config.max_height ? `max-height: ${Math.max(config.max_height, minimum)}px` : "";
 }
-function gridMinRows(minimum) {
-  return Math.max(1, Math.ceil((minimum + ROW_GAP) / (ROW_HEIGHT + ROW_GAP)));
+var made = /* @__PURE__ */ new Map();
+function once(key, make) {
+  const known = made.get(key) ?? make();
+  made.set(key, known);
+  return known;
 }
-function heightCardSize(config, content, minimum = 0) {
-  const mode = heightMode(config);
-  if (mode === "fixed" && config.height) {
-    return Math.max(1, Math.round(Math.max(config.height, minimum) / 50));
-  }
-  return mode === "max" && config.max_height ? Math.max(1, Math.min(content, Math.round(Math.max(config.max_height, minimum) / 50))) : content;
+function formatNumber(hass, value2) {
+  const language = languageOf(hass);
+  const format = hass?.locale?.number_format;
+  return once(
+    `${language}|${format}`,
+    () => new Intl.NumberFormat(numberLocale(format, language), {
+      maximumFractionDigits: 0,
+      useGrouping: format === "none" ? false : void 0
+    })
+  ).format(Math.round(value2) + 0);
 }
-
-// src/rows.ts
-var ROW_STEPS = ["full", "half"];
-var ROW_PX = 64;
-var ROW_GAP_PX = 8;
-function validRowStep(config) {
-  return config.row_step === void 0 || config.row_step === null || ROW_STEPS.includes(config.row_step);
+function percentSign(hass) {
+  return ["cs", "de", "fi", "fr", "sk", "sv"].includes(languageOf(hass)) ? " %" : "%";
 }
-var step = (config) => config.row_step === "half" ? ROW_PX / 2 : ROW_PX;
-var SLACK_PX = 0.01;
-function drawnScale(card) {
-  const layout = Number.parseFloat(getComputedStyle(card).width) || 0;
-  const drawn = card.getBoundingClientRect().width;
-  return layout > 0 && drawn > 0 ? drawn / layout : 1;
+function timeZone(hass) {
+  return hass?.locale?.time_zone === "server" ? hass.config?.time_zone : void 0;
 }
-function filledHeight(content, config, limit = Infinity) {
-  return Math.min(Math.max(1, Math.ceil((content - SLACK_PX + ROW_GAP_PX) / step(config))) * step(config) - ROW_GAP_PX, limit);
+function formatTime(hass, at, kind, options) {
+  const language = languageOf(hass);
+  const zone = timeZone(hass);
+  return once(`${language}|${zone}|${kind}`, () => new Intl.DateTimeFormat(language, { ...options, timeZone: zone })).format(at);
 }
-function spareRoom(filled, content) {
-  return Math.max(0, Math.floor(filled - content + SLACK_PX));
+var DAY = { weekday: "short", day: "numeric", month: "numeric" };
+function formatDay(hass, at) {
+  return formatTime(hass, at, "day", DAY);
 }
-function fillLimit(config, layout, minimum = 0) {
-  const rows = config.grid_options ? config.grid_options.rows : config.layout_options?.grid_rows;
-  if (layout !== "grid" || typeof rows === "number") {
-    return 0;
-  }
-  const mode = heightMode(config);
-  if (mode === "fixed" && config.height) {
-    return 0;
-  }
-  if (mode !== "max" || !config.max_height) {
-    return Infinity;
-  }
-  const down = Math.floor((config.max_height + ROW_GAP_PX) / step(config)) * step(config) - ROW_GAP_PX;
-  return Math.max(down, filledHeight(minimum, config));
+function formatMoment(hass, at) {
+  const clock = hass?.locale?.time_format;
+  const hour12 = clock === "12" ? true : clock === "24" ? false : void 0;
+  return formatTime(hass, at, `moment|${clock}`, { ...DAY, hour: "numeric", minute: "2-digit", hour12 });
 }
-function filledStyle(config, layout, minimum, filled) {
-  const limit = fillLimit(config, layout, minimum);
-  if (!limit) {
-    return heightStyle(config, layout, minimum);
-  }
-  return [limit < Infinity && `max-height: ${limit}px`, filled && `min-height: ${filled}px`].filter(Boolean).join("; ");
-}
-function rowStepSchema(config, text) {
-  if (heightMode(config) === "fixed" && config.height) {
-    return [];
-  }
-  return [
-    {
-      name: "row_step",
-      selector: {
-        select: { mode: "dropdown", options: ROW_STEPS.map((value2) => ({ value: value2, label: text(`editor.row_step_${value2}`) })) }
-      }
+var QUARTER2 = 9e5;
+function dayStarts(hass, start, end) {
+  const zone = timeZone(hass);
+  const date = once(
+    `date|${zone}`,
+    () => new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: zone })
+  );
+  const starts = [];
+  let previous = date.format(start);
+  for (let at = Math.ceil(start / QUARTER2) * QUARTER2; at <= end; at += QUARTER2) {
+    const today = date.format(at);
+    if (today !== previous) {
+      starts.push(at);
+      previous = today;
     }
-  ];
-}
-function rowStepData(config) {
-  return { ...config, row_step: config.row_step ?? "full" };
-}
-function tidyRowStep(config) {
-  const tidied = { ...config };
-  if (tidied.row_step !== "half" || heightMode(tidied) === "fixed" && tidied.height) {
-    delete tidied.row_step;
   }
-  return tidied;
+  return starts;
 }
 
 // src/types.ts
+var LAYOUTS = ["full", "line"];
 var DEFAULTS = {
+  /** The power system state and the shortage status in the header. */
   show_status: true,
+  /** Production, consumption and net export. */
   show_totals: true,
   show_map: true,
+  /** The cross-border flows as a list. */
   show_borders: false,
+  /** Sweden–Åland on the map and in the list. */
   show_aland: true,
   show_mix: true,
   show_forecast: true,
+  /** The emission factor, the non-fossil share and the batteries. */
   show_details: true
 };
+var PARTS = Object.keys(DEFAULTS);
+var CHART_ROWS = { least: 2, most: 8, preferred: 2 };
 function shows(config, part) {
   const value2 = config?.[part];
   return typeof value2 === "boolean" ? value2 : DEFAULTS[part];
 }
 
 // src/editor.ts
-function schema(config, text) {
-  const aland = shows(config, "show_map") || shows(config, "show_borders");
-  return [
-    { name: "show_status", selector: { boolean: {} } },
-    { name: "show_totals", selector: { boolean: {} } },
-    { name: "show_map", selector: { boolean: {} } },
-    { name: "show_borders", selector: { boolean: {} } },
-    ...aland ? [{ name: "show_aland", selector: { boolean: {} } }] : [],
-    { name: "show_mix", selector: { boolean: {} } },
-    { name: "show_forecast", selector: { boolean: {} } },
-    { name: "show_details", selector: { boolean: {} } },
-    ...rowStepSchema(config, text)
-  ];
+var FORM_DEFAULTS = { layout: "full", chart_rows: CHART_ROWS.preferred };
+function offered(config) {
+  const flows = shows(config, "show_map") || shows(config, "show_borders");
+  return PARTS.filter((part) => part !== "show_aland" || flows);
 }
 var FingridCardEditor = class extends i4 {
   constructor() {
     super(...arguments);
     this.config = { type: "custom:fingrid-card" };
+    this.typing = new Typing(this, () => this.send());
   }
   setConfig(config) {
     this.config = { ...config };
@@ -906,36 +1260,48 @@ var FingridCardEditor = class extends i4 {
     if (!this.hass) {
       return A;
     }
-    return b2`
-            <ha-form
-                .hass=${this.hass}
-                .data=${{ ...DEFAULTS, ...rowStepData(this.config) }}
-                .schema=${schema(this.config, (key) => this.text(key))}
-                .computeLabel=${(entry) => this.text(`editor.${entry.name}`)}
-                .computeHelper=${(entry) => this.helper(entry.name)}
-                @value-changed=${this.valueChanged}
-            ></ha-form>
-        `;
+    const text = (key) => this.text(key);
+    const parts = offered(this.config);
+    const schema = [
+      layoutField(LAYOUTS, text),
+      { name: "title", selector: { text: {} } },
+      { name: "icon", selector: { icon: {} } },
+      shownField(parts, (part) => text(`editor.${part}`)),
+      ...shows(this.config, "show_forecast") ? [{ name: "chart_rows", selector: { number: { min: CHART_ROWS.least, max: CHART_ROWS.most, step: 1, mode: "box" } } }] : [],
+      interactionsSection()
+    ];
+    return b2`<ha-form
+            .hass=${this.hass}
+            .data=${{ ...FORM_DEFAULTS, ...this.config, shown: parts.filter((part) => shows(this.config, part)) }}
+            .schema=${schema}
+            .computeLabel=${(entry) => text(`editor.${entry.name}`)}
+            .computeHelper=${(entry) => helperOf(text, entry.name)}
+            @value-changed=${this.valueChanged}
+        ></ha-form>`;
   }
   valueChanged(event) {
-    const config = tidyRowStep(event.detail.value);
-    for (const [key, value2] of Object.entries(DEFAULTS)) {
-      if (config[key] === value2 || config[key] === void 0 || config[key] === null) {
+    event.stopPropagation();
+    const { shown, ...value2 } = event.detail.value;
+    const order = [...Object.keys(this.config).filter((key) => key in value2), ...Object.keys(value2)];
+    const config = Object.fromEntries(order.map((key) => [key, value2[key]]));
+    for (const part of offered(this.config)) {
+      config[part] = (shown ?? []).includes(part);
+    }
+    const defaults = { ...FORM_DEFAULTS, ...DEFAULTS };
+    for (const [key, set] of Object.entries(config)) {
+      if (set === void 0 || set === null || set === "" || set === defaults[key]) {
         delete config[key];
       }
     }
-    this.dispatchEvent(new CustomEvent("config-changed", { detail: { config }, bubbles: true, composed: true }));
+    const waits = typedOnly(config, this.config, ["title", "chart_rows"]);
+    this.config = config;
+    this.typing.changed(waits);
+  }
+  send() {
+    this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: this.config }, bubbles: true, composed: true }));
   }
   text(key) {
-    return translate(this.language(), key);
-  }
-  helper(name) {
-    const key = `editor.${name}_helper`;
-    const helper = translate(this.language(), key);
-    return helper === key ? void 0 : helper;
-  }
-  language() {
-    return this.hass?.locale?.language ?? this.hass?.language ?? browserLanguage();
+    return translate(languageOf(this.hass), key);
   }
 };
 __decorateClass([
@@ -946,6 +1312,336 @@ __decorateClass([
 ], FingridCardEditor.prototype, "config", 2);
 if (!customElements.get("fingrid-card-editor")) {
   customElements.define("fingrid-card-editor", FingridCardEditor);
+}
+
+// src/look.ts
+var lookHeader = /* @__PURE__ */ (() => i`
+    .look-header {
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 32px;
+        min-width: 0;
+    }
+
+    .look-title {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 20px;
+        line-height: 24px;
+        font-weight: 400;
+        color: var(--primary-text-color);
+    }
+
+    /* Flex boxes without a line height: an inline icon's line box sits it below the disc's centre. */
+    .look-disc {
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 0;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--look-state, var(--secondary-text-color)) 16%, transparent);
+        color: var(--look-state, var(--state-icon-color, var(--secondary-text-color)));
+        --mdc-icon-size: 20px;
+    }
+
+    .look-disc ha-icon {
+        display: flex;
+    }
+
+    /* The title's 24 px line ends 4 px above the row's end, so this line starts 2 px under it. */
+    .look-sub {
+        flex: none;
+        min-width: 0;
+        margin-top: -2px;
+        font-size: 12px;
+        line-height: 16px;
+        color: var(--secondary-text-color);
+    }
+
+    /* Indented to the title: the disc and the gap. */
+    .look-header:has(.look-disc) + .look-sub {
+        padding-inline-start: 40px;
+    }
+`)();
+var lookLine = /* @__PURE__ */ (() => i`
+    .look-line {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        box-sizing: border-box;
+        height: 56px;
+        padding: 12px;
+    }
+
+    /* A line inside a card of 56 px, rather than the card itself, has what the card's border leaves, or it runs past the
+       card's inside and its content sits below the middle. */
+    .look-line.look-line-inset {
+        height: calc(56px - 2 * var(--ha-card-border-width, 1px));
+    }
+
+    .look-line-main {
+        flex: 0 1 auto;
+        min-width: 0;
+        font-size: 16px;
+        line-height: 24px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Its basis is 0, so the main text has the first claim on the room. The words and the icons lie in one cell, the
+       hidden one keeping its width, so each can be measured whichever is shown. */
+    .look-line-rest {
+        flex: 1 1 0;
+        min-width: 0;
+        display: grid;
+        justify-items: end;
+        font-size: 13px;
+        line-height: 20px;
+        color: var(--secondary-text-color);
+    }
+
+    .look-rest-long,
+    .look-rest-short {
+        grid-area: 1 / 1;
+        max-width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .look-rest-short {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        visibility: hidden;
+    }
+
+    .look-fit-icons .look-rest-long,
+    .look-fit-none .look-rest-long {
+        visibility: hidden;
+    }
+
+    .look-fit-icons .look-rest-short {
+        visibility: visible;
+    }
+
+    .look-rest-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        --mdc-icon-size: 16px;
+    }
+
+    .look-rest-item ha-icon {
+        display: flex;
+    }
+
+    /* A part that is only an icon, in the words before the rest. */
+    .look-rest-icon {
+        display: inline-flex;
+        vertical-align: -3px;
+        margin-inline-end: 6px;
+        --mdc-icon-size: 16px;
+    }
+
+    .look-rest-short .look-rest-icon {
+        margin-inline-end: 0;
+    }
+
+    /* Hidden but still laid out, out of the flow at the row's end, so measureLine() can read the room it needs. */
+    .look-line-iconic .look-line-label {
+        position: absolute;
+        inset-inline-end: 0;
+        visibility: hidden;
+        white-space: nowrap;
+        pointer-events: none;
+    }
+`)();
+function lineRest(parts, fit) {
+  const icon = (part) => {
+    const title = part.title ?? part.long ?? "";
+    return b2`<ha-icon
+            class="look-rest-icon ${part.tone ?? ""}"
+            icon=${part.icon ?? ""}
+            title=${title}
+            aria-label=${title}
+        ></ha-icon>`;
+  };
+  const worded = parts.filter((part) => part.long);
+  return b2`<span class="look-line-rest">
+        <span class="look-rest-long" aria-hidden=${fit.rest === "words" ? "false" : "true"}
+            >${parts.filter((part) => !part.long && part.icon).map(icon)}${worded.map(
+    (part, index) => b2`${index ? " \xB7 " : ""}<span class=${part.tone ?? ""} title=${part.title ?? A}>${part.long}</span>`
+  )}</span
+        >
+        <span class="look-rest-short" aria-hidden=${fit.rest === "icons" ? "false" : "true"}>
+            ${parts.filter((part) => part.icon && !part.minor).map(
+    (part) => part.long || part.short !== void 0 ? b2`<span
+                              class="look-rest-item ${part.tone ?? ""}"
+                              title=${part.title ?? part.long ?? ""}
+                              aria-label=${part.title ?? part.long ?? ""}
+                              ><ha-icon icon=${part.icon}></ha-icon>${part.short ?? A}</span
+                          >` : icon(part)
+  )}
+        </span>
+    </span>`;
+}
+var SLACK_PX = 0.01;
+var LABEL_ROOM_PX = 24;
+function measureLine(root, drawn) {
+  const cut = (part) => !!part && part.scrollWidth > part.clientWidth + SLACK_PX;
+  const empty = (part) => !part || !part.textContent?.trim() && !part.childElementCount;
+  const main = root.querySelector(".look-line-main");
+  const text = root.querySelector(".look-line-label");
+  let label = true;
+  if (text && main) {
+    if (drawn.label) {
+      label = !cut(main);
+    } else {
+      const free = root.querySelector(".look-line-rest")?.clientWidth ?? 0;
+      label = !cut(main) && free >= text.offsetWidth + LABEL_ROOM_PX;
+    }
+  }
+  const long = root.querySelector(".look-rest-long");
+  const short = root.querySelector(".look-rest-short");
+  const rest = empty(long) || !cut(long) ? "words" : !empty(short) && !cut(short) ? "icons" : "none";
+  return { rest, label };
+}
+var lookPlot = /* @__PURE__ */ (() => i`
+    .look-plot {
+        position: relative;
+        box-sizing: border-box;
+        overflow: hidden;
+        border: 1px solid var(--plot-border, color-mix(in srgb, var(--secondary-text-color) 22%, transparent));
+        border-radius: var(--plot-radius, 7px);
+        background: var(--plot-ground, color-mix(in srgb, var(--secondary-text-color) 6%, transparent));
+    }
+
+    .look-plate {
+        position: absolute;
+        padding: 0 3px;
+        border-radius: 3px;
+        font-size: 10.5px;
+        line-height: 15px;
+        white-space: nowrap;
+        color: var(--secondary-text-color);
+        background: color-mix(in srgb, var(--card-background-color, #fff) 85%, transparent);
+        pointer-events: none;
+    }
+
+    .look-plate.look-legend {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 5px;
+        font-size: 11px;
+        line-height: 18px;
+    }
+
+    .look-axis-in {
+        position: absolute;
+        inset: auto 3px 3px;
+        height: 15px;
+        pointer-events: none;
+    }
+
+    .look-axis-in > .look-plate {
+        bottom: 0;
+        transform: translateX(-50%);
+    }
+
+    .look-axis-in > .look-plate:first-child {
+        transform: none;
+    }
+
+    .look-axis-in > .look-plate:last-child {
+        transform: translateX(-100%);
+    }
+`)();
+var lookTip = /* @__PURE__ */ (() => i`
+    .look-tip {
+        position: absolute;
+        z-index: 2;
+        box-sizing: border-box;
+        padding: 6px 8px;
+        border-radius: 8px;
+        border: 1px solid var(--divider-color, rgba(127, 127, 127, 0.25));
+        background: var(--card-background-color, #fff);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        color: var(--primary-text-color);
+        font-size: 11px;
+        line-height: 15px;
+        white-space: nowrap;
+        pointer-events: none;
+    }
+
+    .look-tip[hidden] {
+        display: none;
+    }
+`)();
+var DIALOG_MIN_PX = 320;
+var DIALOG_EDGE_PX = 8;
+var lookDialog = /* @__PURE__ */ (() => i`
+    .look-dialog {
+        position: fixed;
+        inset: auto;
+        margin: 0;
+        box-sizing: border-box;
+        flex-direction: column;
+        max-height: min(70vh, 480px);
+        border: 1px solid var(--ha-card-border-color, var(--divider-color, #e0e0e0));
+        border-radius: var(--ha-card-border-radius, 12px);
+        background:
+            linear-gradient(
+                var(--ha-card-background, var(--card-background-color, #fff)),
+                var(--ha-card-background, var(--card-background-color, #fff))
+            ),
+            var(--primary-background-color, #fff);
+        color: var(--primary-text-color);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        animation: look-dialog-in var(--ha-animation-duration-normal, 250ms) ease;
+    }
+
+    .look-dialog[open] {
+        display: flex;
+    }
+
+    .look-dialog::backdrop {
+        background: rgba(0, 0, 0, 0.2);
+    }
+
+    @keyframes look-dialog-in {
+        from {
+            opacity: 0;
+            transform: scale(0.97);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .look-dialog {
+            animation: none;
+        }
+    }
+`)();
+function placeDialog(dialog, line) {
+  const box = line.getBoundingClientRect();
+  const width = Math.min(Math.max(box.width, DIALOG_MIN_PX), window.innerWidth - 2 * DIALOG_EDGE_PX);
+  dialog.style.width = `${width}px`;
+  dialog.style.left = `${Math.min(Math.max(box.left, DIALOG_EDGE_PX), window.innerWidth - width - DIALOG_EDGE_PX)}px`;
+  const height = dialog.offsetHeight;
+  const top = box.top + height <= window.innerHeight - DIALOG_EDGE_PX ? box.top : box.bottom - height;
+  dialog.style.top = `${Math.max(top, DIALOG_EDGE_PX)}px`;
 }
 
 // src/finland.ts
@@ -1091,104 +1787,641 @@ var FINLAND = [
   [24.16, 65.81]
 ];
 
-// src/fingrid.ts
-function fingridSensors(hass) {
-  const found = {};
-  for (const entry of Object.values(hass.entities ?? {})) {
-    if (entry?.platform === "fingrid" && entry.translation_key) {
-      found[entry.translation_key] = entry.entity_id;
-    }
+// src/size.ts
+var ROW = 56;
+var ROW_GAP = 8;
+var SIDES = 34;
+var HEADER = 32;
+var TOTALS = 62;
+var MAP = { width: 190, height: 296 };
+var BORDER_ROW = 30;
+var MIX2 = 80;
+var DETAILS = 48;
+var GAP = 12;
+var WIDEST_GAP = 24;
+function hasHeader(config) {
+  return config.title?.trim() !== "" || !!config.icon || shows(config, "show_status");
+}
+function partHeights(config, header) {
+  const part = (name, height) => shows(config, name) ? [height] : [];
+  return [
+    ...header ? [HEADER] : [],
+    // The totals are beside the map when both show.
+    ...shows(config, "show_map") ? [MAP.height] : part("show_totals", TOTALS),
+    ...part("show_borders", BORDER_ROW * (BORDERS.length + (shows(config, "show_aland") ? 1 : 0))),
+    ...part("show_mix", MIX2),
+    ...part("show_forecast", (config.chart_rows ?? CHART_ROWS.preferred) * (ROW + ROW_GAP)),
+    ...part("show_details", DETAILS)
+  ];
+}
+function leastHeight(config, header = hasHeader(config)) {
+  const parts = partHeights(config, header);
+  return SIDES + parts.reduce((sum, height) => sum + height, 0) + GAP * Math.max(0, parts.length - 1);
+}
+function rowsOf(config, header = hasHeader(config)) {
+  if (config.layout === "line") {
+    return 1;
   }
-  return found;
+  return Math.ceil((Math.max(config.height ?? 0, leastHeight(config, header)) + ROW_GAP) / (ROW + ROW_GAP));
 }
-function value(hass, sensors, key) {
-  const entity = sensors[key] ? hass.states[sensors[key]] : void 0;
-  if (!entity || entity.state === "" || entity.state === "unavailable" || entity.state === "unknown") {
-    return void 0;
-  }
-  const parsed = Number(entity.state);
-  return Number.isFinite(parsed) ? parsed : void 0;
+function heightOf(rows) {
+  return rows * (ROW + ROW_GAP) - ROW_GAP;
 }
-var BORDERS = [
-  { key: "export_norway", name: "norway", from: [27, 70], to: [27, 70.9], label: "right" },
-  { key: "export_northern_sweden", name: "northern_sweden", from: [24, 65.95], to: [22.5, 65.95], label: "left" },
-  { key: "export_central_sweden", name: "central_sweden", from: [21.3, 61.6], to: [19.6, 61.6], label: "left" },
-  { key: "export_estonia", name: "estonia", from: [24.9, 60.15], to: [24.9, 59.35], label: "right" }
-];
-var ALAND = { key: "export_aland_sweden", name: "aland_sweden", from: [19.9, 60.2], to: [18.5, 60.2], label: "left" };
-var ALAND_ISLAND = [
-  [19.65, 60.08],
-  [19.95, 59.98],
-  [20.3, 60.06],
-  [20.38, 60.22],
-  [20.15, 60.4],
-  [19.78, 60.38],
-  [19.56, 60.24]
-];
-var MIX = ["nuclear", "hydro", "wind", "district_heating_cogeneration", "industrial_cogeneration", "reserve_and_small_scale"];
-function mixShares(hass, sensors) {
-  const readings = MIX.map((key) => ({ key, value: value(hass, sensors, key) })).filter(
-    (reading) => reading.value !== void 0
-  );
-  const total = readings.reduce((sum, reading) => sum + Math.max(0, reading.value), 0);
-  return readings.map((reading) => ({ ...reading, share: total > 0 ? Math.max(0, reading.value) / total : 0 }));
+function heightPx(config, inSections, header = hasHeader(config)) {
+  return config.height && !inSections && config.layout !== "line" ? Math.max(config.height, leastHeight(config, header)) : heightOf(rowsOf(config, header));
 }
-function arrowWidth(megawatts) {
-  return 2 + Math.min(Math.abs(megawatts), 1500) / 1500 * 6;
+function gapOf(config, height, header = hasHeader(config)) {
+  const gaps = partHeights(config, header).length - 1;
+  const grows = ["show_totals", "show_map", "show_borders", "show_forecast"].some((part) => shows(config, part));
+  return grows || gaps < 1 ? GAP : Math.min(WIDEST_GAP, GAP + Math.floor((height - leastHeight(config, header)) / gaps));
 }
-var FORECASTS = ["wind_forecast", "solar_forecast", "consumption_forecast"];
-function forecastPoints(response) {
-  const rows = response?.forecast;
-  if (!Array.isArray(rows)) {
-    return [];
-  }
-  return rows.map((row) => ({
-    start: Date.parse(String(row?.start)),
-    // Number(null) would be 0, a value no row has.
-    value: typeof row?.value === "number" ? row.value : Number.NaN
-  })).filter((point) => Number.isFinite(point.start) && Number.isFinite(point.value)).sort((a3, b3) => a3.start - b3.start);
+function validChartRows(rows) {
+  return rows === void 0 || rows === null || Number.isInteger(rows) && Number(rows) >= CHART_ROWS.least && Number(rows) <= CHART_ROWS.most;
 }
-function chartTop(series) {
-  const highest = Math.max(0, ...series.flat().map((point) => point.value));
-  return Math.max(2e3, Math.ceil(highest / 0.85 / 2e3) * 2e3);
+function validHeight(height) {
+  return height === void 0 || height === null || typeof height === "number" && Number.isFinite(height) && height > 0;
 }
-function polyline(points, start, end, top, width, height) {
-  const span = Math.max(1, end - start);
-  return points.filter((point) => point.start >= start && point.start <= end).map((point) => `${round((point.start - start) / span * width)},${round(height - Math.max(0, point.value) / top * height)}`).join(" ");
-}
-var round = (n5) => Math.round(n5 * 10) / 10;
-function severity(state) {
-  switch (state) {
-    case "normal":
-      return "ok";
-    case "weakened":
-    case "possible":
-      return "warning";
-    case "endangered":
-    case "blackout":
-    case "high_risk":
-    case "shortage":
-      return "error";
-    case "restoring":
-      return "info";
-    default:
-      return "none";
-  }
+var REMOVED_OPTIONS = ["height_mode", "max_height", "row_step"];
+function removedOptions(config) {
+  return REMOVED_OPTIONS.filter((name) => name in config);
 }
 
+// src/map.ts
+var LON_SCALE = 10.35;
+var LAT_SCALE = 23;
+var WEST = 13.466;
+var NORTH = 71.446;
+var project = ([lon, lat]) => [round2((lon - WEST) * LON_SCALE), round2((NORTH - lat) * LAT_SCALE)];
+var round2 = (n5) => Math.round(n5 * 10) / 10;
+var outline = (points) => points.map((point) => project(point).join(",")).join(" ");
+var MAINLAND = outline(FINLAND);
+var ISLAND = outline(ALAND_ISLAND);
+function direction(reading) {
+  const whole = Math.round(reading ?? 0);
+  return whole > 0 ? "export" : whole < 0 ? "import" : "still";
+}
+function drawMap(flows) {
+  return w`<svg width=${MAP.width} height=${MAP.height} aria-hidden="true">
+        <polygon class="land" points=${MAINLAND}></polygon>
+        ${flows.some(({ border }) => border === ALAND) ? w`<polygon class="land" points=${ISLAND}></polygon>` : A}
+        ${flows.map(arrow)}
+    </svg>`;
+}
+function arrow({ border, reading }) {
+  const way = direction(reading);
+  const ends = [project(border.from), project(border.to)];
+  const [[x1, y1], [x2, y22]] = way === "import" ? ends.reverse() : ends;
+  const width = arrowWidth(reading ?? 0);
+  if (way === "still") {
+    return w`<line class="still" x1=${x1} y1=${y1} x2=${x2} y2=${y22} stroke-width=${width}></line>`;
+  }
+  const length = Math.hypot(x2 - x1, y22 - y1);
+  const [ux, uy] = [(x2 - x1) / length, (y22 - y1) / length];
+  const head = 1.5 * width + 2;
+  const half = 0.75 * width + 2.5;
+  const [bx, by] = [x2 - ux * head, y22 - uy * head];
+  const corner = (side) => `${round2(bx - side * uy * half)},${round2(by + side * ux * half)}`;
+  return w`<g class=${way}>
+        <line x1=${x1} y1=${y1} x2=${round2(bx)} y2=${round2(by)} stroke-width=${width}></line>
+        <path d="M${x2},${y22}L${corner(1)}L${corner(-1)}z"></path>
+    </g>`;
+}
+
+// src/styles.ts
+var styles = [
+  lookHeader,
+  lookPlot,
+  lookTip,
+  lookLine,
+  lookDialog,
+  i`
+        :host {
+            display: block;
+        }
+
+        ha-card {
+            --import: var(--fingrid-import-color, #cf4a8c);
+            --export: var(--fingrid-export-color, #12998a);
+            /* ha-card's own transition covers every property, so a change in the card's height would slide. */
+            transition: none;
+            box-sizing: border-box;
+            overflow: hidden;
+            container: fingrid / inline-size;
+        }
+        ha-card.dark {
+            --import: var(--fingrid-import-color, #f07fb4);
+            --export: var(--fingrid-export-color, #2fc4b2);
+        }
+
+        /* The parts' heights and gaps are what size.ts adds up. What the rows leave over goes to the parts that grow, and
+           with none of them evenly above and below the parts. */
+        .card {
+            --pad: 16px;
+            box-sizing: border-box;
+            height: 100%;
+            padding: var(--pad);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .card > * {
+            flex: none;
+            min-width: 0;
+        }
+        .card:not(.charted) > .overview,
+        .card:not(.charted) > .borders {
+            flex: 1 0 auto;
+        }
+
+        .cut {
+            min-width: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .ok {
+            --tone: var(--success-color, #43a047);
+        }
+        .warning {
+            --tone: var(--warning-color, #ffa600);
+        }
+        .error {
+            --tone: var(--error-color, #db4437);
+        }
+        .info {
+            --tone: var(--info-color, #039be5);
+        }
+        .none {
+            --tone: var(--secondary-text-color);
+        }
+
+        button {
+            font: inherit;
+            color: inherit;
+            background: none;
+            border: 0;
+            padding: 0;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        [role="button"] {
+            cursor: pointer;
+            -webkit-touch-callout: none;
+            user-select: none;
+        }
+
+        button:focus-visible,
+        [role="button"]:focus-visible,
+        .plot:focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 1px;
+        }
+
+        /* ---- The header ---- */
+
+        .pill {
+            flex: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            box-sizing: border-box;
+            height: 26px;
+            padding: 0 10px 0 8px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            font-size: 12px;
+            line-height: 18px;
+            white-space: nowrap;
+            background: color-mix(in srgb, var(--tone) 15%, transparent);
+            --mdc-icon-size: 16px;
+        }
+        .pill ha-icon {
+            display: flex;
+            color: var(--tone);
+        }
+
+        .close {
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            margin: -4px -8px -4px 0;
+            border-radius: 50%;
+            color: var(--secondary-text-color);
+            --mdc-icon-size: 20px;
+            line-height: 0;
+        }
+
+        /* ---- The map and the totals ---- */
+
+        .overview {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+        .totals {
+            align-self: stretch;
+            flex: 1 1 0;
+            min-width: 0;
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(0, 1fr);
+            gap: 8px;
+        }
+        /* Beside the map the tiles are a column at the card's right edge, no wider than they need to be. */
+        .mapped .totals {
+            max-width: 173px;
+            margin-inline-start: auto;
+            grid-auto-flow: row;
+            grid-auto-rows: minmax(0, 1fr);
+        }
+        .tile {
+            box-sizing: border-box;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 8px 10px;
+            border-radius: 12px;
+            background: color-mix(in srgb, var(--secondary-text-color) 6%, transparent);
+        }
+        .tile-name {
+            font-size: 12px;
+            line-height: 16px;
+            color: var(--secondary-text-color);
+        }
+        .tile-value {
+            font-size: 24px;
+            line-height: 30px;
+        }
+        .unit {
+            font-size: 13px;
+            /* A smaller font on the line would otherwise make the line taller. */
+            line-height: 0;
+            color: var(--secondary-text-color);
+        }
+
+        .map {
+            position: relative;
+            flex: none;
+            width: ${MAP.width}px;
+            height: ${MAP.height}px;
+        }
+        .map svg {
+            display: block;
+        }
+        .land {
+            fill: color-mix(in srgb, var(--primary-text-color) 8%, transparent);
+            stroke: color-mix(in srgb, var(--primary-text-color) 30%, transparent);
+            stroke-width: 0.8;
+        }
+        .import {
+            stroke: var(--import);
+            fill: var(--import);
+            color: var(--import);
+        }
+        .export {
+            stroke: var(--export);
+            fill: var(--export);
+            color: var(--export);
+        }
+        .still {
+            stroke: var(--disabled-text-color, #8f8f8f);
+            color: var(--disabled-text-color, #8f8f8f);
+        }
+        .map path {
+            stroke: none;
+        }
+        .place {
+            position: absolute;
+            /* Its place is its text's, which the lit area reaches past. */
+            margin: -2px -4px;
+        }
+        .place.end {
+            transform: translateX(-100%);
+            margin-inline: 4px;
+        }
+        .place.middle {
+            transform: translateX(-50%);
+            margin-inline: 0;
+        }
+        .flow {
+            display: flex;
+            flex-direction: column;
+            padding: 2px 4px;
+            border-radius: 6px;
+            font-size: 11px;
+            line-height: 12px;
+            white-space: nowrap;
+            color: var(--secondary-text-color);
+        }
+        .flow b {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary-text-color);
+        }
+        .end .flow {
+            text-align: end;
+        }
+        .middle .flow {
+            text-align: center;
+        }
+
+        /* ---- The flows as a list ---- */
+
+        .borders {
+            display: flex;
+            flex-direction: column;
+        }
+        .border {
+            position: relative;
+            box-sizing: border-box;
+            flex: 1 0 ${BORDER_ROW}px;
+            max-height: ${BORDER_ROW + 12}px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            line-height: 20px;
+            white-space: nowrap;
+            --mdc-icon-size: 18px;
+        }
+        .border + .border {
+            border-top: 1px solid var(--divider-color);
+        }
+        .border ha-icon {
+            display: flex;
+            stroke: none;
+        }
+        /* The lit area, 4 px past the row's texts and 2 px off the rules. */
+        .border::after {
+            content: "";
+            position: absolute;
+            inset: 2px -4px;
+            border-radius: 8px;
+            pointer-events: none;
+        }
+        .border:focus-visible {
+            outline: none;
+        }
+        .border:focus-visible::after {
+            outline: 2px solid var(--primary-color);
+        }
+
+        /* ---- The production by type and the details ---- */
+
+        .bar {
+            display: flex;
+            height: 14px;
+            border-radius: 7px;
+            overflow: hidden;
+            background: color-mix(in srgb, var(--secondary-text-color) 14%, transparent);
+        }
+        .bar span {
+            flex-basis: 0;
+            transition: flex-grow 0.6s ease-out;
+        }
+        .kinds,
+        .details {
+            display: grid;
+            /* Equal, unless a name in one needs more than its half. */
+            grid-template-columns: repeat(2, minmax(max-content, 1fr));
+            grid-auto-flow: column;
+            column-gap: 24px;
+            font-size: 12px;
+        }
+        .kinds {
+            margin-top: 6px;
+            grid-template-rows: repeat(3, 20px);
+        }
+        .details {
+            grid-template-rows: repeat(2, 24px);
+        }
+        .cell {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+            margin: 0 -4px;
+            padding: 0 4px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+        .cell:focus-visible {
+            outline-offset: -2px;
+        }
+        .name {
+            flex: 1 1 auto;
+        }
+        .cell .name {
+            color: var(--secondary-text-color);
+        }
+        .swatch {
+            flex: none;
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 2px;
+        }
+
+        /* ---- The forecasts ---- */
+
+        .card > .chart {
+            position: relative;
+            flex: 1 0 calc(var(--chart-rows) * 64px);
+            display: flex;
+            flex-direction: column;
+        }
+        .plot {
+            flex: 1 1 0;
+            min-height: 0;
+            cursor: crosshair;
+            /* A finger drawn sideways moves along the chart, up and down it still scrolls the page. */
+            touch-action: pan-y;
+        }
+        .plot svg {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        .grid {
+            stroke: color-mix(in srgb, var(--secondary-text-color) 14%, transparent);
+            vector-effect: non-scaling-stroke;
+        }
+        .series {
+            fill: none;
+            stroke-width: 2;
+            stroke-linejoin: round;
+            vector-effect: non-scaling-stroke;
+        }
+        .plot .top {
+            left: 3px;
+            top: 3px;
+        }
+        .plot .half {
+            left: 3px;
+            top: calc(50% + 2px);
+        }
+        .plot .look-legend {
+            top: 3px;
+            right: 3px;
+        }
+        .look-legend > span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .cursor {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: var(--secondary-text-color);
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        .axis {
+            flex: none;
+            position: relative;
+            height: 18px;
+            font-size: 10.5px;
+            line-height: 18px;
+            color: var(--secondary-text-color);
+        }
+        .axis span {
+            position: absolute;
+            padding-inline-start: 4px;
+            white-space: nowrap;
+        }
+        .look-tip b {
+            font-weight: 600;
+        }
+        .look-tip > span {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .look-tip .swatch {
+            margin-inline-end: 5px;
+        }
+
+        .message {
+            padding: 16px;
+            font-size: 13px;
+            line-height: 18px;
+            color: var(--secondary-text-color);
+        }
+
+        /* ---- The line and the whole card over it ---- */
+
+        .look-line {
+            --look-state: var(--tone);
+        }
+        .look-line:focus-visible {
+            outline-offset: -2px;
+            border-radius: var(--ha-card-border-radius, 12px);
+        }
+        /* Only a second problem has a colour here, set on its own part. */
+        .look-line-rest {
+            --tone: var(--secondary-text-color);
+        }
+        .look-line-rest ha-icon {
+            color: var(--tone);
+        }
+
+        /* As wide as the card and as high as the window lets it be. */
+        .look-dialog {
+            padding: 0;
+            max-width: none;
+            max-height: calc(100dvh - 16px);
+            overflow: auto;
+        }
+        .look-dialog > * {
+            flex: none;
+            width: 100%;
+        }
+        /* The dialog is its card's frame. Set on the card, as the dialog's own background reads the same variable. */
+        :host([in-dialog]) ha-card {
+            --ha-card-border-width: 0;
+            --ha-card-box-shadow: none;
+            --ha-card-background: transparent;
+        }
+
+        /* ---- Narrower cards. A container query measures the card inside its border. ---- */
+
+        /* Under 450 px a second problem is its icon alone, as two don't fit beside the title. */
+        @container fingrid (max-width: 447px) {
+            .pill ~ .pill {
+                width: 24px;
+                height: 24px;
+                padding: 0;
+                justify-content: center;
+            }
+            .pill ~ .pill span {
+                display: none;
+            }
+            /* Three side by side. */
+            .overview:not(.mapped) .tile-value {
+                font-size: 20px;
+            }
+        }
+        /* Under 400 px. */
+        @container fingrid (max-width: 397px) {
+            .card {
+                --pad: 12px;
+            }
+            .overview {
+                gap: 10px;
+            }
+            .tile {
+                padding: 8px;
+            }
+            .tile-value,
+            .overview:not(.mapped) .tile-value {
+                font-size: 16px;
+            }
+            .unit {
+                font-size: 10.5px;
+            }
+            .kinds,
+            .details {
+                column-gap: 14px;
+            }
+        }
+
+        @media (hover: hover) {
+            .close:hover {
+                color: var(--primary-text-color);
+                background: color-mix(in srgb, var(--secondary-text-color) 12%, transparent);
+            }
+            .pill[role="button"]:hover {
+                border-color: var(--secondary-text-color);
+            }
+            .tile[role="button"]:hover,
+            .flow[role="button"]:hover,
+            .cell[role="button"]:hover,
+            .border[role="button"]:hover::after,
+            .look-line:hover {
+                background: color-mix(in srgb, var(--secondary-text-color) 12%, transparent);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .bar span {
+                transition: none;
+            }
+        }
+    `
+];
+
 // src/fingrid-card.ts
-var CARD_VERSION = "1.0.0";
-var PADDING = 16;
-var GAP = 12;
-var HEADER_HEIGHT = 32;
-var HEADER_WITH_STATUS_HEIGHT = 56;
-var TOTALS_HEIGHT = 44;
-var MAP_HEIGHT = 260;
-var BORDER_ROW_HEIGHT = 30;
-var MIX_HEIGHT = 78;
-var CHART_HEIGHT = 120;
-var FORECAST_HEIGHT = CHART_HEIGHT + 18 + 24;
-var DETAILS_HEIGHT = 34;
+var CARD_VERSION = "2.0.0";
 var MIX_COLOURS = {
   nuclear: "var(--fingrid-nuclear-color, #a58bff)",
   hydro: "var(--fingrid-hydro-color, #4fa8f0)",
@@ -1198,26 +2431,84 @@ var MIX_COLOURS = {
   reserve_and_small_scale: "var(--fingrid-other-color, #8fa0bd)"
 };
 var FORECAST_COLOURS = {
+  consumption_forecast: "var(--primary-text-color)",
   wind_forecast: MIX_COLOURS.wind,
-  solar_forecast: "var(--fingrid-solar-color, #ffd54f)",
-  consumption_forecast: "var(--primary-text-color)"
+  solar_forecast: "var(--fingrid-solar-color, #ffd54f)"
 };
-var LON_SCALE = 9;
-var LAT_SCALE = 20;
-var WEST = 12.5;
-var EAST = 33;
-var NORTH = 71.4;
-var SOUTH = 59;
-var project = ([lon, lat]) => [(lon - WEST) * LON_SCALE, (NORTH - lat) * LAT_SCALE];
+var OPPOSITE = { up: "down", down: "up", left: "right", right: "left" };
+var LAST_DAY_LABEL = 0.8;
+var LINE_OPTIONS = ["layout", "grid_options", "layout_options", "visibility"];
 var FingridCard = class extends i4 {
   constructor() {
     super(...arguments);
-    this.forecastFailed = false;
-    this.filled = 0;
-    this.topped = false;
+    this.forecasts = {};
+    this.lineFit = { rest: "words", label: true };
     /** The forecast sensors' last updates when the forecast was last asked for, so it is asked again only when one moves on. */
     this.forecastKey = "";
-    this.resizes = typeof ResizeObserver === "undefined" ? void 0 : new ResizeObserver(() => this.measureSoon());
+    /** One for each sensor, so quick taps on two readings aren't a double tap on either. */
+    this.gestures = /* @__PURE__ */ new Map();
+    this.resizes = typeof ResizeObserver === "undefined" ? void 0 : new ResizeObserver(() => this.measure());
+    this.pointAt = (event) => {
+      if (this.chart) {
+        const box = event.currentTarget.getBoundingClientRect();
+        this.hover = timeAt(this.chart, (event.clientX - box.left) / box.width);
+      }
+    };
+    /** The arrow keys move along the chart's times, Home and End to their ends. */
+    this.moveAlong = (event) => {
+      const times = this.chart?.times ?? [];
+      const last = times.length - 1;
+      const at = Math.max(0, times.indexOf(this.hover ?? times[0]));
+      const next = { ArrowLeft: at - 1, ArrowRight: this.hover === void 0 ? 0 : at + 1, Home: 0, End: last }[event.key];
+      if (next !== void 0 && last >= 0) {
+        event.preventDefault();
+        this.hover = times[Math.min(Math.max(next, 0), last)];
+      }
+    };
+    this.openWhole = () => {
+      const dialog = this.renderRoot.querySelector(".look-dialog");
+      if (!dialog || dialog.open || !this.config) {
+        return;
+      }
+      const inner = document.createElement("fingrid-card");
+      inner.toggleAttribute("in-dialog", true);
+      inner.setConfig(
+        Object.fromEntries(Object.entries(this.config).filter(([key]) => !LINE_OPTIONS.includes(key)))
+      );
+      inner.hass = this.hass;
+      this.inner = inner;
+      dialog.replaceChildren(inner);
+      dialog.showModal();
+      this.place();
+      this.dialogResizes?.observe(dialog);
+      window.addEventListener("resize", this.place);
+      window.addEventListener("scroll", this.place, true);
+      void inner.updateComplete.then(this.place);
+    };
+    /** Over the card, where it stays through scrolls and resizes. */
+    this.place = () => {
+      const dialog = this.renderRoot.querySelector("dialog[open]");
+      const card = this.renderRoot.querySelector("ha-card");
+      if (dialog && card) {
+        placeDialog(dialog, card);
+      }
+    };
+    this.dialogResizes = typeof ResizeObserver === "undefined" ? void 0 : new ResizeObserver(this.place);
+    this.wholeClosed = () => {
+      this.stopFollowing();
+      this.renderRoot.querySelector(".look-dialog")?.replaceChildren();
+      this.inner = void 0;
+      this.renderRoot.querySelector(".look-line")?.focus();
+    };
+    /** A tap on the backdrop, outside the dialog's box, closes it. */
+    this.wholeClicked = (event) => {
+      const dialog = event.currentTarget;
+      const box = dialog.getBoundingClientRect();
+      const outside = event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+      if (event.target === dialog && outside) {
+        dialog.close();
+      }
+    };
   }
   static getConfigElement() {
     return document.createElement("fingrid-card-editor");
@@ -1226,68 +2517,101 @@ var FingridCard = class extends i4 {
     return {};
   }
   setConfig(config) {
+    const fail = (key, replacements) => {
+      throw new Error(translate(browserLanguage(), `errors.${key}`, replacements));
+    };
     if (!config) {
-      throw new Error(translate(browserLanguage(), "common.invalid_configuration"));
+      fail("invalid_configuration");
     }
-    if (!validHeight(config)) {
-      throw new Error(translate(browserLanguage(), "common.invalid_height"));
+    const removed = removedOptions(config);
+    if (removed.length) {
+      fail("removed_options", { options: removed.join(", ") });
     }
-    if (!validRowStep(config)) {
-      throw new Error(translate(browserLanguage(), "common.invalid_row_step"));
+    if (!LAYOUTS.includes(config.layout ?? "full")) {
+      fail("invalid_layout");
     }
-    this.config = config;
+    if (!validChartRows(config.chart_rows)) {
+      fail("invalid_chart_rows");
+    }
+    if (!validHeight(config.height)) {
+      fail("invalid_height");
+    }
+    this.config = { ...config, title: config.title === void 0 || config.title === null ? void 0 : String(config.title) };
   }
+  // ---- The height ----
   /** In units of 50 px, for a masonry view. */
   getCardSize() {
-    return heightCardSize(this.config ?? {}, Math.ceil(this.minimumHeight() / 50), this.minimumHeight());
+    return Math.ceil(heightPx(this.config ?? {}, false) / 50);
   }
-  /** The map, the chart and the three totals need about a phone's section, so the card takes a whole section. */
+  /** The rows follow from the configuration, and a card wider than one section would only have more air in it. */
   getGridOptions() {
-    return { columns: 12, min_columns: 12, rows: "auto", min_rows: gridMinRows(this.minimumHeight()) };
+    const rows = rowsOf(this.config ?? {});
+    return { columns: 12, min_columns: 12, max_columns: 12, rows, min_rows: rows, max_rows: rows };
+  }
+  inDialog() {
+    return this.hasAttribute("in-dialog");
+  }
+  // ---- The card's life ----
+  connectedCallback() {
+    super.connectedCallback();
+    if (this.hass) {
+      this.requestUpdate();
+    }
   }
   disconnectedCallback() {
     super.disconnectedCallback();
     this.resizes?.disconnect();
-    cancelAnimationFrame(this.frame ?? 0);
+    this.observed = void 0;
+    this.gestures.forEach((gestures) => gestures.dispose());
+    this.gestures.clear();
+    this.stopFollowing();
+    this.renderRoot.querySelector("dialog[open]")?.close();
+  }
+  /** Home Assistant hands over a new `hass` at every change of any state, and few of them are the integration's. */
+  shouldUpdate(changed) {
+    const previous = changed.get("hass");
+    const hass = this.hass;
+    if (!previous || !hass || [...changed.keys()].some((key) => key !== "hass")) {
+      return true;
+    }
+    return previous.entities !== hass.entities || previous.locale !== hass.locale || previous.language !== hass.language || previous.config?.time_zone !== hass.config?.time_zone || previous.themes?.darkMode !== hass.themes?.darkMode || Object.values(this.sensors()).some((id) => previous.states[id] !== hass.states[id]);
   }
   willUpdate(changed) {
+    if (changed.size === 1 && changed.has("hover")) {
+      return;
+    }
     if (changed.has("hass") || changed.has("config")) {
       this.readForecasts();
     }
-  }
-  render() {
-    if (!this.hass || !this.config) {
-      return A;
+    this.chart = this.isLine() || !shows(this.config, "show_forecast") ? void 0 : this.forecastChart();
+    if (this.hover !== void 0 && !this.chart?.times.includes(this.hover)) {
+      this.hover = void 0;
     }
-    const sensors = this.sensors();
-    if (Object.keys(sensors).length === 0) {
-      return b2`<ha-card class=${this.topped ? "topped" : ""} style=${this.cardStyle()}
-                ><div class="content"><div class="message">${this.text("common.not_found")}</div></div></ha-card
-            >`;
-    }
-    const config = this.config;
-    return b2`
-            <ha-card class=${this.topped ? "topped" : ""} style=${this.cardStyle()}>
-                <div class="content">
-                    <div class="part header">
-                        <span class="title">${this.text("common.name")}</span>
-                        ${shows(config, "show_status") ? this.status(sensors) : A}
-                    </div>
-                    ${shows(config, "show_totals") ? b2`<div class="part">${this.totals(sensors)}</div>` : A}
-                    ${shows(config, "show_map") ? b2`<div class="part">${this.map(sensors)}</div>` : A}
-                    ${shows(config, "show_borders") ? b2`<div class="part">${this.borders(sensors)}</div>` : A}
-                    ${shows(config, "show_mix") ? b2`<div class="part">${this.mix(sensors)}</div>` : A}
-                    ${shows(config, "show_forecast") ? b2`<div class="part">${this.forecast(sensors)}</div>` : A}
-                    ${shows(config, "show_details") ? b2`<div class="part">${this.details(sensors)}</div>` : A}
-                </div>
-            </ha-card>
-        `;
   }
-  updated() {
-    const card = this.renderRoot.querySelector("ha-card");
-    if (card && this.isConnected) {
-      this.resizes?.observe(card);
-      this.measureSoon();
+  updated(changed) {
+    super.updated(changed);
+    if (this.inner && changed.has("hass")) {
+      this.inner.hass = this.hass;
+    }
+    const line = this.renderRoot.querySelector(".look-line") ?? void 0;
+    if (line !== this.observed) {
+      this.resizes?.disconnect();
+      if (line) {
+        this.resizes?.observe(line);
+      }
+      this.observed = line;
+    }
+    this.measure();
+  }
+  isLine() {
+    return this.config?.layout === "line";
+  }
+  measure() {
+    if (this.isLine()) {
+      const fit = measureLine(this.renderRoot, this.lineFit);
+      if (fit.rest !== this.lineFit.rest) {
+        this.lineFit = fit;
+      }
     }
   }
   sensors() {
@@ -1297,171 +2621,284 @@ var FingridCard = class extends i4 {
     }
     return this.found.sensors;
   }
-  status(sensors) {
-    const chip = (key, icon) => {
-      const entity = sensors[key] ? this.hass.states[sensors[key]] : void 0;
-      if (!entity) {
+  // ---- Drawing ----
+  render() {
+    if (!this.hass || !this.config) {
+      return A;
+    }
+    const { config, hass } = this;
+    const sensors = this.sensors();
+    const header = hasHeader(config) || this.inDialog();
+    const height = heightPx(config, this.layout === "grid", header);
+    const card = (content) => b2`<ha-card class=${hass.themes?.darkMode ? "dark" : ""} style="height: ${height}px">${content}</ha-card>`;
+    if (Object.keys(sensors).length === 0) {
+      return card(b2`<div class="message">${this.text("card.not_found")}</div>`);
+    }
+    if (this.isLine()) {
+      return b2`${card(this.line(hass, sensors))}
+                <dialog class="look-dialog" aria-label=${this.heading()} @close=${this.wholeClosed} @click=${this.wholeClicked}></dialog>`;
+    }
+    const totals = shows(config, "show_totals");
+    const map = shows(config, "show_map");
+    return card(
+      b2`<div class="card ${shows(config, "show_forecast") ? "charted" : ""}" style="gap: ${gapOf(config, height, header)}px">
+                ${header ? this.header(hass, sensors) : A}
+                ${map || totals ? b2`<div class="overview ${map ? "mapped" : ""}">
+                              ${map ? this.map(hass, sensors) : A} ${totals ? this.totals(hass, sensors) : A}
+                          </div>` : A}
+                ${shows(config, "show_borders") ? this.borders(hass, sensors) : A}
+                ${shows(config, "show_mix") ? this.mix(hass, sensors) : A}
+                ${shows(config, "show_forecast") ? this.forecast(sensors) : A}
+                ${shows(config, "show_details") ? this.details(hass, sensors) : A}
+            </div>`
+    );
+  }
+  header(hass, sensors) {
+    const title = this.heading();
+    return b2`<div class="look-header">
+            ${this.config?.icon ? b2`<div class="look-disc"><ha-icon .icon=${this.config.icon}></ha-icon></div>` : A}
+            <span class="look-title" title=${title}>${title}</span>
+            ${shows(this.config, "show_status") ? gridStatus(hass, sensors).map((status) => {
+      const text = this.text(`status.${status.text}`);
+      return this.tappable(
+        status.entity,
+        `pill ${status.tone}`,
+        b2`<ha-icon .icon=${status.icon}></ha-icon><span>${text}</span>`,
+        text
+      );
+    }) : A}
+            ${this.inDialog() ? b2`<button
+                          class="close"
+                          title=${this.text("card.close")}
+                          aria-label=${this.text("card.close")}
+                          @click=${() => this.closest("dialog")?.close()}
+                      >
+                          <ha-icon icon="mdi:close"></ha-icon>
+                      </button>` : A}
+        </div>`;
+  }
+  totals(hass, sensors) {
+    const tile = (key, name, reading) => {
+      if (!sensors[key]) {
         return A;
       }
-      const shown = this.hass.formatEntityState?.(entity) ?? entity.state;
-      const name = this.text(`status.${key}`);
-      return b2`<span class="chip ${severity(entity.state)}" title=${`${name} ${shown}`}
-                ><ha-icon .icon=${icon}></ha-icon>${shown}</span
-            >`;
+      const label = this.text(`totals.${name}`);
+      const shown = reading === void 0 ? "\u2013" : this.megawatts(reading);
+      return this.tappable(
+        sensors[key],
+        "tile",
+        b2`<span class="cut tile-name" title=${label}>${label}</span>
+                    <span class="cut tile-value" title=${shown}
+                        >${reading === void 0 ? shown : b2`${this.number(reading)}<span class="unit"> MW</span>`}</span
+                    >`
+      );
     };
-    return b2`<span class="chips"
-            >${chip("power_system_state", "mdi:traffic-light")}${chip("shortage_status", "mdi:flash-alert")}</span
-        >`;
+    const net = value(hass, sensors, "net_export");
+    return b2`<div class="totals">
+            ${tile("production", "production", value(hass, sensors, "production"))}
+            ${tile("consumption", "consumption", value(hass, sensors, "consumption"))}
+            ${tile("net_export", this.netName(net), net === void 0 ? void 0 : Math.abs(net))}
+        </div>`;
   }
-  totals(sensors) {
-    const total = (key, signed = false) => {
-      const reading = value(this.hass, sensors, key);
-      return b2`<div class="total">
-                <div class="number">
-                    ${reading === void 0 ? "\u2013" : b2`${signed && reading > 0 ? "+" : ""}${this.number(reading)}<span class="unit"> MW</span>`}
-                </div>
-                <div class="label">${this.text(`totals.${key}`)}</div>
-            </div>`;
-    };
-    return b2`<div class="totals">${total("production")}${total("consumption")}${total("net_export", true)}</div>`;
+  /** The net flow is named by the way it goes, so its number needs no sign. */
+  netName(net) {
+    return direction(net) === "import" ? "net_import" : "net_export";
   }
-  shownBorders(sensors) {
-    return [...BORDERS, ...shows(this.config, "show_aland") ? [ALAND] : []].filter((border) => sensors[border.key]);
+  flows(hass, sensors) {
+    return [...BORDERS, ...shows(this.config, "show_aland") ? [ALAND] : []].filter((border) => sensors[border.key]).map((border) => ({ border, reading: value(hass, sensors, border.key) }));
   }
-  map(sensors) {
-    const [width, height] = project([EAST, SOUTH]);
-    const outline = FINLAND.map((point) => project(point).join(",")).join(" ");
-    const borders = this.shownBorders(sensors);
-    const aland = borders.includes(ALAND);
-    return b2`<svg class="map" viewBox="0 0 ${width} ${height}" role="img" aria-label=${this.text("map.label")}>
-            <defs>
-                <marker id="export" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto">
-                    <path d="M0,0L10,5L0,10z" class="export-fill" />
-                </marker>
-                <marker id="import" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto">
-                    <path d="M0,0L10,5L0,10z" class="import-fill" />
-                </marker>
-            </defs>
-            <polygon class="land" points=${outline} />
-            ${aland ? w`<polygon class="land" points=${ALAND_ISLAND.map((point) => project(point).join(",")).join(" ")} />` : A}
-            ${borders.map((border) => this.arrow(border, value(this.hass, sensors, border.key)))}
-        </svg>`;
-  }
-  arrow(border, reading) {
-    const [x1, y1] = project(border.from);
-    const [x2, y22] = project(border.to);
-    const known = reading !== void 0;
-    const exporting = (reading ?? 0) >= 0;
-    const [sx, sy, ex, ey] = exporting ? [x1, y1, x2, y22] : [x2, y22, x1, y1];
-    const kind = known ? exporting ? "export" : "import" : "unknown";
-    const left = Math.min(x1, x2);
-    const right = Math.max(x1, x2);
-    const middleY = (y1 + y22) / 2;
-    const clear = 3 + 1.5 * arrowWidth(reading ?? 0);
-    const [lx, anchor] = border.label === "left" ? [left - clear, "end"] : [right + clear, "start"];
-    const ly = border.label === "left" ? middleY - 2 : middleY;
-    return w`
-            <line class="arrow ${kind}" x1=${sx} y1=${sy} x2=${ex} y2=${ey} stroke-width=${arrowWidth(reading ?? 0)}
-                marker-end=${known ? `url(#${kind})` : ""} />
-            <text class="flow ${kind}" x=${lx} y=${ly} text-anchor=${anchor}>${known ? this.number(Math.abs(reading)) : "\u2013"}</text>
-            <text class="place" x=${lx} y=${ly + 10} text-anchor=${anchor}>${this.text(`borders.${border.name}`)}</text>
-        `;
-  }
-  borders(sensors) {
-    return b2`<div class="rows">
-            ${this.shownBorders(sensors).map((border) => {
-      const reading = value(this.hass, sensors, border.key);
-      const kind = reading === void 0 ? "unknown" : reading >= 0 ? "export" : "import";
-      return b2`<div class="row">
-                    <span>${this.text(`borders.${border.name}`)}</span>
-                    <span class="flow ${kind}"
-                        >${reading === void 0 ? "\u2013" : `${this.text(`borders.${kind}`)} ${this.megawatts(Math.abs(reading))}`}</span
-                    >
+  map(hass, sensors) {
+    const flows = this.flows(hass, sensors);
+    return b2`<div class="map" role="group" aria-label=${this.text("card.map")}>
+            ${drawMap(flows)}
+            ${flows.map(({ border, reading }) => {
+      const { top, x: x2, align } = border.label;
+      const name = this.text(`borders.${border.name}`);
+      return b2`<div class="place ${align}" style="top: ${top}px; left: ${x2}px">
+                    ${this.tappable(
+        sensors[border.key],
+        "flow",
+        b2`<b>${reading === void 0 ? "\u2013" : this.number(Math.abs(reading))}</b><span>${name}</span>`,
+        `${name}, ${this.flowText(reading)}`
+      )}
                 </div>`;
     })}
         </div>`;
   }
-  mix(sensors) {
-    const shares = mixShares(this.hass, sensors);
-    return b2`
+  flowText(reading) {
+    const way = direction(reading);
+    const shown = reading === void 0 ? "\u2013" : this.megawatts(Math.abs(reading));
+    return way === "still" ? shown : `${this.text(`borders.${way}`)} ${shown}`;
+  }
+  borders(hass, sensors) {
+    return b2`<div class="borders">
+            ${this.flows(hass, sensors).map(({ border, reading }) => {
+      const way = direction(reading);
+      const icon = way === "still" ? "mdi:minus" : `mdi:arrow-${way === "export" ? border.out : OPPOSITE[border.out]}-bold`;
+      const name = this.text(`borders.${border.name}`);
+      return this.tappable(
+        sensors[border.key],
+        "border",
+        b2`<ha-icon class=${way} .icon=${icon}></ha-icon><span class="cut name" title=${name}>${name}</span
+                        ><span>${this.flowText(reading)}</span>`
+      );
+    })}
+        </div>`;
+  }
+  mix(hass, sensors) {
+    const shares = mixShares(hass, sensors);
+    return b2`<div>
             <div class="bar">
-                ${shares.map((share) => b2`<span style="flex-grow: ${share.share}; background: ${MIX_COLOURS[share.key]}"></span>`)}
+                ${shares.map((one) => b2`<span style="flex-grow: ${one.share}; background: ${MIX_COLOURS[one.key]}"></span>`)}
             </div>
-            <div class="legend">
+            <div class="kinds">
                 ${shares.map(
-      (share) => b2`<span
-                            ><i style="background: ${MIX_COLOURS[share.key]}"></i>${this.text(`mix.${share.key}`)}
-                            ${this.number(share.value)}</span
-                        >`
+      (one) => this.cell(
+        sensors[one.key],
+        this.text(`mix.${one.key}`),
+        one.value === void 0 ? "\u2013" : this.megawatts(one.value),
+        MIX_COLOURS[one.key]
+      )
     )}
             </div>
-        `;
+        </div>`;
+  }
+  details(hass, sensors) {
+    const units = {
+      emission_factor_consumption: " g/kWh",
+      non_fossil_share: percentSign(hass),
+      battery_charging: " MW",
+      battery_discharging: " MW"
+    };
+    return b2`<div class="details">
+            ${Object.entries(units).filter(([key]) => sensors[key]).map(([key, unit]) => {
+      const reading = value(hass, sensors, key);
+      const shown = reading === void 0 ? "\u2013" : `${this.number(reading)}${unit}`;
+      return this.cell(sensors[key], this.text(`details.${key}`), shown);
+    })}
+        </div>`;
+  }
+  /** A reading with its name, half as wide as the card. */
+  cell(entity, name, reading, color) {
+    return this.tappable(
+      entity,
+      "cell",
+      b2`${color ? b2`<i class="swatch" style="background: ${color}"></i>` : A}<span class="cut name" title=${name}
+                    >${name}</span
+                ><span>${reading}</span>`
+    );
+  }
+  /** A part that stands for a sensor, which a tap, a hold or a double tap acts on. A disabled sensor has none. */
+  tappable(entity, classes, content, label) {
+    if (!entity || !isTappable(this.config ?? {})) {
+      return b2`<div class=${classes} title=${label ?? A}>${content}</div>`;
+    }
+    const gestures = this.gesturesFor(entity);
+    return b2`<div
+            class=${classes}
+            role="button"
+            tabindex="0"
+            title=${label ?? A}
+            aria-label=${label ?? A}
+            @pointerdown=${(event) => gestures.pointerDown(event)}
+            @pointerup=${() => gestures.pointerUp()}
+            @pointercancel=${() => gestures.pointerUp()}
+            @pointerleave=${() => gestures.pointerUp()}
+            @click=${() => gestures.click()}
+            @keydown=${(event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        gestures.click();
+      }
+    }}
+        >
+            ${content}
+        </div>`;
+  }
+  gesturesFor(entity) {
+    let detector = this.gestures.get(entity);
+    if (!detector) {
+      detector = new GestureDetector(
+        () => this.config,
+        (gesture) => this.act(entity, gesture)
+      );
+      this.gestures.set(entity, detector);
+    }
+    return detector;
+  }
+  act(entity, gesture) {
+    const { tap_action, hold_action, double_tap_action } = this.config ?? {};
+    this.dispatchEvent(
+      new CustomEvent("hass-action", {
+        detail: { config: { entity, tap_action, hold_action, double_tap_action }, action: gesture },
+        bubbles: true,
+        composed: true
+      })
+    );
+  }
+  // ---- The forecasts ----
+  forecastChart() {
+    const sensors = this.sensors();
+    const series = Object.entries(FORECAST_COLOURS).filter(([key]) => sensors[key]).map(([key, color]) => ({ key, color, points: this.forecasts[key] ?? [] }));
+    return chartOf(series, Date.now(), (start, end) => dayStarts(this.hass, start, end));
   }
   forecast(sensors) {
-    const keys = FORECASTS.filter((key) => sensors[key]);
-    if (this.forecastFailed || keys.length === 0) {
-      return b2`<div class="message small">${this.text("forecast.unavailable")}</div>`;
-    }
-    const series = keys.map((key) => this.forecasts?.[key] ?? []);
-    const all = series.flat();
-    if (all.length === 0) {
-      return b2`<div class="chart" style="height: ${CHART_HEIGHT + 18}px"></div>
-                <div class="legend"></div>`;
-    }
-    const start = Math.min(...all.map((point) => point.start));
-    const end = Math.max(...all.map((point) => point.start));
-    const top = chartTop(series);
-    const width = 300;
-    const days = this.dayStarts(start, end).map((at) => {
-      const x2 = (at - start) / Math.max(1, end - start) * width;
-      return w`<line class="day" x1=${x2} x2=${x2} y1="0" y2=${CHART_HEIGHT} />`;
-    });
-    const labels = this.dayStarts(start, end).filter((at) => (at - start) / Math.max(1, end - start) < 0.8).map((at) => b2`<span style="left: ${(at - start) / Math.max(1, end - start) * 100}%">${this.day(at)}</span>`);
-    return b2`
-            <div class="chart">
-                <svg viewBox="0 0 ${width} ${CHART_HEIGHT}" preserveAspectRatio="none" style="height: ${CHART_HEIGHT}px">
-                    ${days}
-                    ${keys.map(
-      (key, index) => w`<polyline class="series" points=${polyline(series[index], start, end, top, width, CHART_HEIGHT)}
-                                style="stroke: ${FORECAST_COLOURS[key]}" vector-effect="non-scaling-stroke" />`
+    const chart = this.chart;
+    const keys = Object.keys(FORECAST_COLOURS).filter((key) => sensors[key]);
+    const rows = this.config?.chart_rows ?? CHART_ROWS.preferred;
+    return b2`<div class="chart" style="--chart-rows: ${rows}">
+            <div
+                class="plot look-plot"
+                tabindex="0"
+                role="img"
+                aria-label=${this.text("forecast.label")}
+                @pointerdown=${this.pointAt}
+                @pointermove=${this.pointAt}
+                @pointerleave=${(event) => {
+      if (event.pointerType !== "touch") {
+        this.hover = void 0;
+      }
+    }}
+                @keydown=${this.moveAlong}
+                @blur=${() => this.hover = void 0}
+            >
+                ${i6([chart], () => chart ? curves(chart) : A)}
+                ${chart ? b2`<span class="look-plate top">${this.megawatts(chart.top)}</span>
+                              <span class="look-plate half">${this.number(chart.top / 2)}</span>
+                              <div class="look-plate look-legend">
+                                  ${keys.map(
+      (key) => b2`<span
+                                              ><i class="swatch" style="background: ${FORECAST_COLOURS[key]}"></i
+                                              >${this.text(`forecast.${key}`)}</span
+                                          >`
     )}
-                </svg>
-                <span class="top">${this.megawatts(top)}</span>
-                <div class="days">${labels}</div>
+                              </div>` : b2`<div class="message">${this.text("forecast.unavailable")}</div>`}
+                ${chart && this.hover !== void 0 ? b2`<i class="cursor" style="left: ${(share(chart.times, this.hover) * 100).toFixed(2)}%"></i>` : A}
             </div>
-            <div class="legend">
-                ${keys.map((key) => {
-      const now = value(this.hass, sensors, key);
-      return b2`<span
-                        ><i style="background: ${FORECAST_COLOURS[key]}"></i>${this.text(`forecast.${key}`)}
-                        ${now === void 0 ? "\u2013" : this.number(now)}</span
-                    >`;
-    })}
+            <div class="axis">
+                ${chart?.days.filter(({ x: x2 }) => x2 < LAST_DAY_LABEL).map(({ at, x: x2 }) => b2`<span style="left: ${(x2 * 100).toFixed(2)}%">${formatDay(this.hass, at)}</span>`)}
             </div>
-        `;
+            ${chart && this.hover !== void 0 ? this.tip(chart, this.hover) : A}
+        </div>`;
   }
-  details(sensors) {
-    const parts = [];
-    const emission = value(this.hass, sensors, "emission_factor_consumption");
-    if (emission !== void 0) {
-      parts.push(this.text("details.emission").replace("{value}", this.number(emission)));
-    }
-    const share = value(this.hass, sensors, "non_fossil_share");
-    if (share !== void 0) {
-      parts.push(this.text("details.non_fossil").replace("{value}", this.number(share)));
-    }
-    const charging = value(this.hass, sensors, "battery_charging");
-    const discharging = value(this.hass, sensors, "battery_discharging");
-    if (charging !== void 0 && discharging !== void 0) {
-      parts.push(
-        this.text("details.batteries").replace("{charging}", this.number(charging)).replace("{discharging}", this.number(discharging))
-      );
-    }
-    return b2`<div class="details">${parts.map((part) => b2`<span>${part}</span>`)}</div>`;
+  /** The forecasts for the time pointed at. */
+  tip(chart, at) {
+    const x2 = share(chart.times, at);
+    const place = x2 < 0.5 ? `left: calc(${(x2 * 100).toFixed(2)}% + 12px)` : `right: calc(${((1 - x2) * 100).toFixed(2)}% + 12px)`;
+    return b2`<div class="look-tip" style="${place}; top: 26px" aria-hidden="true">
+            <b>${formatMoment(this.hass, at)}</b>
+            ${chart.series.map(({ key, color, points }) => {
+      const point = points.find(({ start }) => start === at);
+      return point ? b2`<span
+                          ><span><i class="swatch" style="background: ${color}"></i>${this.text(`forecast.${key}`)}</span
+                          ><span>${this.megawatts(point.value)}</span></span
+                      >` : A;
+    })}
+        </div>`;
   }
   /** Asks for the forecasts again when one of the forecast sensors has moved on, which it does each quarter of an hour. */
   readForecasts() {
-    if (!this.hass?.callWS || !shows(this.config, "show_forecast")) {
+    if (!this.hass?.callWS || this.isLine() || !shows(this.config, "show_forecast")) {
       return;
     }
     const sensors = this.sensors();
@@ -1478,330 +2915,77 @@ var FingridCard = class extends i4 {
       target: { entity_id: ids },
       return_response: true
     }).then((result) => {
-      const forecasts = {};
-      for (const forecastKey of FORECASTS) {
-        if (sensors[forecastKey]) {
-          forecasts[forecastKey] = forecastPoints(result.response?.[sensors[forecastKey]]);
+      const read2 = FORECASTS.map((name) => [name, forecastPoints(result.response?.[sensors[name]])]);
+      this.forecasts = { ...this.forecasts, ...Object.fromEntries(read2.filter(([, points]) => points.length)) };
+    }).catch((error) => console.error("fingrid-card: the forecasts couldn't be read", error));
+  }
+  // ---- The line ----
+  /** The grid's status on one row, with the consumption and the net flow, which opens the whole card. */
+  line(hass, sensors) {
+    const [status, ...others] = gridStatus(hass, sensors);
+    const text = !status ? this.heading() : this.text(status.text === "normal" ? "status.grid_normal" : `status.${status.text}`);
+    const consumption = value(hass, sensors, "consumption");
+    const net = value(hass, sensors, "net_export");
+    const rest = [
+      ...others.map((other) => ({ long: this.text(`status.${other.text}`), icon: other.icon, tone: other.tone })),
+      ...consumption === void 0 ? [] : [
+        {
+          long: `${this.text("totals.consumption")} ${this.megawatts(consumption)}`,
+          short: this.number(consumption),
+          icon: "mdi:home-lightning-bolt-outline"
         }
+      ],
+      ...net === void 0 ? [] : [
+        {
+          long: `${this.text(`totals.${this.netName(net)}`)} ${this.megawatts(Math.abs(net))}`,
+          short: this.number(Math.abs(net)),
+          icon: direction(net) === "import" ? "mdi:transmission-tower-import" : "mdi:transmission-tower-export",
+          minor: true
+        }
+      ]
+    ];
+    const label = [text, ...rest.map((part) => part.long)].filter(Boolean).join(", ");
+    return b2`<div
+            class="look-line look-line-inset look-fit-${this.lineFit.rest} ${status?.tone ?? ""}"
+            role="button"
+            tabindex="0"
+            aria-haspopup="dialog"
+            aria-label=${label}
+            title=${label}
+            @click=${this.openWhole}
+            @keydown=${(event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        this.openWhole();
       }
-      this.forecasts = forecasts;
-      this.forecastFailed = false;
-    }).catch(() => {
-      this.forecastFailed = true;
-    });
+    }}
+        >
+            <div class="look-disc"><ha-icon .icon=${this.config?.icon ?? "mdi:transmission-tower"}></ha-icon></div>
+            <span class="look-line-main">${text}</span>
+            ${lineRest(rest, this.lineFit)}
+        </div>`;
   }
-  /** The local midnights between start and end, in the user's time zone. */
-  dayStarts(start, end) {
-    const date = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: this.timeZone() });
-    const starts = [];
-    let previous = date.format(start);
-    for (let at = Math.ceil(start / 9e5) * 9e5; at <= end; at += 9e5) {
-      const today = date.format(at);
-      if (today !== previous) {
-        starts.push(at);
-        previous = today;
-      }
-    }
-    return starts;
+  stopFollowing() {
+    this.dialogResizes?.disconnect();
+    window.removeEventListener("resize", this.place);
+    window.removeEventListener("scroll", this.place, true);
   }
-  day(at) {
-    return new Intl.DateTimeFormat(this.language(), {
-      weekday: "short",
-      day: "numeric",
-      month: "numeric",
-      timeZone: this.timeZone()
-    }).format(at);
-  }
-  /** The height the parts need at the narrowest the card gets, from its settings alone. */
-  minimumHeight() {
-    const config = this.config;
-    const parts = [shows(config, "show_status") ? HEADER_WITH_STATUS_HEIGHT : HEADER_HEIGHT];
-    if (shows(config, "show_totals")) parts.push(TOTALS_HEIGHT);
-    if (shows(config, "show_map")) parts.push(MAP_HEIGHT);
-    if (shows(config, "show_borders")) parts.push(BORDER_ROW_HEIGHT * (BORDERS.length + (shows(config, "show_aland") ? 1 : 0)));
-    if (shows(config, "show_mix")) parts.push(MIX_HEIGHT);
-    if (shows(config, "show_forecast")) parts.push(FORECAST_HEIGHT);
-    if (shows(config, "show_details")) parts.push(DETAILS_HEIGHT);
-    return 2 * PADDING + parts.reduce((sum, part) => sum + part, 0) + GAP * (parts.length - 1);
-  }
-  measureSoon() {
-    cancelAnimationFrame(this.frame ?? 0);
-    this.frame = requestAnimationFrame(() => this.fillRows());
-  }
-  /**
-   * In a sections view whose rows are left automatic, the card takes the whole rows its content needs, or the half rows
-   * with `row_step: half`, so the cards under it stay on the rows. The room left over is spread between the parts. A
-   * card held to a height spreads its room the same way while it is less than a row, and from a row up keeps its parts
-   * at the top with the room under them.
-   */
-  fillRows() {
-    const card = this.renderRoot.querySelector("ha-card");
-    const content = card?.querySelector(":scope > .content");
-    if (!card || !content || !card.clientWidth) {
-      return;
-    }
-    const scale = drawnScale(card);
-    const parts = [...content.children];
-    const style = getComputedStyle(card);
-    const needed = parts.reduce((sum, part) => sum + part.getBoundingClientRect().height / scale, 0) + GAP * (parts.length - 1) + 2 * PADDING + px(style.borderTopWidth) + px(style.borderBottomWidth);
-    const limit = fillLimit(this.config ?? {}, this.layout, this.minimumHeight());
-    if (!limit) {
-      this.filled = 0;
-      this.topped = spareRoom(card.getBoundingClientRect().height / scale, needed) >= ROW_PX;
-      return;
-    }
-    this.topped = false;
-    this.filled = filledHeight(needed, this.config ?? {}, limit);
-  }
-  cardStyle() {
-    return filledStyle(this.config ?? {}, this.layout, this.minimumHeight(), this.filled);
+  // ---- Texts ----
+  /** A title of only spaces is none. */
+  heading() {
+    return this.config?.title?.trim() ?? this.text("common.name");
   }
   megawatts(reading) {
     return `${this.number(reading)} MW`;
   }
   number(reading) {
-    return new Intl.NumberFormat(this.language(), { maximumFractionDigits: 0 }).format(reading);
-  }
-  timeZone() {
-    return this.hass?.locale?.time_zone === "server" ? this.hass.config?.time_zone : void 0;
-  }
-  language() {
-    return this.hass?.locale?.language ?? this.hass?.language ?? browserLanguage();
+    return formatNumber(this.hass, reading);
   }
   text(key) {
-    return translate(this.language(), key);
-  }
-  static get styles() {
-    return i`
-            ha-card {
-                container-type: inline-size;
-                overflow: hidden;
-                /* Its own transition: all would slide every change in the rows filled. */
-                transition: none;
-                /* A card taller than its parts, on filled rows or held with less than a row to spare, spreads the room
-                   between them. Held with more, the parts stay at the top. */
-                display: flex;
-                flex-direction: column;
-            }
-            .content {
-                flex: 1 0 auto;
-                display: flex;
-                flex-direction: column;
-                justify-content: space-between;
-                gap: ${GAP}px;
-                padding: ${PADDING}px;
-            }
-            .topped .content {
-                justify-content: flex-start;
-            }
-            .header {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 8px;
-                min-height: ${HEADER_HEIGHT}px;
-                box-sizing: border-box;
-            }
-            .title {
-                font-size: 16px;
-                font-weight: 500;
-            }
-            .chips {
-                display: flex;
-                gap: 6px;
-                flex-wrap: wrap;
-                justify-content: flex-end;
-            }
-            .chip {
-                display: inline-flex;
-                align-items: center;
-                gap: 4px;
-                font-size: 12px;
-                line-height: 16px;
-                padding: 4px 10px 4px 6px;
-                border-radius: 14px;
-                white-space: nowrap;
-                color: var(--secondary-text-color);
-                background: rgba(127, 127, 127, 0.12);
-                --mdc-icon-size: 16px;
-            }
-            .chip.ok {
-                color: var(--success-color, #43a047);
-                background: color-mix(in srgb, var(--success-color, #43a047) 14%, transparent);
-            }
-            .chip.warning {
-                color: var(--warning-color, #ffa600);
-                background: color-mix(in srgb, var(--warning-color, #ffa600) 14%, transparent);
-            }
-            .chip.error {
-                color: var(--error-color, #db4437);
-                background: color-mix(in srgb, var(--error-color, #db4437) 14%, transparent);
-            }
-            .chip.info {
-                color: var(--info-color, #039be5);
-                background: color-mix(in srgb, var(--info-color, #039be5) 14%, transparent);
-            }
-            .totals {
-                display: grid;
-                grid-template-columns: repeat(3, 1fr);
-                gap: 8px;
-            }
-            .number {
-                font-size: 22px;
-                line-height: 30px;
-                white-space: nowrap;
-            }
-            .unit {
-                font-size: 13px;
-                /* A smaller font on the line would otherwise make the line taller. */
-                line-height: 0;
-                color: var(--secondary-text-color);
-            }
-            /* At a card under 400 px, where three numbers of 22 px don't fit side by side. */
-            @container (max-width: 400px) {
-                .number {
-                    font-size: 19px;
-                }
-            }
-            /* Under the card's minimum width, as in the card picker's preview. */
-            @container (max-width: 300px) {
-                .number {
-                    font-size: 17px;
-                }
-            }
-            .label,
-            .legend,
-            .details,
-            .place,
-            .days,
-            .top {
-                color: var(--secondary-text-color);
-                font-size: 12px;
-            }
-            .map {
-                display: block;
-                width: 100%;
-                height: ${MAP_HEIGHT}px;
-            }
-            .land {
-                fill: color-mix(in srgb, var(--primary-text-color) 8%, transparent);
-                stroke: color-mix(in srgb, var(--primary-text-color) 30%, transparent);
-                stroke-width: 0.8;
-            }
-            .arrow {
-                stroke-linecap: round;
-            }
-            .arrow.export,
-            .flow.export {
-                stroke: var(--primary-color);
-                color: var(--primary-color);
-            }
-            .arrow.import,
-            .flow.import {
-                stroke: var(--warning-color, #ffa600);
-                color: var(--warning-color, #ffa600);
-            }
-            .arrow.unknown {
-                stroke: var(--disabled-text-color, #8f8f8f);
-            }
-            .export-fill {
-                fill: var(--primary-color);
-            }
-            .import-fill {
-                fill: var(--warning-color, #ffa600);
-            }
-            text.flow {
-                font-size: 11px;
-                fill: currentColor;
-                stroke: none;
-            }
-            text.place {
-                font-size: 9px;
-                fill: var(--secondary-text-color);
-            }
-            .rows .row {
-                display: flex;
-                justify-content: space-between;
-                gap: 8px;
-                min-height: ${BORDER_ROW_HEIGHT}px;
-                align-items: center;
-                border-top: 1px solid var(--divider-color);
-                box-sizing: border-box;
-            }
-            .rows .row:first-child {
-                border-top: none;
-            }
-            .bar {
-                display: flex;
-                height: 14px;
-                border-radius: 7px;
-                overflow: hidden;
-            }
-            .bar span {
-                flex-basis: 0;
-            }
-            .legend {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 2px 12px;
-                margin-top: 6px;
-                line-height: 18px;
-            }
-            .legend i {
-                display: inline-block;
-                width: 9px;
-                height: 9px;
-                border-radius: 2px;
-                margin-right: 4px;
-            }
-            .chart {
-                position: relative;
-            }
-            .chart svg {
-                display: block;
-                width: 100%;
-            }
-            .series {
-                fill: none;
-                stroke-width: 2;
-            }
-            .day {
-                stroke: var(--divider-color);
-                stroke-width: 1;
-                vector-effect: non-scaling-stroke;
-            }
-            .top {
-                position: absolute;
-                top: 0;
-                left: 2px;
-                font-size: 11px;
-            }
-            .days {
-                position: relative;
-                height: 18px;
-            }
-            .days span {
-                position: absolute;
-                top: 2px;
-                padding-left: 4px;
-                font-size: 11px;
-                white-space: nowrap;
-            }
-            .details {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 2px 12px;
-                line-height: 16px;
-            }
-            .message {
-                color: var(--secondary-text-color);
-            }
-            .message.small {
-                font-size: 12px;
-            }
-        `;
+    return translate(languageOf(this.hass), key);
   }
 };
+FingridCard.styles = styles;
 __decorateClass([
   n4({ attribute: false })
 ], FingridCard.prototype, "hass", 2);
@@ -1816,14 +3000,10 @@ __decorateClass([
 ], FingridCard.prototype, "forecasts", 2);
 __decorateClass([
   r5()
-], FingridCard.prototype, "forecastFailed", 2);
+], FingridCard.prototype, "hover", 2);
 __decorateClass([
   r5()
-], FingridCard.prototype, "filled", 2);
-__decorateClass([
-  r5()
-], FingridCard.prototype, "topped", 2);
-var px = (value2) => Number.parseFloat(value2) || 0;
+], FingridCard.prototype, "lineFit", 2);
 if (!customElements.get("fingrid-card")) {
   console.info(
     `%c  FINGRID-CARD 
