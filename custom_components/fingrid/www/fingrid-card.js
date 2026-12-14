@@ -2042,9 +2042,10 @@ var styles = [
         .tile {
             box-sizing: border-box;
             min-width: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
+            /* The value in the middle, with the name from where it starts. */
+            display: grid;
+            grid-template-columns: fit-content(100%);
+            place-content: center;
             padding: 8px 10px;
             border-radius: 12px;
             background: color-mix(in srgb, var(--secondary-text-color) 6%, transparent);
