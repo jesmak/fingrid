@@ -632,61 +632,6 @@ var i6 = e5(class extends i5 {
   }
 });
 
-// src/actions.ts
-var HOLD_MS = 500;
-var DOUBLE_TAP_MS = 250;
-function hasAction(action) {
-  return action !== void 0 && action.action !== "none";
-}
-function isTappable(config) {
-  return config.tap_action === void 0 || hasAction(config.tap_action) || hasAction(config.hold_action) || hasAction(config.double_tap_action);
-}
-var GestureDetector = class {
-  constructor(config, fire) {
-    this.config = config;
-    this.fire = fire;
-    this.held = false;
-  }
-  pointerDown(event) {
-    this.held = false;
-    clearTimeout(this.holdTimer);
-    if (event.button === 0 && hasAction(this.config()?.hold_action)) {
-      this.holdTimer = setTimeout(() => {
-        this.held = true;
-        this.fire("hold");
-      }, HOLD_MS);
-    }
-  }
-  pointerUp() {
-    clearTimeout(this.holdTimer);
-  }
-  click() {
-    if (this.held) {
-      this.held = false;
-      return;
-    }
-    if (!hasAction(this.config()?.double_tap_action)) {
-      this.fire("tap");
-      return;
-    }
-    if (this.tapTimer !== void 0) {
-      clearTimeout(this.tapTimer);
-      this.tapTimer = void 0;
-      this.fire("double_tap");
-      return;
-    }
-    this.tapTimer = setTimeout(() => {
-      this.tapTimer = void 0;
-      this.fire("tap");
-    }, DOUBLE_TAP_MS);
-  }
-  dispose() {
-    clearTimeout(this.holdTimer);
-    clearTimeout(this.tapTimer);
-    this.tapTimer = void 0;
-  }
-};
-
 // src/fingrid.ts
 function fingridSensors(hass) {
   const found = {};
@@ -854,10 +799,10 @@ function curves({ series, times, days, top }) {
 }
 
 // src/editor-parts.ts
-function helperOf(text, name) {
+function helperOf(text, name, title = "") {
   const key = `editor.${name}_helper`;
   const helper = text(key);
-  return helper === key ? void 0 : helper;
+  return helper === key ? void 0 : helper.replace("{title}", () => title);
 }
 function dropdown(name, values, text) {
   return {
@@ -868,18 +813,6 @@ function dropdown(name, values, text) {
 }
 function layoutField(layouts, text) {
   return dropdown("layout", layouts, text);
-}
-function interactionsSection() {
-  return {
-    type: "expandable",
-    name: "interactions",
-    flatten: true,
-    schema: [
-      { name: "tap_action", selector: { ui_action: { default_action: "more-info" } } },
-      { name: "hold_action", selector: { ui_action: { default_action: "none" } } },
-      { name: "double_tap_action", selector: { ui_action: { default_action: "none" } } }
-    ]
-  };
 }
 function shownField(offered2, label) {
   return {
@@ -924,11 +857,13 @@ var en_default = {
     invalid_configuration: "Invalid configuration",
     removed_options: "These options are no longer used, {options}. Remove them. The README's upgrade section has more.",
     invalid_layout: "layout is either full or line",
+    invalid_icon_color: "icon_color is either true or false",
     invalid_chart_rows: "chart_rows is a whole number from 2 to 8",
     invalid_height: "height is the card's height in pixels, a number above zero"
   },
   card: {
-    not_found: "The Fingrid integration isn't set up",
+    not_found: "Fingrid integration not found",
+    unavailable: "Fingrid's data is not available right now",
     close: "Close",
     map: "Finland's cross-border electricity flows"
   },
@@ -972,7 +907,7 @@ var en_default = {
     wind_forecast: "Wind",
     solar_forecast: "Solar",
     consumption_forecast: "Consumption",
-    unavailable: "The forecast isn't available"
+    unavailable: "The forecasts are not available right now"
   },
   details: {
     emission_factor_consumption: "Emission factor",
@@ -986,8 +921,9 @@ var en_default = {
     layout_line: "Line",
     layout_helper: "The line shows the grid's status, and a tap on it opens the whole card",
     title: "Title",
-    title_helper: "Left empty, the title shown is Fingrid. If a space is set as its content, the title is hidden.",
+    title_helper: "Left empty, the title shown is {title}. If a space is set as its content, the title is hidden. With no title, icon or grid status the whole header is hidden.",
     icon: "Icon",
+    icon_color: "Colour the icon by state",
     shown: "Details shown",
     show_status: "Grid status",
     show_totals: "Production, consumption and net flow",
@@ -998,11 +934,7 @@ var en_default = {
     show_forecast: "Forecasts for three days",
     show_details: "Emission factor, non-fossil share and batteries",
     chart_rows: "Height of the chart, in rows",
-    chart_rows_helper: "Rows mean the rows of a sections view",
-    interactions: "Interactions",
-    tap_action: "Tap",
-    hold_action: "Hold",
-    double_tap_action: "Double tap"
+    chart_rows_helper: "Rows mean the rows of a sections view"
   }
 };
 
@@ -1016,11 +948,13 @@ var fi_default = {
     invalid_configuration: "Virheellinen m\xE4\xE4ritys",
     removed_options: "N\xE4m\xE4 asetukset eiv\xE4t ole en\xE4\xE4 k\xE4yt\xF6ss\xE4, {options}. Poista ne. Lis\xE4tietoja README:n p\xE4ivitysosiosta.",
     invalid_layout: "layout on joko full tai line",
+    invalid_icon_color: "icon_color on joko true tai false",
     invalid_chart_rows: "chart_rows on kokonaisluku v\xE4lilt\xE4 2\u20138",
     invalid_height: "height on kortin korkeus pikselein\xE4, nollaa suurempi luku"
   },
   card: {
-    not_found: "Fingrid-integraatiota ei ole lis\xE4tty",
+    not_found: "Fingrid-integraatiota ei l\xF6ydy",
+    unavailable: "Fingridin tiedot eiv\xE4t ole juuri nyt saatavilla",
     close: "Sulje",
     map: "Suomen rajasiirrot"
   },
@@ -1064,7 +998,7 @@ var fi_default = {
     wind_forecast: "Tuuli",
     solar_forecast: "Aurinko",
     consumption_forecast: "Kulutus",
-    unavailable: "Ennuste ei ole saatavilla"
+    unavailable: "Ennusteet eiv\xE4t ole juuri nyt saatavilla"
   },
   details: {
     emission_factor_consumption: "P\xE4\xE4st\xF6kerroin",
@@ -1078,8 +1012,9 @@ var fi_default = {
     layout_line: "Rivi",
     layout_helper: "Rivi n\xE4ytt\xE4\xE4 s\xE4hk\xF6verkon tilan, ja sen napautus avaa koko kortin",
     title: "Otsikko",
-    title_helper: "Tyhj\xE4ksi j\xE4tettyn\xE4 otsikkona n\xE4ytet\xE4\xE4n Fingrid. Jos sis\xE4ll\xF6ksi asetetaan v\xE4lily\xF6nti, otsikko piilotetaan.",
+    title_helper: "Tyhj\xE4ksi j\xE4tettyn\xE4 otsikkona n\xE4ytet\xE4\xE4n {title}. Jos sis\xE4ll\xF6ksi asetetaan v\xE4lily\xF6nti, otsikko piilotetaan. Ilman otsikkoa, kuvaketta ja s\xE4hk\xF6verkon tilaa koko otsikkorivi piilotetaan.",
     icon: "Kuvake",
+    icon_color: "V\xE4rit\xE4 kuvake tilan mukaan",
     shown: "N\xE4ytett\xE4v\xE4t tiedot",
     show_status: "S\xE4hk\xF6verkon tila",
     show_totals: "Tuotanto, kulutus ja nettosiirto",
@@ -1090,11 +1025,7 @@ var fi_default = {
     show_forecast: "Ennusteet kolmeksi p\xE4iv\xE4ksi",
     show_details: "P\xE4\xE4st\xF6kerroin, fossiiliton osuus ja akut",
     chart_rows: "Kaavion korkeus rivein\xE4",
-    chart_rows_helper: "Riveill\xE4 tarkoitetaan osiot-n\xE4kym\xE4n rivej\xE4",
-    interactions: "Toiminnot",
-    tap_action: "Napautus",
-    hold_action: "Pitk\xE4 painallus",
-    double_tap_action: "Kaksoisnapautus"
+    chart_rows_helper: "Riveill\xE4 tarkoitetaan osiot-n\xE4kym\xE4n rivej\xE4"
   }
 };
 
@@ -1236,13 +1167,20 @@ var DEFAULTS = {
 };
 var PARTS = Object.keys(DEFAULTS);
 var CHART_ROWS = { least: 2, most: 8, preferred: 2 };
+var DEFAULT_ICON = "mdi:transmission-tower";
 function shows(config, part) {
   const value2 = config?.[part];
   return typeof value2 === "boolean" ? value2 : DEFAULTS[part];
 }
+function iconOf(config) {
+  return String(config?.icon ?? DEFAULT_ICON).trim();
+}
+function showsStatus(config) {
+  return config.layout === "line" || shows(config, "show_status");
+}
 
 // src/editor.ts
-var FORM_DEFAULTS = { layout: "full", chart_rows: CHART_ROWS.preferred };
+var FORM_DEFAULTS = { layout: "full", icon: DEFAULT_ICON, icon_color: true, chart_rows: CHART_ROWS.preferred };
 function offered(config) {
   const flows = shows(config, "show_map") || shows(config, "show_borders");
   return PARTS.filter((part) => part !== "show_aland" || flows);
@@ -1266,16 +1204,17 @@ var FingridCardEditor = class extends i4 {
       layoutField(LAYOUTS, text),
       { name: "title", selector: { text: {} } },
       { name: "icon", selector: { icon: {} } },
+      // The colour is the status's, so a card that doesn't show the status has none to give.
+      ...iconOf(this.config) && showsStatus(this.config) ? [{ name: "icon_color", selector: { boolean: {} } }] : [],
       shownField(parts, (part) => text(`editor.${part}`)),
-      ...shows(this.config, "show_forecast") ? [{ name: "chart_rows", selector: { number: { min: CHART_ROWS.least, max: CHART_ROWS.most, step: 1, mode: "box" } } }] : [],
-      interactionsSection()
+      ...shows(this.config, "show_forecast") ? [{ name: "chart_rows", selector: { number: { min: CHART_ROWS.least, max: CHART_ROWS.most, step: 1, mode: "box" } } }] : []
     ];
     return b2`<ha-form
             .hass=${this.hass}
             .data=${{ ...FORM_DEFAULTS, ...this.config, shown: parts.filter((part) => shows(this.config, part)) }}
             .schema=${schema}
             .computeLabel=${(entry) => text(`editor.${entry.name}`)}
-            .computeHelper=${(entry) => helperOf(text, entry.name)}
+            .computeHelper=${(entry) => helperOf(text, entry.name, text("common.name"))}
             @value-changed=${this.valueChanged}
         ></ha-form>`;
   }
@@ -1287,9 +1226,10 @@ var FingridCardEditor = class extends i4 {
     for (const part of offered(this.config)) {
       config[part] = (shown ?? []).includes(part);
     }
+    config.icon ?? (config.icon = "");
     const defaults = { ...FORM_DEFAULTS, ...DEFAULTS };
     for (const [key, set] of Object.entries(config)) {
-      if (set === void 0 || set === null || set === "" || set === defaults[key]) {
+      if (set === void 0 || set === null || set === "" && key !== "icon" || set === defaults[key]) {
         delete config[key];
       }
     }
@@ -1592,6 +1532,205 @@ var lookTip = /* @__PURE__ */ (() => i`
         display: none;
     }
 `)();
+var PROBLEM_ICONS = {
+  /** Nothing has been chosen in the card's settings yet. */
+  setup: "mdi:cog-outline",
+  /** What is chosen doesn't exist, or the card can't draw it. */
+  missing: "mdi:help-circle-outline",
+  /** It exists, but has no data right now. */
+  unavailable: "mdi:cloud-off-outline"
+};
+var IDS_GAP_PX = 6;
+var IDS_EDGE_PX = 8;
+var lookMessage = /* @__PURE__ */ (() => i`
+    .look-message {
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--secondary-text-color);
+        --mdc-icon-size: 20px;
+    }
+
+    .look-message > ha-icon {
+        flex: none;
+        display: flex;
+    }
+
+    .look-message-text {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .look-header + .look-message:not(.look-middle) {
+        margin-top: 8px;
+    }
+
+    .look-message.look-middle {
+        flex: 1 1 auto;
+        box-sizing: border-box;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .look-message.look-middle:not(.look-beside) {
+        flex-direction: column;
+        gap: 6px;
+        --mdc-icon-size: 24px;
+    }
+
+    .look-plot > .look-message.look-middle {
+        position: absolute;
+        inset: 0;
+        padding: 0 12px;
+    }
+
+    /* Beside its icon the text has one line, and the button after it stays whole. */
+    .look-message.look-beside .look-message-text {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .look-message.look-beside .look-message-words {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* A 24 px target that leaves the line 18 px high. */
+    .look-ids-button {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: 24px;
+        height: 24px;
+        margin: -3px 0;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        vertical-align: middle;
+        line-height: 0;
+        background: none;
+        color: inherit;
+        cursor: pointer;
+        --mdc-icon-size: 16px;
+    }
+
+    .look-ids-button ha-icon {
+        display: flex;
+    }
+
+    .look-ids-button.look-pinned {
+        background: color-mix(in srgb, var(--secondary-text-color) 16%, transparent);
+    }
+
+    .look-ids-button:focus-visible {
+        outline: 2px solid var(--primary-color);
+    }
+
+    @media (hover: hover) {
+        .look-ids-button:hover {
+            background: color-mix(in srgb, var(--secondary-text-color) 16%, transparent);
+        }
+    }
+
+    /* The tooltip's box, in the top layer, where no card clips it. */
+    .look-ids {
+        position: fixed;
+        inset: auto;
+        margin: 0;
+        box-sizing: border-box;
+        max-width: calc(100vw - 16px);
+        padding: 6px 8px;
+        border-radius: 8px;
+        border: 1px solid var(--divider-color, rgba(127, 127, 127, 0.25));
+        background: var(--card-background-color, #fff);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        color: var(--primary-text-color);
+        font-size: 11px;
+        line-height: 15px;
+        text-align: start;
+        overflow-wrap: anywhere;
+        user-select: text;
+    }
+`)();
+var shownIds;
+function hideIds() {
+  shownIds?.togglePopover(false);
+}
+function showIds(button) {
+  const popup = button.nextElementSibling;
+  popup.togglePopover(true);
+  const at = button.getBoundingClientRect();
+  const { offsetWidth: width, offsetHeight: height } = popup;
+  const left = Math.min(at.left + at.width / 2 - width / 2, window.innerWidth - width - IDS_EDGE_PX);
+  const above = at.top - IDS_GAP_PX - height;
+  popup.style.left = `${Math.max(left, IDS_EDGE_PX)}px`;
+  popup.style.top = `${above >= IDS_EDGE_PX ? above : at.bottom + IDS_GAP_PX}px`;
+  shownIds = popup;
+  window.addEventListener("scroll", hideIds, true);
+}
+function enterIds(event) {
+  const button = event.currentTarget;
+  button.popoverTargetElement = button.nextElementSibling;
+  if (event.pointerType === "mouse" && !button.classList.contains("look-pinned")) showIds(button);
+}
+function leaveIds(event) {
+  const button = event.currentTarget;
+  if (event.pointerType === "mouse" && !button.classList.contains("look-pinned")) {
+    button.nextElementSibling.togglePopover(false);
+  }
+}
+function pinIds(event) {
+  event.preventDefault();
+  event.stopPropagation();
+  const button = event.currentTarget;
+  if (button.classList.toggle("look-pinned")) showIds(button);
+  else button.nextElementSibling.togglePopover(false);
+}
+function closingIds(event) {
+  if (event.newState !== "closed") return;
+  const popup = event.currentTarget;
+  popup.previousElementSibling?.classList.remove("look-pinned");
+  if (shownIds === popup) {
+    shownIds = void 0;
+    window.removeEventListener("scroll", hideIds, true);
+  }
+}
+function idsInfo(ids) {
+  return b2`<button
+            class="look-ids-button"
+            type="button"
+            aria-label=${ids.join(", ")}
+            @pointerenter=${enterIds}
+            @pointerleave=${leaveIds}
+            @click=${pinIds}
+        >
+            <ha-icon icon="mdi:information-outline"></ha-icon>
+        </button>
+        <div class="look-ids" popover="auto" @beforetoggle=${closingIds} @click=${(event) => event.stopPropagation()}>
+            ${ids.map((id) => b2`<div>${id}</div>`)}
+        </div>`;
+}
+function message(classes, icon, text, ids) {
+  return b2`<div class="look-message ${classes}">
+        <ha-icon icon=${icon}></ha-icon>
+        <div class="look-message-text">
+            <span class="look-message-words" title=${classes.includes("look-beside") ? text : A}>${text}</span>
+            ${ids.length ? idsInfo(ids) : A}
+        </div>
+    </div>`;
+}
+function problem(kind, text, { ids = [], beside = false } = {}) {
+  return message(beside ? "look-middle look-beside" : "look-middle", PROBLEM_ICONS[kind], text, ids);
+}
 var DIALOG_MIN_PX = 320;
 var DIALOG_EDGE_PX = 8;
 var lookDialog = /* @__PURE__ */ (() => i`
@@ -1601,6 +1740,8 @@ var lookDialog = /* @__PURE__ */ (() => i`
         margin: 0;
         box-sizing: border-box;
         flex-direction: column;
+        /* The browser's own limit leaves a dialog narrower than its card in a narrow window. */
+        max-width: none;
         max-height: min(70vh, 480px);
         border: 1px solid var(--ha-card-border-color, var(--divider-color, #e0e0e0));
         border-radius: var(--ha-card-border-radius, 12px);
@@ -1623,6 +1764,31 @@ var lookDialog = /* @__PURE__ */ (() => i`
         background: rgba(0, 0, 0, 0.2);
     }
 
+    /* A dialog over a whole card dims that card alone. The backdrop stays, clear, as it takes the clicks beside it. */
+    .look-dims {
+        position: relative;
+    }
+
+    .look-dims dialog::backdrop {
+        background: none;
+    }
+
+    .look-dims:has(dialog:modal)::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        border-radius: inherit;
+        background: rgba(0, 0, 0, 0.6);
+        animation: look-dim-in var(--ha-animation-duration-normal, 250ms) ease;
+    }
+
+    @keyframes look-dim-in {
+        from {
+            opacity: 0;
+        }
+    }
+
     @keyframes look-dialog-in {
         from {
             opacity: 0;
@@ -1631,7 +1797,8 @@ var lookDialog = /* @__PURE__ */ (() => i`
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .look-dialog {
+        .look-dialog,
+        .look-dims:has(dialog:modal)::after {
             animation: none;
         }
     }
@@ -1802,7 +1969,7 @@ var DETAILS = 48;
 var GAP = 12;
 var WIDEST_GAP = 24;
 function hasHeader(config) {
-  return config.title?.trim() !== "" || !!config.icon || shows(config, "show_status");
+  return config.title?.trim() !== "" || iconOf(config) !== "" || shows(config, "show_status");
 }
 function partHeights(config, header) {
   const part = (name, height) => shows(config, name) ? [height] : [];
@@ -1896,6 +2063,7 @@ var styles = [
   lookTip,
   lookLine,
   lookDialog,
+  lookMessage,
   i`
         :host {
             display: block;
@@ -1970,8 +2138,6 @@ var styles = [
 
         [role="button"] {
             cursor: pointer;
-            -webkit-touch-callout: none;
-            user-select: none;
         }
 
         button:focus-visible,
@@ -1983,6 +2149,9 @@ var styles = [
 
         /* ---- The header ---- */
 
+        .look-disc {
+            --look-state: var(--tone);
+        }
         .pill {
             flex: none;
             display: flex;
@@ -2314,18 +2483,8 @@ var styles = [
             margin-inline-end: 5px;
         }
 
-        .message {
-            padding: 16px;
-            font-size: 13px;
-            line-height: 18px;
-            color: var(--secondary-text-color);
-        }
-
         /* ---- The line and the whole card over it ---- */
 
-        .look-line {
-            --look-state: var(--tone);
-        }
         .look-line:focus-visible {
             outline-offset: -2px;
             border-radius: var(--ha-card-border-radius, 12px);
@@ -2341,7 +2500,6 @@ var styles = [
         /* As wide as the card and as high as the window lets it be. */
         .look-dialog {
             padding: 0;
-            max-width: none;
             max-height: calc(100dvh - 16px);
             overflow: auto;
         }
@@ -2397,6 +2555,14 @@ var styles = [
                 column-gap: 14px;
             }
         }
+        /* Under 320 px two columns don't fit their texts, and the names give way. */
+        @container fingrid (max-width: 317px) {
+            .kinds,
+            .details {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                column-gap: 10px;
+            }
+        }
 
         @media (hover: hover) {
             .close:hover {
@@ -2410,7 +2576,7 @@ var styles = [
             .flow[role="button"]:hover,
             .cell[role="button"]:hover,
             .border[role="button"]:hover::after,
-            .look-line:hover {
+            .look-line[role="button"]:hover {
                 background: color-mix(in srgb, var(--secondary-text-color) 12%, transparent);
             }
         }
@@ -2445,11 +2611,10 @@ var FingridCard = class extends i4 {
   constructor() {
     super(...arguments);
     this.forecasts = {};
+    this.asking = false;
     this.lineFit = { rest: "words", label: true };
     /** The forecast sensors' last updates when the forecast was last asked for, so it is asked again only when one moves on. */
     this.forecastKey = "";
-    /** One for each sensor, so quick taps on two readings aren't a double tap on either. */
-    this.gestures = /* @__PURE__ */ new Map();
     this.resizes = typeof ResizeObserver === "undefined" ? void 0 : new ResizeObserver(() => this.measure());
     this.pointAt = (event) => {
       if (this.chart) {
@@ -2533,6 +2698,9 @@ var FingridCard = class extends i4 {
     if (!LAYOUTS.includes(config.layout ?? "full")) {
       fail("invalid_layout");
     }
+    if (config.icon_color !== void 0 && config.icon_color !== null && typeof config.icon_color !== "boolean") {
+      fail("invalid_icon_color");
+    }
     if (!validChartRows(config.chart_rows)) {
       fail("invalid_chart_rows");
     }
@@ -2565,8 +2733,6 @@ var FingridCard = class extends i4 {
     super.disconnectedCallback();
     this.resizes?.disconnect();
     this.observed = void 0;
-    this.gestures.forEach((gestures) => gestures.dispose());
-    this.gestures.clear();
     this.stopFollowing();
     this.renderRoot.querySelector("dialog[open]")?.close();
   }
@@ -2634,12 +2800,13 @@ var FingridCard = class extends i4 {
     const header = hasHeader(config) || this.inDialog();
     const height = heightPx(config, this.layout === "grid", header);
     const card = (content) => b2`<ha-card class=${hass.themes?.darkMode ? "dark" : ""} style="height: ${height}px">${content}</ha-card>`;
-    if (Object.keys(sensors).length === 0) {
-      return card(b2`<div class="message">${this.text("card.not_found")}</div>`);
-    }
+    const trouble = this.trouble(hass, sensors);
     if (this.isLine()) {
-      return b2`${card(this.line(hass, sensors))}
+      return b2`${card(trouble ? b2`<div class="look-line look-line-inset">${trouble}</div>` : this.line(hass, sensors))}
                 <dialog class="look-dialog" aria-label=${this.heading()} @close=${this.wholeClosed} @click=${this.wholeClicked}></dialog>`;
+    }
+    if (trouble) {
+      return card(b2`<div class="card">${this.ownHeader()} ${trouble}</div>`);
     }
     const totals = shows(config, "show_totals");
     const map = shows(config, "show_map");
@@ -2656,28 +2823,52 @@ var FingridCard = class extends i4 {
             </div>`
     );
   }
+  /** Why there is nothing to show: no sensors, or none of them has a reading. */
+  trouble(hass, sensors) {
+    const beside = this.isLine();
+    const ids = Object.values(sensors);
+    if (ids.length === 0) {
+      return problem("missing", this.text("card.not_found"), { beside });
+    }
+    const silent = ids.every((id) => ["unavailable", "unknown"].includes(hass.states[id]?.state ?? "unavailable"));
+    return silent ? problem("unavailable", this.text("card.unavailable"), { beside }) : void 0;
+  }
+  /** The header over a problem, with only the icon and the title that the configuration itself has, and a dialog's button. */
+  ownHeader() {
+    const title = this.config?.title?.trim();
+    const disc = this.config?.icon ? this.disc() : A;
+    return title || disc !== A || this.inDialog() ? b2`<div class="look-header">
+                  ${disc} <span class="look-title" title=${title ?? A}>${title}</span> ${this.closeButton()}
+              </div>` : A;
+  }
+  closeButton() {
+    return this.inDialog() ? b2`<button
+                  class="close"
+                  title=${this.text("card.close")}
+                  aria-label=${this.text("card.close")}
+                  @click=${() => this.closest("dialog")?.close()}
+              >
+                  <ha-icon icon="mdi:close"></ha-icon>
+              </button>` : A;
+  }
+  /** The icon, in the status's colour when there is a status and it is known. */
+  disc(status) {
+    const icon = iconOf(this.config);
+    const tone = status && status.tone !== "none" && this.config?.icon_color !== false ? status.tone : "";
+    return icon ? b2`<div class="look-disc ${tone}"><ha-icon .icon=${icon}></ha-icon></div>` : A;
+  }
   header(hass, sensors) {
     const title = this.heading();
+    const statuses = showsStatus(this.config) ? gridStatus(hass, sensors) : [];
     return b2`<div class="look-header">
-            ${this.config?.icon ? b2`<div class="look-disc"><ha-icon .icon=${this.config.icon}></ha-icon></div>` : A}
+            ${this.disc(statuses[0])}
             <span class="look-title" title=${title}>${title}</span>
-            ${shows(this.config, "show_status") ? gridStatus(hass, sensors).map((status) => {
+            ${statuses.map((status) => {
       const text = this.text(`status.${status.text}`);
-      return this.tappable(
-        status.entity,
-        `pill ${status.tone}`,
-        b2`<ha-icon .icon=${status.icon}></ha-icon><span>${text}</span>`,
-        text
-      );
-    }) : A}
-            ${this.inDialog() ? b2`<button
-                          class="close"
-                          title=${this.text("card.close")}
-                          aria-label=${this.text("card.close")}
-                          @click=${() => this.closest("dialog")?.close()}
-                      >
-                          <ha-icon icon="mdi:close"></ha-icon>
-                      </button>` : A}
+      const content = b2`<ha-icon .icon=${status.icon}></ha-icon><span>${text}</span>`;
+      return this.tappable(status.entity, `pill ${status.tone}`, content, text);
+    })}
+            ${this.closeButton()}
         </div>`;
   }
   totals(hass, sensors) {
@@ -2791,53 +2982,28 @@ var FingridCard = class extends i4 {
                 ><span>${reading}</span>`
     );
   }
-  /** A part that stands for a sensor, which a tap, a hold or a double tap acts on. A disabled sensor has none. */
+  /** A part that stands for a sensor, which a tap opens. A disabled sensor has none. */
   tappable(entity, classes, content, label) {
-    if (!entity || !isTappable(this.config ?? {})) {
+    if (!entity) {
       return b2`<div class=${classes} title=${label ?? A}>${content}</div>`;
     }
-    const gestures = this.gesturesFor(entity);
+    const open = () => this.dispatchEvent(new CustomEvent("hass-more-info", { detail: { entityId: entity }, bubbles: true, composed: true }));
     return b2`<div
             class=${classes}
             role="button"
             tabindex="0"
             title=${label ?? A}
             aria-label=${label ?? A}
-            @pointerdown=${(event) => gestures.pointerDown(event)}
-            @pointerup=${() => gestures.pointerUp()}
-            @pointercancel=${() => gestures.pointerUp()}
-            @pointerleave=${() => gestures.pointerUp()}
-            @click=${() => gestures.click()}
+            @click=${open}
             @keydown=${(event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        gestures.click();
+        open();
       }
     }}
         >
             ${content}
         </div>`;
-  }
-  gesturesFor(entity) {
-    let detector = this.gestures.get(entity);
-    if (!detector) {
-      detector = new GestureDetector(
-        () => this.config,
-        (gesture) => this.act(entity, gesture)
-      );
-      this.gestures.set(entity, detector);
-    }
-    return detector;
-  }
-  act(entity, gesture) {
-    const { tap_action, hold_action, double_tap_action } = this.config ?? {};
-    this.dispatchEvent(
-      new CustomEvent("hass-action", {
-        detail: { config: { entity, tap_action, hold_action, double_tap_action }, action: gesture },
-        bubbles: true,
-        composed: true
-      })
-    );
   }
   // ---- The forecasts ----
   forecastChart() {
@@ -2875,7 +3041,7 @@ var FingridCard = class extends i4 {
                                               >${this.text(`forecast.${key}`)}</span
                                           >`
     )}
-                              </div>` : b2`<div class="message">${this.text("forecast.unavailable")}</div>`}
+                              </div>` : this.asking ? A : problem("unavailable", this.text("forecast.unavailable"))}
                 ${chart && this.hover !== void 0 ? b2`<i class="cursor" style="left: ${(share(chart.times, this.hover) * 100).toFixed(2)}%"></i>` : A}
             </div>
             <div class="axis">
@@ -2911,6 +3077,7 @@ var FingridCard = class extends i4 {
       return;
     }
     this.forecastKey = key;
+    this.asking = true;
     this.hass.callWS({
       type: "call_service",
       domain: "fingrid",
@@ -2920,7 +3087,11 @@ var FingridCard = class extends i4 {
     }).then((result) => {
       const read2 = FORECASTS.map((name) => [name, forecastPoints(result.response?.[sensors[name]])]);
       this.forecasts = { ...this.forecasts, ...Object.fromEntries(read2.filter(([, points]) => points.length)) };
-    }).catch((error) => console.error("fingrid-card: the forecasts couldn't be read", error));
+    }).catch((error) => console.error("fingrid-card: the forecasts couldn't be read", error)).finally(() => {
+      if (key === this.forecastKey) {
+        this.asking = false;
+      }
+    });
   }
   // ---- The line ----
   /** The grid's status on one row, with the consumption and the net flow, which opens the whole card. */
@@ -2949,7 +3120,7 @@ var FingridCard = class extends i4 {
     ];
     const label = [text, ...rest.map((part) => part.long)].filter(Boolean).join(", ");
     return b2`<div
-            class="look-line look-line-inset look-fit-${this.lineFit.rest} ${status?.tone ?? ""}"
+            class="look-line look-line-inset look-fit-${this.lineFit.rest}"
             role="button"
             tabindex="0"
             aria-haspopup="dialog"
@@ -2963,7 +3134,7 @@ var FingridCard = class extends i4 {
       }
     }}
         >
-            <div class="look-disc"><ha-icon .icon=${this.config?.icon ?? "mdi:transmission-tower"}></ha-icon></div>
+            ${this.disc(status)}
             <span class="look-line-main">${text}</span>
             ${lineRest(rest, this.lineFit)}
         </div>`;
@@ -3001,6 +3172,9 @@ __decorateClass([
 __decorateClass([
   r5()
 ], FingridCard.prototype, "forecasts", 2);
+__decorateClass([
+  r5()
+], FingridCard.prototype, "asking", 2);
 __decorateClass([
   r5()
 ], FingridCard.prototype, "hover", 2);

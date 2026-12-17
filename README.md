@@ -31,6 +31,7 @@ It needs a free API key from Fingrid, which is personal to each user.
 2. Open it and choose Install
 3. Restart Home Assistant
 4. Add the integration in Settings › Devices & services, and enter your API key
+5. Refresh your browser to make the Fingrid card usable and visible in the card picker
 
 ### Manual
 
@@ -38,6 +39,7 @@ It needs a free API key from Fingrid, which is personal to each user.
 2. Copy the `custom_components/fingrid` folder to your Home Assistant installation's `config/custom_components` folder
 3. Restart Home Assistant
 4. Add the integration in Settings › Devices & services, and enter your API key
+5. Refresh your browser to make the Fingrid card usable and visible in the card picker
 
 ### Getting an API key
 
@@ -184,29 +186,27 @@ itself, and the log says which line to add, change or remove.
 The card has a visual editor. Add **Fingrid** from the card picker. It finds the integration's sensors on its own, so it
 needs no entity. Every option but `height` is in the editor.
 
-| Name                | Type    | Description                                                                                                                                       | Default     |
-| ------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| `type`              | string  | `custom:fingrid-card`                                                                                                                             | required    |
-| `layout`            | string  | `full` is the whole card. `line` is the grid's status on one row, with the consumption and the net flow, and a tap on it opens the whole card     | `full`      |
-| `title`             | string  | The card's title. A space hides it                                                                                                                | `Fingrid`   |
-| `icon`              | string  | An icon before the title. In the line layout it replaces the line's own                                                                           |             |
-| `show_status`       | boolean | The grid's status beside the title, from the power system state and the electricity shortage sensors                                              | `true`      |
-| `show_totals`       | boolean | The production, the consumption and the net import or export                                                                                      | `true`      |
-| `show_map`          | boolean | The map of the cross-border flows                                                                                                                 | `true`      |
-| `show_borders`      | boolean | The cross-border flows as a list                                                                                                                  | `false`     |
-| `show_aland`        | boolean | The flow between Åland and Sweden on the map and in the list                                                                                      | `true`      |
-| `show_mix`          | boolean | The production by type, as a bar                                                                                                                  | `true`      |
-| `show_forecast`     | boolean | The wind, solar and consumption forecasts for three days, as a chart                                                                              | `true`      |
-| `show_details`      | boolean | The emission factor of consumption, the non-fossil share and the battery storage                                                                  | `true`      |
-| `chart_rows`        | number  | The height of the forecast chart in a sections view's rows, from 2 to 8                                                                           | `2`         |
-| `height`            | number  | The card's height in pixels, for a dashboard fitted by the pixel. Never less than the parts need, and rounded up to whole rows in a sections view |             |
-| `tap_action`        | object  | What a tap on a reading does, as a Home Assistant action on its sensor                                                                            | `more-info` |
-| `hold_action`       | object  | What holding a reading does                                                                                                                       | `none`      |
-| `double_tap_action` | object  | What a double tap on a reading does                                                                                                               | `none`      |
+| Name            | Type    | Description                                                                                                                                       | Default                  |
+| --------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| `type`          | string  | `custom:fingrid-card`                                                                                                                             | required                 |
+| `layout`        | string  | `full` is the whole card. `line` is the grid's status on one row, with the consumption and the net flow, and a tap on it opens the whole card     | `full`                   |
+| `title`         | string  | The card's title. A space hides it, and the whole row with it when the card has no icon and no status either                                      | `Fingrid`                |
+| `icon`          | string  | The icon before the title and at the start of the line. `""` is no icon                                                                           | `mdi:transmission-tower` |
+| `icon_color`    | boolean | Colours the icon by the grid's status. With `show_status: false` the icon of the whole card has no colour                                         | `true`                   |
+| `show_status`   | boolean | The grid's status beside the title, from the power system state and the electricity shortage sensors                                              | `true`                   |
+| `show_totals`   | boolean | The production, the consumption and the net import or export                                                                                      | `true`                   |
+| `show_map`      | boolean | The map of the cross-border flows                                                                                                                 | `true`                   |
+| `show_borders`  | boolean | The cross-border flows as a list                                                                                                                  | `false`                  |
+| `show_aland`    | boolean | The flow between Åland and Sweden on the map and in the list                                                                                      | `true`                   |
+| `show_mix`      | boolean | The production by type, as a bar                                                                                                                  | `true`                   |
+| `show_forecast` | boolean | The wind, solar and consumption forecasts for three days, as a chart                                                                              | `true`                   |
+| `show_details`  | boolean | The emission factor of consumption, the non-fossil share and the battery storage                                                                  | `true`                   |
+| `chart_rows`    | number  | The height of the forecast chart in a sections view's rows, from 2 to 8                                                                           | `2`                      |
+| `height`        | number  | The card's height in pixels, for a dashboard fitted by the pixel. Never less than the parts need, and rounded up to whole rows in a sections view |                          |
 
 A part shows only what its sensors give. A total, a border, a production type, a detail or a forecast whose sensor is
-disabled is left out, and one whose sensor is unavailable shows a dash. When the forecasts can't be read, the chart
-keeps the ones it has.
+disabled is left out, and one whose sensor is unavailable shows a dash. When none of the sensors has a reading, the card
+says so in place of its parts. When the forecasts can't be read, the chart keeps the ones it has.
 
 ### Sizes
 
@@ -286,6 +286,8 @@ is gone shows an error that names it until it is removed.
   [Sizes](#sizes) says. Rows set for the card in the layout tab no longer change it. For a taller or a lower chart, set
   `chart_rows`. `height` in pixels still works.
 - **The card is at most one section wide** in a sections view.
+- **The title has an icon before it,** in the colour of the grid's status. `icon: ""` leaves it out, and
+  `icon_color: false` leaves out only the colour.
 - **The status is one pill** that says Normal, or names what is wrong, in place of a chip for each sensor.
 - **The net flow is named by the way it goes,** Net import or Net export, in place of a minus or a plus sign. The sensor
   is as it was.

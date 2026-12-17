@@ -4,7 +4,7 @@
  * totals, the map and the list of flows.
  */
 import { BORDERS } from "./fingrid";
-import { CHART_ROWS, shows } from "./types";
+import { CHART_ROWS, iconOf, shows } from "./types";
 import type { FingridCardConfig, Part } from "./types";
 
 type Config = Partial<FingridCardConfig>;
@@ -29,7 +29,7 @@ const WIDEST_GAP = 24;
 
 /** Whether the card has a header: not without a title, an icon and the status, which are all it holds. */
 export function hasHeader(config: Config): boolean {
-    return config.title?.trim() !== "" || !!config.icon || shows(config, "show_status");
+    return config.title?.trim() !== "" || iconOf(config) !== "" || shows(config, "show_status");
 }
 
 function partHeights(config: Config, header: boolean): number[] {
