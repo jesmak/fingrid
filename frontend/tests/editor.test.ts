@@ -57,6 +57,36 @@ describe("the parts shown", () => {
     });
 });
 
+describe("the icon", () => {
+    const names = async (config: Partial<FingridCardConfig>) => (await editor(config)).form.schema.map(({ name }) => name);
+
+    it("has its colour's switch only while there is an icon and a status", async () => {
+        expect(await names({})).toContain("icon_color");
+        expect(await names({ icon: "" })).not.toContain("icon_color");
+        expect(await names({ show_status: false })).not.toContain("icon_color");
+        expect(await names({ show_status: false, layout: "line" })).toContain("icon_color");
+    });
+
+    it("is shown as the default, and an emptied one is written as none", async () => {
+        const { form, sent } = await editor();
+        expect(form.data).toMatchObject({ icon: "mdi:transmission-tower", icon_color: true });
+        change(form, { title: undefined });
+        change(form, { icon: undefined });
+        change(form, { icon: "mdi:transmission-tower", icon_color: false });
+        vi.runAllTimers();
+        expect(sent.slice(-2)).toEqual([
+            { type: "custom:fingrid-card", icon: "" },
+            { type: "custom:fingrid-card", icon_color: false },
+        ]);
+    });
+});
+
+it("names the default title in the title's helper", async () => {
+    const { form } = await editor();
+    const helper = (form as unknown as { computeHelper: (entry: { name: string }) => string }).computeHelper({ name: "title" });
+    expect(helper).toContain("the title shown is Fingrid.");
+});
+
 it("a typed title is sent once typing pauses, and a cleared one is left out", async () => {
     const { form, sent } = await editor({ title: "Grid", height: 500 });
     change(form, { title: "Grid now" });

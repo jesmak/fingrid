@@ -29,6 +29,9 @@
     "abort": {
       "single_instance_allowed": "Fingrid on jo lisätty.",
       "reauth_successful": "API-avain vaihdettiin."
+    },
+    "create_entry": {
+      "default": "Fingrid-kortin resurssi on nyt lisätty. Päivitä selain, jotta kortti on käytettävissä ja näkyy korttivalitsimessa."
     }
   },
   "entity": {

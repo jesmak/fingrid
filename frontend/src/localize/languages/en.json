@@ -7,11 +7,13 @@
         "invalid_configuration": "Invalid configuration",
         "removed_options": "These options are no longer used, {options}. Remove them. The README's upgrade section has more.",
         "invalid_layout": "layout is either full or line",
+        "invalid_icon_color": "icon_color is either true or false",
         "invalid_chart_rows": "chart_rows is a whole number from 2 to 8",
         "invalid_height": "height is the card's height in pixels, a number above zero"
     },
     "card": {
-        "not_found": "The Fingrid integration isn't set up",
+        "not_found": "Fingrid integration not found",
+        "unavailable": "Fingrid's data is not available right now",
         "close": "Close",
         "map": "Finland's cross-border electricity flows"
     },
@@ -55,7 +57,7 @@
         "wind_forecast": "Wind",
         "solar_forecast": "Solar",
         "consumption_forecast": "Consumption",
-        "unavailable": "The forecast isn't available"
+        "unavailable": "The forecasts are not available right now"
     },
     "details": {
         "emission_factor_consumption": "Emission factor",
@@ -69,8 +71,9 @@
         "layout_line": "Line",
         "layout_helper": "The line shows the grid's status, and a tap on it opens the whole card",
         "title": "Title",
-        "title_helper": "Left empty, the title shown is Fingrid. If a space is set as its content, the title is hidden.",
+        "title_helper": "Left empty, the title shown is {title}. If a space is set as its content, the title is hidden. With no title, icon or grid status the whole header is hidden.",
         "icon": "Icon",
+        "icon_color": "Colour the icon by state",
         "shown": "Details shown",
         "show_status": "Grid status",
         "show_totals": "Production, consumption and net flow",
@@ -81,10 +84,6 @@
         "show_forecast": "Forecasts for three days",
         "show_details": "Emission factor, non-fossil share and batteries",
         "chart_rows": "Height of the chart, in rows",
-        "chart_rows_helper": "Rows mean the rows of a sections view",
-        "interactions": "Interactions",
-        "tap_action": "Tap",
-        "hold_action": "Hold",
-        "double_tap_action": "Double tap"
+        "chart_rows_helper": "Rows mean the rows of a sections view"
     }
 }

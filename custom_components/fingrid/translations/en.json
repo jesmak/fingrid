@@ -29,6 +29,9 @@
     "abort": {
       "single_instance_allowed": "Fingrid has already been added.",
       "reauth_successful": "The API key was changed."
+    },
+    "create_entry": {
+      "default": "The Fingrid card's resource has now been added. Refresh your browser to make the card usable and visible in the card picker."
     }
   },
   "entity": {

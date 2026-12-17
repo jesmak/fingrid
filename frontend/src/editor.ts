@@ -1,21 +1,21 @@
 /**
- * The card's visual editor, in the order the card is read: the layout, the header, the parts shown, the chart's height and
- * what a tap does. Home Assistant provides ha-form and the selectors.
+ * The card's visual editor, in the order the card is read: the layout, the header, the parts shown and the chart's
+ * height. Home Assistant provides ha-form and the selectors.
  */
 import { LitElement, html, nothing } from "lit";
 import type { TemplateResult } from "lit";
 import { property, state } from "lit/decorators.js";
 
-import { Typing, helperOf, interactionsSection, layoutField, shownField, typedOnly } from "./editor-parts";
+import { Typing, helperOf, layoutField, shownField, typedOnly } from "./editor-parts";
 import { languageOf } from "./format";
 import type { HomeAssistant } from "./hass";
 import { translate } from "./localize/localize";
-import { CHART_ROWS, DEFAULTS, LAYOUTS, PARTS, shows } from "./types";
+import { CHART_ROWS, DEFAULTS, DEFAULT_ICON, LAYOUTS, PARTS, iconOf, shows, showsStatus } from "./types";
 import type { FingridCardConfig, Part } from "./types";
 
 type FormData = Record<string, unknown>;
 
-const FORM_DEFAULTS: FormData = { layout: "full", chart_rows: CHART_ROWS.preferred };
+const FORM_DEFAULTS: FormData = { layout: "full", icon: DEFAULT_ICON, icon_color: true, chart_rows: CHART_ROWS.preferred };
 
 /** The parts offered. Åland is on the map and in the list, so it is there only while either is shown. */
 function offered(config: FingridCardConfig): Part[] {
@@ -42,18 +42,19 @@ export class FingridCardEditor extends LitElement {
             layoutField(LAYOUTS, text),
             { name: "title", selector: { text: {} } },
             { name: "icon", selector: { icon: {} } },
+            // The colour is the status's, so a card that doesn't show the status has none to give.
+            ...(iconOf(this.config) && showsStatus(this.config) ? [{ name: "icon_color", selector: { boolean: {} } }] : []),
             shownField(parts, (part) => text(`editor.${part}`)),
             ...(shows(this.config, "show_forecast")
                 ? [{ name: "chart_rows", selector: { number: { min: CHART_ROWS.least, max: CHART_ROWS.most, step: 1, mode: "box" } } }]
                 : []),
-            interactionsSection(),
         ];
         return html`<ha-form
             .hass=${this.hass}
             .data=${{ ...FORM_DEFAULTS, ...this.config, shown: parts.filter((part) => shows(this.config, part)) }}
             .schema=${schema}
             .computeLabel=${(entry: { name: string }) => text(`editor.${entry.name}`)}
-            .computeHelper=${(entry: { name: string }) => helperOf(text, entry.name)}
+            .computeHelper=${(entry: { name: string }) => helperOf(text, entry.name, text("common.name"))}
             @value-changed=${this.valueChanged}
         ></ha-form>`;
     }
@@ -67,10 +68,12 @@ export class FingridCardEditor extends LitElement {
         for (const part of offered(this.config)) {
             config[part] = (shown ?? []).includes(part);
         }
+        // An emptied icon is none, as one left out is the default.
+        config.icon ??= "";
         // The defaults are shown in the form but left out of the configuration.
         const defaults: FormData = { ...FORM_DEFAULTS, ...DEFAULTS };
         for (const [key, set] of Object.entries(config)) {
-            if (set === undefined || set === null || set === "" || set === defaults[key]) {
+            if (set === undefined || set === null || (set === "" && key !== "icon") || set === defaults[key]) {
                 delete config[key];
             }
         }

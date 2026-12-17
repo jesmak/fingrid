@@ -1,4 +1,4 @@
-import type { ActionConfig, LovelaceCardConfig } from "./hass";
+import type { LovelaceCardConfig } from "./hass";
 
 /** `full` is the whole card, `line` the grid's status on one row that opens the whole card. */
 export type Layout = "full" | "line";
@@ -27,17 +27,17 @@ export const PARTS = Object.keys(DEFAULTS) as Part[];
 /** The forecast chart's height in a sections view's rows. */
 export const CHART_ROWS = { least: 2, most: 8, preferred: 2 };
 
-export interface ActionsConfig {
-    tap_action?: ActionConfig;
-    hold_action?: ActionConfig;
-    double_tap_action?: ActionConfig;
-}
+/** The card's icon in its header and on the line, unless the configuration has another or an empty one for none. */
+export const DEFAULT_ICON = "mdi:transmission-tower";
 
-export interface FingridCardConfig extends LovelaceCardConfig, ActionsConfig, Partial<Record<Part, boolean>> {
+export interface FingridCardConfig extends LovelaceCardConfig, Partial<Record<Part, boolean>> {
     layout?: Layout;
     /** Left out, Fingrid. Only spaces is no title. */
     title?: string;
+    /** Left out, a transmission tower. Empty is none. */
     icon?: string;
+    /** Whether the icon is in the colour of the grid's status, where the card shows the status. On unless set to false. */
+    icon_color?: boolean;
     chart_rows?: number;
     /** The card's height in pixels, for a dashboard fitted by the pixel. Set in YAML only. */
     height?: number;
@@ -46,4 +46,13 @@ export interface FingridCardConfig extends LovelaceCardConfig, ActionsConfig, Pa
 export function shows(config: Partial<FingridCardConfig> | undefined, part: Part): boolean {
     const value = config?.[part];
     return typeof value === "boolean" ? value : DEFAULTS[part];
+}
+
+export function iconOf(config: Partial<FingridCardConfig> | undefined): string {
+    return String(config?.icon ?? DEFAULT_ICON).trim();
+}
+
+/** The line always shows the status, the whole card only as one of its parts. */
+export function showsStatus(config: Partial<FingridCardConfig>): boolean {
+    return config.layout === "line" || shows(config, "show_status");
 }

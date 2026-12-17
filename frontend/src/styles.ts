@@ -1,6 +1,6 @@
 import { css } from "lit";
 
-import { lookDialog, lookHeader, lookLine, lookPlot, lookTip } from "./look";
+import { lookDialog, lookHeader, lookLine, lookMessage, lookPlot, lookTip } from "./look";
 import { BORDER_ROW, MAP } from "./size";
 
 export const styles = [
@@ -9,6 +9,7 @@ export const styles = [
     lookTip,
     lookLine,
     lookDialog,
+    lookMessage,
     css`
         :host {
             display: block;
@@ -83,8 +84,6 @@ export const styles = [
 
         [role="button"] {
             cursor: pointer;
-            -webkit-touch-callout: none;
-            user-select: none;
         }
 
         button:focus-visible,
@@ -96,6 +95,9 @@ export const styles = [
 
         /* ---- The header ---- */
 
+        .look-disc {
+            --look-state: var(--tone);
+        }
         .pill {
             flex: none;
             display: flex;
@@ -427,18 +429,8 @@ export const styles = [
             margin-inline-end: 5px;
         }
 
-        .message {
-            padding: 16px;
-            font-size: 13px;
-            line-height: 18px;
-            color: var(--secondary-text-color);
-        }
-
         /* ---- The line and the whole card over it ---- */
 
-        .look-line {
-            --look-state: var(--tone);
-        }
         .look-line:focus-visible {
             outline-offset: -2px;
             border-radius: var(--ha-card-border-radius, 12px);
@@ -454,7 +446,6 @@ export const styles = [
         /* As wide as the card and as high as the window lets it be. */
         .look-dialog {
             padding: 0;
-            max-width: none;
             max-height: calc(100dvh - 16px);
             overflow: auto;
         }
@@ -510,6 +501,14 @@ export const styles = [
                 column-gap: 14px;
             }
         }
+        /* Under 320 px two columns don't fit their texts, and the names give way. */
+        @container fingrid (max-width: 317px) {
+            .kinds,
+            .details {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                column-gap: 10px;
+            }
+        }
 
         @media (hover: hover) {
             .close:hover {
@@ -523,7 +522,7 @@ export const styles = [
             .flow[role="button"]:hover,
             .cell[role="button"]:hover,
             .border[role="button"]:hover::after,
-            .look-line:hover {
+            .look-line[role="button"]:hover {
                 background: color-mix(in srgb, var(--secondary-text-color) 12%, transparent);
             }
         }

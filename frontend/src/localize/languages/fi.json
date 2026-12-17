@@ -7,11 +7,13 @@
         "invalid_configuration": "Virheellinen määritys",
         "removed_options": "Nämä asetukset eivät ole enää käytössä, {options}. Poista ne. Lisätietoja README:n päivitysosiosta.",
         "invalid_layout": "layout on joko full tai line",
+        "invalid_icon_color": "icon_color on joko true tai false",
         "invalid_chart_rows": "chart_rows on kokonaisluku väliltä 2–8",
         "invalid_height": "height on kortin korkeus pikseleinä, nollaa suurempi luku"
     },
     "card": {
-        "not_found": "Fingrid-integraatiota ei ole lisätty",
+        "not_found": "Fingrid-integraatiota ei löydy",
+        "unavailable": "Fingridin tiedot eivät ole juuri nyt saatavilla",
         "close": "Sulje",
         "map": "Suomen rajasiirrot"
     },
@@ -55,7 +57,7 @@
         "wind_forecast": "Tuuli",
         "solar_forecast": "Aurinko",
         "consumption_forecast": "Kulutus",
-        "unavailable": "Ennuste ei ole saatavilla"
+        "unavailable": "Ennusteet eivät ole juuri nyt saatavilla"
     },
     "details": {
         "emission_factor_consumption": "Päästökerroin",
@@ -69,8 +71,9 @@
         "layout_line": "Rivi",
         "layout_helper": "Rivi näyttää sähköverkon tilan, ja sen napautus avaa koko kortin",
         "title": "Otsikko",
-        "title_helper": "Tyhjäksi jätettynä otsikkona näytetään Fingrid. Jos sisällöksi asetetaan välilyönti, otsikko piilotetaan.",
+        "title_helper": "Tyhjäksi jätettynä otsikkona näytetään {title}. Jos sisällöksi asetetaan välilyönti, otsikko piilotetaan. Ilman otsikkoa, kuvaketta ja sähköverkon tilaa koko otsikkorivi piilotetaan.",
         "icon": "Kuvake",
+        "icon_color": "Väritä kuvake tilan mukaan",
         "shown": "Näytettävät tiedot",
         "show_status": "Sähköverkon tila",
         "show_totals": "Tuotanto, kulutus ja nettosiirto",
@@ -81,10 +84,6 @@
         "show_forecast": "Ennusteet kolmeksi päiväksi",
         "show_details": "Päästökerroin, fossiiliton osuus ja akut",
         "chart_rows": "Kaavion korkeus riveinä",
-        "chart_rows_helper": "Riveillä tarkoitetaan osiot-näkymän rivejä",
-        "interactions": "Toiminnot",
-        "tap_action": "Napautus",
-        "hold_action": "Pitkä painallus",
-        "double_tap_action": "Kaksoisnapautus"
+        "chart_rows_helper": "Riveillä tarkoitetaan osiot-näkymän rivejä"
     }
 }

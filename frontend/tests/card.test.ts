@@ -86,6 +86,7 @@ describe("the configuration", () => {
 
     it("is refused with a value the card doesn't know", () => {
         expect(refused({ layout: "compact" })).toThrow(/layout/);
+        expect(refused({ icon_color: "red" })).toThrow(/icon_color/);
         expect(refused({ chart_rows: 1 })).toThrow(/chart_rows/);
         expect(refused({ height: "400px" })).toThrow(/height/);
         expect(refused({ height: 400 })).not.toThrow();
@@ -157,44 +158,88 @@ describe("the parts", () => {
         expect(texts(await card(), ".kinds .cell")).toEqual(["Nuclear4,177 MW", "Hydro–"]);
         expect(texts(await card(), ".details .cell")).toEqual(["Emission factor56 g/kWh", "Non-fossil81%"]);
     });
+});
 
-    it("say so when the integration isn't there", async () => {
-        const element = await card({}, { states: {}, entities: {}, locale: { language: "en" } });
-        expect(texts(element, "ha-card")).toEqual(["The Fingrid integration isn't set up"]);
+describe("the icon", () => {
+    const disc = (element: FingridCard) => {
+        const found = element.renderRoot.querySelector(".look-disc");
+        return found && [found.querySelector<HTMLElement & { icon: string }>("ha-icon")!.icon, found.classList[1]];
+    };
+    const tower = "mdi:transmission-tower";
+    const weak = home({ power_system_state: "weakened" });
+
+    it("is a tower in the status's colour, the user's own, or none, in both layouts", async () => {
+        for (const layout of ["full", "line"] as const) {
+            expect(disc(await card({ layout }))).toEqual([tower, "ok"]);
+            expect(disc(await card({ layout }, weak))).toEqual([tower, "warning"]);
+            expect(disc(await card({ layout }, home({ power_system_state: "unknown" })))).toEqual([tower, undefined]);
+            expect(disc(await card({ layout, icon_color: false }, weak))).toEqual([tower, undefined]);
+            expect(disc(await card({ layout, icon: "mdi:flash" }, weak))).toEqual(["mdi:flash", "warning"]);
+            expect(disc(await card({ layout, icon: "" }))).toBeNull();
+        }
+    });
+
+    it("has no colour on a card without the status, but has on the line, which always shows it", async () => {
+        expect(disc(await card({ show_status: false }, weak))).toEqual([tower, undefined]);
+        expect(disc(await card({ show_status: false, layout: "line" }, weak))).toEqual([tower, "warning"]);
+    });
+});
+
+describe("with nothing to show the card", () => {
+    const silent = home(Object.fromEntries(Object.keys(STATES).map((key, index) => [key, index % 2 ? "unavailable" : "unknown"])));
+    const gone: HomeAssistant = { states: {}, entities: {}, locale: { language: "en" } };
+
+    it("says whether the integration is missing or has no data, in both layouts", async () => {
+        for (const layout of ["full", "line"] as const) {
+            expect(texts(await card({ layout }, gone), "ha-card")).toEqual(["Fingrid integration not found"]);
+            const element = await card({ layout }, silent);
+            expect(texts(element, "ha-card")).toEqual(["Fingrid's data is not available right now"]);
+            expect(element.renderRoot.querySelector("[role=button], .look-header, .look-disc")).toBeNull();
+        }
+    });
+
+    it("has no data while its sensors have no states yet, as when Home Assistant starts", async () => {
+        expect(texts(await card({}, { ...home(), states: {} }), "ha-card")).toEqual(["Fingrid's data is not available right now"]);
+    });
+
+    it("keeps its own icon, without a colour, and its own title", async () => {
+        const element = await card({ title: "Grid", icon: "mdi:flash" }, silent);
+        expect(texts(element, ".look-header")).toEqual(["Grid"]);
+        expect(element.renderRoot.querySelector(".look-disc")?.classList).toHaveLength(1);
+        expect((await card({ title: " ", icon: "" }, silent)).renderRoot.querySelector(".look-header")).toBeNull();
+    });
+
+    it("shows its parts as soon as one sensor has a reading", async () => {
+        const one = home({ ...Object.fromEntries(Object.keys(STATES).map((key) => [key, "unavailable"])), nuclear: "4177" });
+        expect(texts(await card({}, one), ".kinds .cell")).toEqual(["Nuclear4,177 MW", "Hydro–"]);
+    });
+
+    it("keeps an open dialog, which says the same and can still be closed", async () => {
+        for (const hidden of [{}, { title: " ", icon: "" }]) {
+            const element = await card({ layout: "line", ...hidden });
+            element.renderRoot.querySelector<HTMLElement>(".look-line")!.click();
+            element.hass = silent;
+            await settle(element);
+            const inner = element.renderRoot.querySelector<FingridCard>("dialog[open] fingrid-card")!;
+            expect(texts(inner, ".look-message")).toEqual(["Fingrid's data is not available right now"]);
+            inner.renderRoot.querySelector<HTMLElement>(".close")!.click();
+            expect(element.renderRoot.querySelector("dialog")!.open).toBe(false);
+        }
     });
 });
 
 describe("a tap", () => {
-    it("acts on the sensor of the part tapped", async () => {
-        const element = await card({ tap_action: { action: "more-info" } });
-        const sent: unknown[] = [];
-        element.addEventListener("hass-action", (event) => sent.push((event as CustomEvent).detail));
-        for (const selector of [".pill", ".tile", ".flow", ".kinds .cell", ".details .cell"]) {
-            element.renderRoot.querySelector<HTMLElement>(selector)!.click();
-        }
-        expect(sent).toMatchObject(
-            ["power_system_state", "production", "export_norway", "nuclear", "emission_factor_consumption"].map((key) => ({
-                action: "tap",
-                config: { entity: id(key) },
-            })),
+    it("opens the sensor of the part tapped, as Enter and the space bar do", async () => {
+        const element = await card();
+        const opened: string[] = [];
+        element.addEventListener("hass-more-info", (event) => opened.push((event as CustomEvent<{ entityId: string }>).detail.entityId));
+        const parts = [".pill", ".tile", ".flow", ".kinds .cell", ".details .cell"].map((selector) =>
+            element.renderRoot.querySelector<HTMLElement>(selector)!,
         );
-    });
-
-    it("on another reading right after one isn't a double tap", async () => {
-        vi.useFakeTimers({ now: new Date(NOW), toFake: ["Date", "setTimeout", "clearTimeout"] });
-        const element = await card({ double_tap_action: { action: "toggle" } });
-        const sent: unknown[] = [];
-        element.addEventListener("hass-action", (event) => sent.push((event as CustomEvent).detail));
-        const [first, second] = element.renderRoot.querySelectorAll<HTMLElement>(".tile");
-        first.click();
-        second.click();
-        vi.advanceTimersByTime(300);
-        expect(sent).toMatchObject(["production", "consumption"].map((key) => ({ action: "tap", config: { entity: id(key) } })));
-    });
-
-    it("has nothing to act on when every action is none", async () => {
-        const element = await card({ tap_action: { action: "none" } });
-        expect(element.renderRoot.querySelectorAll("[role=button]")).toHaveLength(0);
+        parts.forEach((part) => part.click());
+        expect(opened).toEqual(["power_system_state", "production", "export_norway", "nuclear", "emission_factor_consumption"].map(id));
+        ["Enter", " ", "a"].forEach((key) => parts[1].dispatchEvent(new KeyboardEvent("keydown", { key })));
+        expect(opened.slice(5)).toEqual([id("production"), id("production")]);
     });
 });
 
@@ -227,7 +272,30 @@ describe("the forecast", () => {
         expect(broken).toHaveBeenCalled();
         expect(element.renderRoot.querySelectorAll(".series")).toHaveLength(1);
         const fresh = await card({}, home({}, broken));
-        expect(texts(fresh, ".plot .message")).toEqual(["The forecast isn't available"]);
+        expect(texts(fresh, ".plot .look-message")).toEqual(["The forecasts are not available right now"]);
+    });
+
+    it("says nothing of itself until it has been answered", async () => {
+        let answer: (response: unknown) => void = () => undefined;
+        const element = await card({}, home({}, vi.fn().mockReturnValue(new Promise((resolve) => (answer = resolve)))));
+        expect(texts(element, ".plot")).toEqual([""]);
+        answer(await (forecast()() as Promise<unknown>));
+        await settle(element);
+        expect(element.renderRoot.querySelectorAll(".series")).toHaveLength(1);
+    });
+
+    it("waits for the latest of two requests before it says that there is none", async () => {
+        const answers: ((response: unknown) => void)[] = [];
+        const callWS = vi.fn(() => new Promise((resolve) => answers.push(resolve)));
+        const element = await card({}, home({}, callWS));
+        element.hass = home({}, callWS, "2026-11-22T18:15:00Z");
+        await settle(element);
+        answers[0]({ response: {} });
+        await settle(element);
+        expect(texts(element, ".plot")).toEqual([""]);
+        answers[1]({ response: {} });
+        await settle(element);
+        expect(texts(element, ".plot .look-message")).toEqual(["The forecasts are not available right now"]);
     });
 
     it("shows the values at the time the arrow keys move to", async () => {

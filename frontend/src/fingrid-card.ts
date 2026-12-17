@@ -13,23 +13,21 @@ import type { PropertyValues, TemplateResult } from "lit";
 import { property, state } from "lit/decorators.js";
 import { guard } from "lit/directives/guard.js";
 
-import { GestureDetector, isTappable } from "./actions";
-import type { Gesture } from "./actions";
 import { chartOf, curves, share, timeAt } from "./chart";
 import type { Chart } from "./chart";
 import "./editor";
 import { ALAND, BORDERS, FORECASTS, fingridSensors, forecastPoints, gridStatus, mixShares, value } from "./fingrid";
-import type { Point, Sensors, Side } from "./fingrid";
+import type { Point, Sensors, Side, Status } from "./fingrid";
 import { dayStarts, formatDay, formatMoment, formatNumber, languageOf, percentSign } from "./format";
 import type { HomeAssistant } from "./hass";
 import { browserLanguage, translate } from "./localize/localize";
-import { lineRest, measureLine, placeDialog } from "./look";
+import { lineRest, measureLine, placeDialog, problem } from "./look";
 import type { LineFit, LinePart } from "./look";
 import { direction, drawMap } from "./map";
 import type { Flow } from "./map";
 import { gapOf, hasHeader, heightPx, removedOptions, rowsOf, validChartRows, validHeight } from "./size";
 import { styles } from "./styles";
-import { CHART_ROWS, LAYOUTS, shows } from "./types";
+import { CHART_ROWS, LAYOUTS, iconOf, shows, showsStatus } from "./types";
 import type { FingridCardConfig } from "./types";
 
 declare const __CARD_VERSION__: string;
@@ -64,6 +62,8 @@ export class FingridCard extends LitElement {
     @property({ attribute: false }) public layout?: string;
     @state() private config?: FingridCardConfig;
     @state() private forecasts: Record<string, Point[]> = {};
+    /** Whether the forecasts are being asked for, so a chart still without them doesn't say that there are none. */
+    @state() private asking = false;
     /** The time on the chart pointed at. */
     @state() private hover?: number;
     @state() private lineFit: LineFit = { rest: "words", label: true };
@@ -75,8 +75,6 @@ export class FingridCard extends LitElement {
     private forecastKey = "";
     private observed?: Element;
     private inner?: FingridCard;
-    /** One for each sensor, so quick taps on two readings aren't a double tap on either. */
-    private readonly gestures = new Map<string, GestureDetector>();
     private readonly resizes = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(() => this.measure());
 
     public static getConfigElement(): HTMLElement {
@@ -100,6 +98,9 @@ export class FingridCard extends LitElement {
         }
         if (!LAYOUTS.includes(config.layout ?? "full")) {
             fail("invalid_layout");
+        }
+        if (config.icon_color !== undefined && config.icon_color !== null && typeof config.icon_color !== "boolean") {
+            fail("invalid_icon_color");
         }
         if (!validChartRows(config.chart_rows)) {
             fail("invalid_chart_rows");
@@ -142,8 +143,6 @@ export class FingridCard extends LitElement {
         super.disconnectedCallback();
         this.resizes?.disconnect();
         this.observed = undefined;
-        this.gestures.forEach((gestures) => gestures.dispose());
-        this.gestures.clear();
         this.stopFollowing();
         // Off the page a dialog keeps its open attribute, and would come back open but no longer placed over the card.
         this.renderRoot.querySelector<HTMLDialogElement>("dialog[open]")?.close();
@@ -228,12 +227,13 @@ export class FingridCard extends LitElement {
         const height = heightPx(config, this.layout === "grid", header);
         const card = (content: TemplateResult) =>
             html`<ha-card class=${hass.themes?.darkMode ? "dark" : ""} style="height: ${height}px">${content}</ha-card>`;
-        if (Object.keys(sensors).length === 0) {
-            return card(html`<div class="message">${this.text("card.not_found")}</div>`);
-        }
+        const trouble = this.trouble(hass, sensors);
         if (this.isLine()) {
-            return html`${card(this.line(hass, sensors))}
+            return html`${card(trouble ? html`<div class="look-line look-line-inset">${trouble}</div>` : this.line(hass, sensors))}
                 <dialog class="look-dialog" aria-label=${this.heading()} @close=${this.wholeClosed} @click=${this.wholeClicked}></dialog>`;
+        }
+        if (trouble) {
+            return card(html`<div class="card">${this.ownHeader()} ${trouble}</div>`);
         }
         const totals = shows(config, "show_totals");
         const map = shows(config, "show_map");
@@ -255,36 +255,60 @@ export class FingridCard extends LitElement {
         );
     }
 
+    /** Why there is nothing to show: no sensors, or none of them has a reading. */
+    private trouble(hass: HomeAssistant, sensors: Sensors): TemplateResult | undefined {
+        const beside = this.isLine();
+        const ids = Object.values(sensors);
+        if (ids.length === 0) {
+            return problem("missing", this.text("card.not_found"), { beside });
+        }
+        const silent = ids.every((id) => ["unavailable", "unknown"].includes(hass.states[id]?.state ?? "unavailable"));
+        return silent ? problem("unavailable", this.text("card.unavailable"), { beside }) : undefined;
+    }
+
+    /** The header over a problem, with only the icon and the title that the configuration itself has, and a dialog's button. */
+    private ownHeader(): TemplateResult | typeof nothing {
+        const title = this.config?.title?.trim();
+        const disc = this.config?.icon ? this.disc() : nothing;
+        return title || disc !== nothing || this.inDialog()
+            ? html`<div class="look-header">
+                  ${disc} <span class="look-title" title=${title ?? nothing}>${title}</span> ${this.closeButton()}
+              </div>`
+            : nothing;
+    }
+
+    private closeButton(): TemplateResult | typeof nothing {
+        return this.inDialog()
+            ? html`<button
+                  class="close"
+                  title=${this.text("card.close")}
+                  aria-label=${this.text("card.close")}
+                  @click=${() => this.closest("dialog")?.close()}
+              >
+                  <ha-icon icon="mdi:close"></ha-icon>
+              </button>`
+            : nothing;
+    }
+
+    /** The icon, in the status's colour when there is a status and it is known. */
+    private disc(status?: Status): TemplateResult | typeof nothing {
+        const icon = iconOf(this.config);
+        const tone = status && status.tone !== "none" && this.config?.icon_color !== false ? status.tone : "";
+        return icon ? html`<div class="look-disc ${tone}"><ha-icon .icon=${icon}></ha-icon></div>` : nothing;
+    }
+
     private header(hass: HomeAssistant, sensors: Sensors): TemplateResult {
         const title = this.heading();
+        const statuses = showsStatus(this.config!) ? gridStatus(hass, sensors) : [];
         return html`<div class="look-header">
-            ${this.config?.icon ? html`<div class="look-disc"><ha-icon .icon=${this.config.icon}></ha-icon></div>` : nothing}
+            ${this.disc(statuses[0])}
             <span class="look-title" title=${title}>${title}</span>
-            ${
-                shows(this.config, "show_status")
-                    ? gridStatus(hass, sensors).map((status) => {
-                          const text = this.text(`status.${status.text}`);
-                          return this.tappable(
-                              status.entity,
-                              `pill ${status.tone}`,
-                              html`<ha-icon .icon=${status.icon}></ha-icon><span>${text}</span>`,
-                              text,
-                          );
-                      })
-                    : nothing
-            }
-            ${
-                this.inDialog()
-                    ? html`<button
-                          class="close"
-                          title=${this.text("card.close")}
-                          aria-label=${this.text("card.close")}
-                          @click=${() => this.closest("dialog")?.close()}
-                      >
-                          <ha-icon icon="mdi:close"></ha-icon>
-                      </button>`
-                    : nothing
-            }
+            ${statuses.map((status) => {
+                const text = this.text(`status.${status.text}`);
+                const content = html`<ha-icon .icon=${status.icon}></ha-icon><span>${text}</span>`;
+                return this.tappable(status.entity, `pill ${status.tone}`, content, text);
+            })}
+            ${this.closeButton()}
         </div>`;
     }
 
@@ -412,55 +436,29 @@ export class FingridCard extends LitElement {
         );
     }
 
-    /** A part that stands for a sensor, which a tap, a hold or a double tap acts on. A disabled sensor has none. */
+    /** A part that stands for a sensor, which a tap opens. A disabled sensor has none. */
     private tappable(entity: string | undefined, classes: string, content: TemplateResult, label?: string): TemplateResult {
-        if (!entity || !isTappable(this.config ?? {})) {
+        if (!entity) {
             return html`<div class=${classes} title=${label ?? nothing}>${content}</div>`;
         }
-        const gestures = this.gesturesFor(entity);
+        const open = () =>
+            this.dispatchEvent(new CustomEvent("hass-more-info", { detail: { entityId: entity }, bubbles: true, composed: true }));
         return html`<div
             class=${classes}
             role="button"
             tabindex="0"
             title=${label ?? nothing}
             aria-label=${label ?? nothing}
-            @pointerdown=${(event: PointerEvent) => gestures.pointerDown(event)}
-            @pointerup=${() => gestures.pointerUp()}
-            @pointercancel=${() => gestures.pointerUp()}
-            @pointerleave=${() => gestures.pointerUp()}
-            @click=${() => gestures.click()}
+            @click=${open}
             @keydown=${(event: KeyboardEvent) => {
                 if (event.key === "Enter" || event.key === " ") {
                     event.preventDefault();
-                    gestures.click();
+                    open();
                 }
             }}
         >
             ${content}
         </div>`;
-    }
-
-    private gesturesFor(entity: string): GestureDetector {
-        let detector = this.gestures.get(entity);
-        if (!detector) {
-            detector = new GestureDetector(
-                () => this.config,
-                (gesture) => this.act(entity, gesture),
-            );
-            this.gestures.set(entity, detector);
-        }
-        return detector;
-    }
-
-    private act(entity: string, gesture: Gesture): void {
-        const { tap_action, hold_action, double_tap_action } = this.config ?? {};
-        this.dispatchEvent(
-            new CustomEvent("hass-action", {
-                detail: { config: { entity, tap_action, hold_action, double_tap_action }, action: gesture },
-                bubbles: true,
-                composed: true,
-            }),
-        );
     }
 
     // ---- The forecasts ----
@@ -508,7 +506,9 @@ export class FingridCard extends LitElement {
                                           >`,
                                   )}
                               </div>`
-                        : html`<div class="message">${this.text("forecast.unavailable")}</div>`
+                        : this.asking
+                          ? nothing
+                          : problem("unavailable", this.text("forecast.unavailable"))
                 }
                 ${
                     chart && this.hover !== undefined
@@ -575,6 +575,7 @@ export class FingridCard extends LitElement {
         }
         // Kept when the call fails too, so it is asked again when a forecast sensor next moves on, not on every update.
         this.forecastKey = key;
+        this.asking = true;
         this.hass
             .callWS<{ response?: Record<string, unknown> }>({
                 type: "call_service",
@@ -588,7 +589,13 @@ export class FingridCard extends LitElement {
                 const read = FORECASTS.map((name) => [name, forecastPoints(result.response?.[sensors[name]])] as const);
                 this.forecasts = { ...this.forecasts, ...Object.fromEntries(read.filter(([, points]) => points.length)) };
             })
-            .catch((error: unknown) => console.error("fingrid-card: the forecasts couldn't be read", error));
+            .catch((error: unknown) => console.error("fingrid-card: the forecasts couldn't be read", error))
+            .finally(() => {
+                // An earlier answer says nothing of a request that is still open.
+                if (key === this.forecastKey) {
+                    this.asking = false;
+                }
+            });
     }
 
     // ---- The line ----
@@ -623,7 +630,7 @@ export class FingridCard extends LitElement {
         ];
         const label = [text, ...rest.map((part) => part.long)].filter(Boolean).join(", ");
         return html`<div
-            class="look-line look-line-inset look-fit-${this.lineFit.rest} ${status?.tone ?? ""}"
+            class="look-line look-line-inset look-fit-${this.lineFit.rest}"
             role="button"
             tabindex="0"
             aria-haspopup="dialog"
@@ -637,7 +644,7 @@ export class FingridCard extends LitElement {
                 }
             }}
         >
-            <div class="look-disc"><ha-icon .icon=${this.config?.icon ?? "mdi:transmission-tower"}></ha-icon></div>
+            ${this.disc(status)}
             <span class="look-line-main">${text}</span>
             ${lineRest(rest, this.lineFit)}
         </div>`;

@@ -52,10 +52,11 @@ describe("a height in pixels", () => {
 
 describe("the header", () => {
     it("goes only without a title, an icon and the status", () => {
-        expect(hasHeader({ show_status: false })).toBe(true);
-        expect(hasHeader({ title: " " })).toBe(true);
+        expect(hasHeader({ show_status: false, icon: "" })).toBe(true);
+        expect(hasHeader({ title: " ", icon: "" })).toBe(true);
         expect(hasHeader({ title: " ", show_status: false, icon: "mdi:flash" })).toBe(true);
-        expect(hasHeader({ title: " ", show_status: false })).toBe(false);
+        expect(hasHeader({ title: " ", show_status: false })).toBe(true);
+        expect(hasHeader({ title: " ", show_status: false, icon: "" })).toBe(false);
     });
 });
 
