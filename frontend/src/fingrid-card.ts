@@ -21,7 +21,7 @@ import type { Point, Sensors, Side, Status } from "./fingrid";
 import { dayStarts, formatDay, formatMoment, formatNumber, languageOf, percentSign } from "./format";
 import type { HomeAssistant } from "./hass";
 import { browserLanguage, translate } from "./localize/localize";
-import { lineRest, measureLine, placeDialog, problem } from "./look";
+import { closeBeside, lineRest, measureLine, placeDialog, problem } from "./look";
 import type { LineFit, LinePart } from "./look";
 import { direction, drawMap } from "./map";
 import type { Flow } from "./map";
@@ -230,7 +230,13 @@ export class FingridCard extends LitElement {
         const trouble = this.trouble(hass, sensors);
         if (this.isLine()) {
             return html`${card(trouble ? html`<div class="look-line look-line-inset">${trouble}</div>` : this.line(hass, sensors))}
-                <dialog class="look-dialog" aria-label=${this.heading()} @close=${this.wholeClosed} @click=${this.wholeClicked}></dialog>`;
+                <dialog
+                    class="look-dialog"
+                    aria-label=${this.heading()}
+                    @close=${this.wholeClosed}
+                    @pointerdown=${closeBeside}
+                    @click=${closeBeside}
+                ></dialog>`;
         }
         if (trouble) {
             return card(html`<div class="card">${this.ownHeader()} ${trouble}</div>`);
@@ -693,16 +699,6 @@ export class FingridCard extends LitElement {
         this.renderRoot.querySelector(".look-dialog")?.replaceChildren();
         this.inner = undefined;
         this.renderRoot.querySelector<HTMLElement>(".look-line")?.focus();
-    };
-
-    /** A tap on the backdrop, outside the dialog's box, closes it. */
-    private readonly wholeClicked = (event: MouseEvent): void => {
-        const dialog = event.currentTarget as HTMLDialogElement;
-        const box = dialog.getBoundingClientRect();
-        const outside = event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
-        if (event.target === dialog && outside) {
-            dialog.close();
-        }
     };
 
     // ---- Texts ----
